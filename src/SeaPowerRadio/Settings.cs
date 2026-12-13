@@ -22,6 +22,8 @@ internal static class Settings
     public static ConfigEntry<bool> FemaleVoices;
     public static ConfigEntry<bool> RandomVoices;
     public static ConfigEntry<bool> Moods;
+    public static ConfigEntry<bool> OverlapVoices;
+    public static ConfigEntry<int> MaxOverlap;
     public static ConfigEntry<int> ConfigMigration;
 
     // Per-category volume of the calls (multiplier on top of Radio Net's slider on Keel's Options tab), see Radio/CallCategory.
@@ -163,6 +165,11 @@ internal static class Settings
             "On: units sound stressed in danger and in combat (and for a while after a warning), " +
             "pleased after a kill or a rescue, low after a failure or a lost contact. Off, or a voice pack without moods: every call is " +
             "spoken calmly, as before. Applies from the next call.");
+        OverlapVoices = file.Bind("2. Radio", "Overlapping voices", true,
+            "Several stations can talk over each other, like a busy net: a new call starts 0.6 to 1.4 seconds after the last one " +
+            "began, panned a little left and right (never the same unit twice at once). Off: one call at a time, the rest wait.");
+        MaxOverlap = file.Bind("2. Radio", "Voices at once", 3,
+            new ConfigDescription("Most calls playing at the same time when Overlapping voices is on.", new AcceptableValueRange<int>(2, 4)));
     }
 
     private static void BindWhyNotAndOrders(ConfigFile file)

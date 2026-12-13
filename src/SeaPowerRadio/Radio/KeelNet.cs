@@ -20,6 +20,7 @@ namespace SeaPowerRadio.Radio;
 internal static class KeelNet
 {
     private const string BusId = "seapowerradio.net";
+    private const string ChannelId = "seapowerradio.net";
 
     /// <summary>A call handed to the net, until the net is done with it.</summary>
     private sealed class Line
@@ -43,6 +44,9 @@ internal static class KeelNet
         if (!KeelSound.Running)
             return "Keel Sound did not start (Keel's report says why)";
         bus = KeelSound.Buses.Register(BusId, Plugin.Name, GameBus.Voice, 1f, BusPriority.High);
+        Channel();
+        Settings.OverlapVoices.SettingChanged += (s, e) => Channel();
+        Settings.MaxOverlap.SettingChanged += (s, e) => Channel();
         SoundPoint voice = KeelSound.Point(SoundPoints.VoiceLine);
         if (voice != null && voice.Supports(SoundVerb.TakeOver))
             KeelSound.TakeOver(SoundPoints.VoiceLine, Accept, _ => StockVoiceRouter.Speak());
@@ -50,6 +54,14 @@ internal static class KeelNet
             Rig.Log.Warn($"Keel Sound cannot take over the game's voice lines here ({voice?.Unavailable ?? "no voice.line point"}): " +
                          "the game speaks its own lines, Radio Net only its reports.");
         return null;
+    }
+
+    // Radio Net's own channel on the net: with Overlapping voices several calls at once, each a little to one side, a new one
+    // joining about a second after the last began (the net Radio had before Keel Sound).
+    private static void Channel()
+    {
+        bool overlap = Settings.OverlapVoices.Value;
+        KeelSound.Speech.Channel(ChannelId, 0f, overlap ? Settings.MaxOverlap.Value : 1, overlap ? 0.25f : 0f, overlap ? 1f : 0f);
     }
 
     // Keel Sound asks before the game queues a line: true = Radio Net says it (the router has built the call), the game never queues it.
@@ -71,16 +83,16 @@ internal static class KeelNet
     public static void Load(string path, Action<AudioClip> done) => KeelSound.Clips.Load(path, done);
 
     /// <summary>
-    /// Puts a built call on the speech net. <paramref name="pause"/> is the quiet after it before the next line on the net (the
-    /// net's null clip waits twice its gap). False when the net refused it; the caller then drops the call and its clip.
+    /// Puts a built call on the speech net. <paramref name="pause"/> is the quiet after it before the next call on its channel. False when the net refused it; the caller then drops the call and its clip.
     /// </summary>
     [MethodImpl(MethodImplOptions.NoInlining)]
     public static bool Say(Transmission t, AudioClip clip, float volume, float staleAfter, float pause)
     {
         SpeechHandle handle = KeelSound.Speech.Say(new SpeechLine
         {
-            Clips = new[] { clip, null },
-            Gap = pause / 2f,
+            Clips = new[] { clip },
+            PauseAfter = pause,
+            Channel = ChannelId,
             Priority = t.NetPriority,
             CutIn = t.Urgent,
             StaleAfter = staleAfter,

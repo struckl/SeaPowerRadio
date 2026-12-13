@@ -31,6 +31,9 @@ Everything the mod does, in full. The short list is in the [README](../README.md
 - Voice gender per squadron, in a text file (no menu entry): `BepInEx/config/SeaPowerRadio/squadrons.txt`, lines like
   `Bear Aces = female` or `Viper = male` (squadron name or callsign). It wins over the Female voices setting.
   Details: [docs/squadron-voices.md](docs/squadron-voices.md).
+- Overlapping voices (on by default): a new call starts 0.6 to 1.4 seconds after the last one began, while that one is
+  still playing. Up to 3 at once (Voices at once in the config file, 2 to 4), a little left and right, never the
+  same unit twice: Radio Net's own channel on Keel Sound's speech net. Off: one voice at a time.
 - Moods (1.5.0): every voice also has stressed, happy and sad takes.
   - Stressed: warnings and weapons calls, and the unit for a minute after its own warning (missile inbound, we're hit,
     flooding).

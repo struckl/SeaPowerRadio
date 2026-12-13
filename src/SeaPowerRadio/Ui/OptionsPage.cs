@@ -86,6 +86,8 @@ internal static class OptionsPage
             "On: every fresh start of a mission shuffles the voices (a save you load keeps the voices of its latest start; linear campaigns keep their remembered voices, dynamic campaigns are not shuffled). Off: a mission always has the same voices. Applies at the next mission start."));
         panel.Children.Add(Check(look, "Moods", Settings.Moods,
             "On: units sound stressed in danger and combat, pleased after a kill or a rescue, low after a failure. Off: every call calm, as before. Applies from the next call."));
+        panel.Children.Add(Check(look, "Overlapping voices", Settings.OverlapVoices,
+            "On: several stations can talk over each other like a busy net (up to the number in the config file, 3 by default), a little left and right. Off: one call at a time, the others wait."));
 
         panel.Children.Add(Note(look, "Radio volume: the R.A.T.S. Radio Net slider under Sound on the Keel tab of the Options (it applies at once)."));
         panel.Children.Add(Slider(look, "Radio static", "Hiss and crackle under the voices. 0 = clean voice, 100 % = the default amount. Applies from the next call.", Settings.RadioNoise, 1.5f));

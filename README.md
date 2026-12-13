@@ -52,6 +52,7 @@ Manual install: unzip the release into `<Sea Power>\Sea Power_Data\StreamingAsse
 | Female voices | off | units use female voices too |
 | Random voices | on | a fresh mission start shuffles the voices |
 | Moods | on | stressed, happy and sad takes |
+| Overlapping voices | on | a new call may start while the last one plays |
 | Radio volume | 100 % | on the Keel tab (Options > Keel > Sound) |
 | Radio static | 100 % | 0 to 150 % |
 | Call volumes | per kind | contacts, combat, warnings, replies, other |

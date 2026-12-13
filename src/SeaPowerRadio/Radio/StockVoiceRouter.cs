@@ -42,8 +42,9 @@ internal static class CallOrder
 }
 
 /// <summary>
-/// Decides, for every voice line the game asks for, whether the mod speaks it instead. Called synchronously from
-/// the VoiceMessage prefix; returning true mutes the stock line.
+/// Decides, for every voice line the game asks for, whether the mod speaks it instead. Keel Sound asks before the game
+/// queues the line (<see cref="KeelNet"/>, take-over of voice.line): true takes the line from the game, and Keel Sound then
+/// hands it over at once (<see cref="Speak"/>).
 /// - Known key with a phrase -> the speaking unit's own voice and callsign say it.
 /// - Known key without a phrase (contact report building blocks...) -> muted; the mod reports contacts itself.
 /// - Pieces the game appends to a call it already made ("...track 7034", "salvo") -> muted with the call.
@@ -51,12 +52,35 @@ internal static class CallOrder
 /// </summary>
 internal static class StockVoiceRouter
 {
-    // The CIWS appends its kill report to the sequence it is in (WeaponSystemCIWS): a line of its own, not a piece.
     public static RadioPlayer Player;
 
+    // The CIWS appends its kill report to the sequence it is in (WeaponSystemCIWS): a line of its own, not a piece.
     private const string AppendedOwnLine = "SplashedTrack";
 
-    public static bool Handle(StockVoiceRequest request)
+    // The call built for the line just accepted; Keel Sound hands that line over right after, in the same call.
+    private static Transmission accepted;
+
+    /// <summary>True when the mod speaks the line itself (or swallows it with the call it belongs to); false = the game plays it.</summary>
+    public static bool Accept(StockVoiceRequest request)
+    {
+        accepted = null;
+        if (Settings.LogStockVoice.Value)
+        {
+            string who = request.Speaker != null ? request.Speaker.getUIDAndName() : "(taskforce " + request.Nation + ")";
+            string num = request.Number >= 0 ? " #" + request.Number : "";
+            Rig.Log.Info($"[stock-voice] {(request.Appended ? "+" : "")}{request.Key}{num} <- {who}");
+        }
+        return Handle(request);
+    }
+
+    /// <summary>The accepted line is the mod's now: its call goes on the net (a swallowed piece has none).</summary>
+    public static void Speak()
+    {
+        Player?.Submit(accepted);
+        accepted = null;
+    }
+
+    private static bool Handle(StockVoiceRequest request)
     {
         if (!Settings.ReplaceStockVoices.Value || Player == null)
             return false;
@@ -96,7 +120,7 @@ internal static class StockVoiceRouter
             return StockPlays(request); // the pack has no clip for this line: the game's own line plays
         CallOrder.PassAppended = false;
         t.Alerts.AddRange(AlertLink.TakeFor(request.Speaker));
-        Player.Submit(t);
+        accepted = t;
         return true;
     }
 

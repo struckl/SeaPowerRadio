@@ -7,7 +7,7 @@ using SeaPowerRadio.Voices;
 namespace SeaPowerRadio.Ui;
 
 /// <summary>
-/// The mod's settings as a group "Rats Radio" at the bottom of the Audio tab of the game's Options menu. The page
+/// The mod's settings as a group "R.A.T.S. Radio Net" at the bottom of the Audio tab of the game's Options menu. The page
 /// (OptionsMenuView) is a Noesis XAML control whose Audio tab is a vertical StackPanel of rows (a Grid with label,
 /// slider and value for the volumes, CheckBoxes below). When a view has loaded its XAML (its constructor) the group
 /// is built in code and appended to that panel, found through the named "cb_MuteSoundInPause" check box (or, if
@@ -67,7 +67,7 @@ internal static class OptionsPage
     {
         var look = new Look(view);
 
-        var header = new Noesis.TextBlock { Tag = GroupTag, Text = "Rats Radio", Margin = new Noesis.Thickness(0, 12, 0, 4) };
+        var header = new Noesis.TextBlock { Tag = GroupTag, Text = Plugin.Name, Margin = new Noesis.Thickness(0, 12, 0, 4) };
         if (look.Header != null)
             header.Style = look.Header;
         panel.Children.Add(header);
@@ -86,10 +86,8 @@ internal static class OptionsPage
             "On: every fresh start of a mission shuffles the voices (a save you load keeps the voices of its latest start; linear campaigns keep their remembered voices, dynamic campaigns are not shuffled). Off: a mission always has the same voices. Applies at the next mission start."));
         panel.Children.Add(Check(look, "Moods", Settings.Moods,
             "On: units sound stressed in danger and combat, pleased after a kill or a rescue, low after a failure. Off: every call calm, as before. Applies from the next call."));
-        panel.Children.Add(Check(look, "Overlapping voices", Settings.OverlapVoices,
-            "On: several stations can talk over each other like a busy net (up to the number in the config file, 3 by default). Off: one call at a time, the others wait."));
 
-        panel.Children.Add(Slider(look, "Radio volume", "Master volume of all radio calls, on top of the game's voice volume.", Settings.Volume, 2f));
+        panel.Children.Add(Note(look, "Radio volume: the R.A.T.S. Radio Net slider under Sound on the Keel tab of the Options (it applies at once)."));
         panel.Children.Add(Slider(look, "Radio static", "Hiss and crackle under the voices. 0 = clean voice, 100 % = the default amount. Applies from the next call.", Settings.RadioNoise, 1.5f));
 
         panel.Children.Add(Note(look, "Volume per kind of call (100 % = default):"));

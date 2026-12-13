@@ -144,7 +144,7 @@ internal static class VoicePacks
         values.TryGetValue("MinBaseVersion", out string min);
         if (VoicePack.ParseVersion(min, new Version(0, 0)) > baseVersion)
         {
-            Rig.Log.Warn($"Mood pack {dir} needs Rats Radio {min} or newer (this is {baseVersion}), skipped.");
+            Rig.Log.Warn($"Mood pack {dir} needs R.A.T.S. Radio Net {min} or newer (this is {baseVersion}), skipped.");
             return;
         }
         VoicePack pack = ById(packId ?? NatoId);

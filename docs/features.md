@@ -51,9 +51,9 @@ Everything the mod does, in full. The short list is in the [README](../README.md
 - The same phrase from a whole flight is said at most twice.
 - Radio sound per transmission: carrier hiss, mic click, crackle, squelch tail. It plays through the game's voice
   channel, so the game's voice volume slider applies.
-- Overlapping voices (on by default): a new call starts 0.6 to 1.4 seconds after the last one began, while that one is
-  still playing. Up to 3 at once (Voices at once in the config file, 2 to 4), panned a little left and right, never the
-  same unit twice. Off: one voice at a time.
+- Every call goes on Keel Sound's speech net: one voice at a time, shared with the game's own lines and other mods'
+  lines, with a short varying quiet after each call. A newer report of the same unit replaces the one still waiting.
+- Radio volume: the R.A.T.S. Radio Net slider under Sound on the Keel tab of the Options, on top of the game's voice slider.
 - The message of a call stays bottom right until it has been spoken, with a thin marker on the one being spoken.
 
 ## Reports
@@ -92,12 +92,12 @@ Everything the mod does, in full. The short list is in the [README](../README.md
 
 ## Settings and voice packs
 
-- Options > Audio has a group **Rats Radio**: female voices, random voices, moods, overlapping voices, radio volume,
+- Options > Audio has a group **R.A.T.S. Radio Net**: female voices, random voices, moods,
   radio static (0 to 150 %, 100 % = the default amount) and a volume for each kind of call (contact and track
   calls, combat calls, warning calls, replies to orders, other calls). Changes apply at once and are saved.
 - Every feature has its own entry in the config file (see Settings).
 - The 43 voices are the **NATO (English)** pack. Other languages come later as separate Workshop items (no DLL needed).
-- Options > Audio > Rats Radio > **Voice packs** lists every country (NATO, Warsaw Pact, Other) with a drop-down:
+- Options > Audio > R.A.T.S. Radio Net > **Voice packs** lists every country (NATO, Warsaw Pact, Other) with a drop-down:
   *Auto* (the installed pack for that country, else the game's voice), *Game voice* or a pack.
   - A country without a pack keeps the game's own voice: the Soviets speak the game's Russian. Choose *NATO (English)*
     for that country to get the English radio net.

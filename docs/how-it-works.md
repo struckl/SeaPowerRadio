@@ -76,12 +76,13 @@ Class `SeaPower.VoiceMessage : Singleton<VoiceMessage>` (`Seapower/VoiceMessage.
   `PlayAircraftAltitude(…)`, `AddVoiceToSequence(…)` -> private
   `SubmitMessage(string clip, ObjectBase speaker, string nation, int number, string format, bool sequence, bool altitude)`
   and `AppendMessage(string clip, ObjectBase speaker, string nation, int number, string format)`.
-- => The stock voice router is a **Harmony prefix on `SubmitMessage` and `AppendMessage`** that returns `false` and
-  hands `(key, speaker, nation, number, format)` on. The speaker is the actual `ObjectBase` for unit lines and `null`
+- => Keel Sound hooks both and hands each line to the stock voice router first (**take-over of `voice.line`**,
+  `Radio/KeelNet.cs`): a line the router accepts is never queued by the game, and `SoundEvent.Line` carries
+  `(key, nation, number, appended, frame)`, `SoundEvent.Unit` the speaker. The speaker is the actual `ObjectBase` for unit lines and `null`
   for task force reports (contacts) - then the mod picks the reporting unit itself. Every stock event arrives with its
   semantic key; nothing has to be rediscovered.
-- Playback: two `AudioSource`s on the mixer group `audio/Master → Voice` (2D, `ignoreListenerPause`). The mod plays on
-  the same group, so the game's voice volume slider still applies.
+- Playback: two `AudioSource`s on the mixer group `audio/Master → Voice` (2D, `ignoreListenerPause`). Radio Net speaks on
+  Keel Sound's speech net through its own bus on that group, so the game's voice volume slider still applies.
 - The game's queue logic: priority <= 2 is urgent (pre-empts); `command:*` 0.3 s debounce and same-owner supersede;
   `contact:new|classified|faded` with a 2 s gap between contact reports, stale after 8 s; routine lines stale after
   20 s; at most 64 pending; the second channel ducked to 0.45 (option `SimultaneousVoiceovers`).

@@ -55,7 +55,6 @@ internal sealed class RadioHost : RigHost
         player.Clear();
         AlertLink.Clear();
         RtbMarker.Clear();
-        ClipLibrary.Clear();
         Moods.Reset();
     }
 

@@ -14,7 +14,6 @@ namespace SeaPowerRadio;
 internal static class Settings
 {
     public static ConfigEntry<bool> ReplaceStockVoices;
-    public static ConfigEntry<float> Volume;
     public static ConfigEntry<float> RadioNoise;
     public static ConfigEntry<float> ReportVolume;
     public static ConfigEntry<bool> LinkAlerts;
@@ -24,10 +23,8 @@ internal static class Settings
     public static ConfigEntry<bool> RandomVoices;
     public static ConfigEntry<bool> Moods;
     public static ConfigEntry<int> ConfigMigration;
-    public static ConfigEntry<bool> OverlapVoices;
-    public static ConfigEntry<int> MaxOverlap;
 
-    // Per-category volume of the calls (multiplier on top of Volume), see Radio/CallCategory.
+    // Per-category volume of the calls (multiplier on top of Radio Net's slider on Keel's Options tab), see Radio/CallCategory.
     public static ConfigEntry<float> VolumeContacts;
     public static ConfigEntry<float> VolumeCombat;
     public static ConfigEntry<float> VolumeWarnings;
@@ -136,8 +133,6 @@ internal static class Settings
     {
         ReplaceStockVoices = file.Bind("2. Radio", "Replace stock voices", true,
             "Mute the game's voice lines and have every unit say them in its own voice and callsign.");
-        Volume = file.Bind("2. Radio", "Volume", 1.0f,
-            new ConfigDescription("Master radio volume on top of the game's voice volume slider (1 = default, above 1 is made louder in the clip). Also on the Audio page of the Options.", new AcceptableValueRange<float>(0f, 2f)));
         ReportVolume = file.Bind("2. Radio", "Reports volume", 0.5f,
             new ConfigDescription("Level of the background traffic (contacts, launches, status) relative to replies to your " +
                                   "orders and alerts, which always play at full level. 0.5 = about 6 dB quieter.",
@@ -168,11 +163,6 @@ internal static class Settings
             "On: units sound stressed in danger and in combat (and for a while after a warning), " +
             "pleased after a kill or a rescue, low after a failure or a lost contact. Off, or a voice pack without moods: every call is " +
             "spoken calmly, as before. Applies from the next call.");
-        OverlapVoices = file.Bind("2. Radio", "Overlapping voices", true,
-            "Several stations can talk over each other, like a busy net: a new call starts while another is still " +
-            "playing (never the same unit twice at once). Off: one call at a time, the rest wait in the queue.");
-        MaxOverlap = file.Bind("2. Radio", "Voices at once", 3,
-            new ConfigDescription("Most calls playing at the same time when Overlapping voices is on.", new AcceptableValueRange<int>(2, 4)));
     }
 
     private static void BindWhyNotAndOrders(ConfigFile file)

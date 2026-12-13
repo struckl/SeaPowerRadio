@@ -8,6 +8,9 @@ Requires the .NET SDK (8+), a local Sea Power install and the SeaPowerRigging re
 the game's assemblies are referenced directly, Rigging is built on demand as a project reference and its `ref\` folder holds
 Anchor Chain's library (`-p:AnchorChainDir=...` points at another copy).
 
+Radio Net also compiles against Keel Sound (`SeaPowerKeel.Sound.dll`, shipped by Keel, never by this mod): build it in the
+SeaPowerKeel repo next to this one first (`dotnet build src/SeaPowerKeel.Sound -c Release`), or point `-p:KeelSoundRef=<dll>` at a copy.
+
 ```bash
 dotnet build src/SeaPowerRadio/SeaPowerRadio.csproj -c Release -p:GameDir="C:\Program Files (x86)\Steam\steamapps\common\Sea Power"
 ```
@@ -97,15 +100,15 @@ src/SeaPowerRadio/        C# plugin (netstandard2.1, BepInEx 5 / HarmonyX)
   Voices/                 callsign generator, voice assignment, voice library and packs,
                           squadron voices (squadrons.txt)
   Radio/                  Catalog (catalog.txt / stockmap.txt), TransmissionBuilder (callsign + phrase + number
-                          pieces, how much pause each join keeps), ClipLibrary (on-demand loading, LRU), RadioFx
+                          pieces, how much pause each join keeps), ClipLibrary (on-demand loading through Keel Sound's clip cache), RadioFx
                           (joins the clips, hiss, click, crackle, squelch),
-                          RadioPlayer (priority queue, up to 4 channels for overlapping voices), CallCategory (call kind -> volume),
+                          RadioPlayer (builds each call, hands it to Keel Sound's speech net), KeelNet (the one class naming Keel Sound types), CallCategory (call kind -> volume),
                           Moods, NameAliases, StockVoiceRouter (stock line -> own voice), SpokenReport (queues a report's call with its messages),
                           AlertLink and MessageLinker (messages kept until spoken, clickable units and tracks)
   Contacts/               ContactReporter: new / lost / intermittent / hostile calls with hysteresis and cooldowns
   WhyNot/                 WhyNotMonitor (engage states, reload ETA, sonar-only, dropped orders -> spoken + alert),
                           QueueOverlay (selected unit's stacked attack orders with delete buttons, F8)
-  Ui/                     OptionsPage: the "Rats Radio" group in the Options menu's Audio tab (code-built Noesis controls)
+  Ui/                     OptionsPage: the "R.A.T.S. Radio Net" group in the Options menu's Audio tab (code-built Noesis controls)
   Air/                    FuelMonitor (joker / bingo calls), RtbMarker (RTB yellow + sorting), SarReporter,
                           LandingCheck (why no deck or field takes an aircraft, logged)
   Formation/              UnitRole (ship type / aircraft mission / helicopter type), RoleLine (adds the role line

@@ -13,7 +13,7 @@ public class Plugin : IAnchorChainMod
 {
     public const string Guid = "dev.sewerlabs.seapowerradio";
     public const string Version = "1.7.1";
-    public const string Name = "R.A.T.S. Radio";
+    public const string Name = "R.A.T.S. Radio Net";
 
     public void TriggerEntryPoint() => Start();
 
@@ -26,6 +26,7 @@ public class Plugin : IAnchorChainMod
     {
         Voices.VoicePacks.Discover(System.Version.Parse(Version));
         Roster.RosterService.Init();
+        Radio.RadioPlayer.Connect();
         Rig.Log.Info($"Features: {Rig.Hooks.Summary()}");
     }
 }

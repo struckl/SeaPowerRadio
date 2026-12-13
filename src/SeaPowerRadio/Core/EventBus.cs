@@ -3,11 +3,12 @@ using SeaPower;
 
 namespace SeaPowerRadio.Core;
 
-/// <summary>A voice line the game asked for, captured before <c>VoiceMessage</c> queues it.</summary>
+/// <summary>A voice line the game asked for, handed over by Keel Sound before <c>VoiceMessage</c> queues it.</summary>
 internal sealed class StockVoiceRequest
 {
     public string Key;            // voice.ini key, e.g. "UnableToComply", "ContactFaded"
     public ObjectBase Speaker;    // null for taskforce-level reports
+    public string Nation;         // the game's nation code the line is in
     public int Number;            // -1 = none
     public bool Appended;         // AddVoiceToSequence (continues the previous transmission)
     public int Frame;

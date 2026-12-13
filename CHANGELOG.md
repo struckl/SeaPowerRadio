@@ -1,5 +1,19 @@
 # Changelog
 
+## Unreleased
+
+### Radio Net on Keel Sound
+
+- Renamed in the game to R.A.T.S. Radio Net (mod list, Keel's list, Options group); folder, GUID and DLL stay
+- Needs Keel with Keel Sound, Keel's new sound interface; without it the mod says nothing and logs why
+- The game's voice lines come through Keel Sound's take-over of `voice.line`: no own hook on the game's voice queue any more
+- Every call goes on Keel Sound's speech net: one net with the game's lines and other mods' lines
+- Voice clips load through Keel Sound's shared clip cache (256 MB for all mods) instead of an own 96 MB cache
+- Radio volume moved to Keel's Options tab (Options > Keel > Sound, 0 to 100 %, applies at once); the per-kind volumes stay
+- Removed: Overlapping voices and Voices at once: the speech net has one line on air at a time
+- A newer report of the same unit and phrase replaces the one still waiting (the latest bearing, not every one)
+- The callsign is left out when the call before on the net was the same unit (decided when a call is queued, not when it plays)
+
 ## 1.7.1 - 2026-11-22 - shorter R.A.T.S. Rigging notice
 
 - Changed: the built-in copy of R.A.T.S. Rigging is 1.0.1. Its notice about the Workshop item is one sentence and three bullets, and says what Rigging is: just a code library.

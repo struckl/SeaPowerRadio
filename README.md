@@ -1,7 +1,7 @@
 # Sea Power: R.A.T.S. Radio Net
 
 Radio voices for [Sea Power: Naval Combat in the Missile Age](https://store.steampowered.com/app/1286220/): every unit of
-yours talks in its own voice and callsign, and says why it is not doing what you ordered.
+yours talks in its own voice and callsign, and speaks the reports of [R.A.T.S. Command Tools](https://github.com/struckl/SeaPowerCommandTools) when it is installed.
 
 | | |
 | --- | --- |
@@ -25,10 +25,9 @@ yours talks in its own voice and callsign, and says why it is not doing what you
 - Moods (1.5.0): stressed, happy and sad takes for warnings, kills and failures ([docs/moods.md](docs/moods.md)).
 - Random voices each mission, female voices and gender per squadron (`squadrons.txt`) are switchable.
 - A radio net on Keel Sound: urgent calls cut in, orders are answered first, stale calls are dropped, one voice at a time.
-- Why-not: the reasons the game never says (out of envelope, no lock, reloading, no line of sight and more).
-- Contact calls without spam, joker and bingo fuel calls, landing check, search and rescue.
-- Messages link to the unit or track on the map; returning aircraft turn yellow; role lines in the formation manager.
-- Order queue window (F8): each stacked attack order with its own delete button.
+- Messages of a call stay bottom right until it is spoken.
+- With [R.A.T.S. Command Tools](https://github.com/struckl/SeaPowerCommandTools): its why-not, contact, fuel and rescue reports in the reporting unit's voice ([docs/rats-bus.md](docs/rats-bus.md)).
+- Without it: no reports of its own; the game's contact lines play in the game's voice.
 - Voice packs per country (Options > Audio > R.A.T.S. Radio Net > Voice packs): [docs/voice-packs.md](docs/voice-packs.md).
 
 Full detail: [docs/features.md](docs/features.md).

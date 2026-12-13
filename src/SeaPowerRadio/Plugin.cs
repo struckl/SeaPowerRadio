@@ -21,9 +21,10 @@ public class Plugin : IAnchorChainMod
     [MethodImpl(MethodImplOptions.NoInlining)]
     private static void Start() => Rig.Start<RadioHost>(Settings.Bind, Hooks.Declare, Announce);
 
-    // After the hooks went on and before the host starts.
+    // After the hooks went on and before the host starts: other mods can find the net from here on (RatsBus).
     private static void Announce()
     {
+        RatsBus.AnnounceRadio(Version);
         Voices.VoicePacks.Discover(System.Version.Parse(Version));
         Roster.RosterService.Init();
         Radio.RadioPlayer.Connect();

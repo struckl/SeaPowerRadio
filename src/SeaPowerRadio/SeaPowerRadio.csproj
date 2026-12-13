@@ -6,7 +6,7 @@
   <PropertyGroup>
     <AssemblyName>SeaPowerRadio</AssemblyName>
     <RootNamespace>SeaPowerRadio</RootNamespace>
-    <Product>Radio Net: per-unit radio voices and why-not callouts for Sea Power, through Keel Sound.</Product>
+    <Product>Radio Net: per-unit radio voices for Sea Power, through Keel Sound; speaks the reports of R.A.T.S. Command Tools.</Product>
     <Version>1.7.1</Version>
     <AllowUnsafeBlocks>false</AllowUnsafeBlocks>
     <!--The mod files (_info.ini, voices) sit at the repo root, not next to the project.-->
@@ -25,9 +25,6 @@
     <Reference Include="UnityEngine.AudioModule"><HintPath>$(ManagedDir)\UnityEngine.AudioModule.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="UnityEngine.UnityWebRequestModule"><HintPath>$(ManagedDir)\UnityEngine.UnityWebRequestModule.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="UnityEngine.UnityWebRequestAudioModule"><HintPath>$(ManagedDir)\UnityEngine.UnityWebRequestAudioModule.dll</HintPath><Private>false</Private></Reference>
-    <Reference Include="UnityEngine.InputLegacyModule"><HintPath>$(ManagedDir)\UnityEngine.InputLegacyModule.dll</HintPath><Private>false</Private></Reference>
-    <Reference Include="Unity.InputSystem"><HintPath>$(ManagedDir)\Unity.InputSystem.dll</HintPath><Private>false</Private></Reference>
-    <Reference Include="UnityEngine.IMGUIModule"><HintPath>$(ManagedDir)\UnityEngine.IMGUIModule.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="UnityEngine.TextRenderingModule"><HintPath>$(ManagedDir)\UnityEngine.TextRenderingModule.dll</HintPath><Private>false</Private></Reference>
     <!--Pulled in by game types we touch (ObjectBase/SceneCreator signatures), compile-only.-->
     <Reference Include="UnityEngine.ParticleSystemModule"><HintPath>$(ManagedDir)\UnityEngine.ParticleSystemModule.dll</HintPath><Private>false</Private></Reference>

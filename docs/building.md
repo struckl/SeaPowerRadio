@@ -92,10 +92,11 @@ src/SeaPowerRadio/        C# plugin (netstandard2.1, BepInEx 5 / HarmonyX)
   Hooks.cs                every game hook, grouped by feature (Rig.Hooks); a missing target disables only that
                           feature, except the mission and launch hooks the roster needs (then the mod stays off)
   RadioHost.cs, Settings.cs  the host object (RigHost) and the config entries (Rig.Settings)
+  RadioApi.cs, RatsBus.cs  rats.radio.say for other mods (R.A.T.S. Command Tools speaks its reports through it) and the
+                          AppDomain keys both mods read (docs/rats-bus.md)
   Core/EventBus.cs        the aircraft-launched event (mission start/end come from Rig.Mission)
-  Core/                   GameMessage (the one way a report raises its message bottom right), Distance (map units, km, nm,
-                          bearing), OrderText (weapon and track names of an order)
-  Patches/                Harmony patches (stock voice capture, launching weapon, aircraft launch, reports, options)
+  Core/                   StableRandom (seeded picks)
+  Patches/                Harmony patches (launching weapon, speed in knots, aircraft launch, messages kept until spoken, options)
   Roster/                 player elements + hangar slots -> callsign + voice
   Voices/                 callsign generator, voice assignment, voice library and packs,
                           squadron voices (squadrons.txt)
@@ -103,16 +104,9 @@ src/SeaPowerRadio/        C# plugin (netstandard2.1, BepInEx 5 / HarmonyX)
                           pieces, how much pause each join keeps), ClipLibrary (on-demand loading through Keel Sound's clip cache), RadioFx
                           (joins the clips, hiss, click, crackle, squelch),
                           RadioPlayer (builds each call, hands it to Keel Sound's speech net), KeelNet (the one class naming Keel Sound types), CallCategory (call kind -> volume),
-                          Moods, NameAliases, StockVoiceRouter (stock line -> own voice), SpokenReport (queues a report's call with its messages),
-                          AlertLink and MessageLinker (messages kept until spoken, clickable units and tracks)
-  Contacts/               ContactReporter: new / lost / intermittent / hostile calls with hysteresis and cooldowns
-  WhyNot/                 WhyNotMonitor (engage states, reload ETA, sonar-only, dropped orders -> spoken + alert),
-                          QueueOverlay (selected unit's stacked attack orders with delete buttons, F8)
+                          Moods, NameAliases, StockVoiceRouter (stock line -> own voice),
+                          AlertLink (messages kept until spoken)
   Ui/                     OptionsPage: the "R.A.T.S. Radio Net" group in the Options menu's Audio tab (code-built Noesis controls)
-  Air/                    FuelMonitor (joker / bingo calls), RtbMarker (RTB yellow + sorting), SarReporter,
-                          LandingCheck (why no deck or field takes an aircraft, logged)
-  Formation/              UnitRole (ship type / aircraft mission / helicopter type), RoleLine (adds the role line
-                          to the formation manager's row templates when the view is built)
 mod/                      files shipped next to the DLL (voices/: personas.txt, catalog.txt, stockmap.txt,
                           names.txt, rendered clips; _info.ini; rats-radio-aliases.txt = default hull prefixes)
 tools/voicegen/           offline voice pipeline (cast.py = the persona list; rules.py = the clip and sound rules the

@@ -1,44 +1,42 @@
 using System;
-using SeaPowerRadio.Air;
-using SeaPowerRadio.Contacts;
 using SeaPowerRadio.Radio;
-using SeaPowerRadio.WhyNot;
 
 namespace SeaPowerRadio;
 
 /// <summary>
-/// The persistent object the radio net's and the reporters' per-frame work hangs on (RigHost, R.A.T.S. Rigging), on a
-/// DontDestroyOnLoad object created at load, so it survives scene changes between menu and missions.
+/// The persistent object the radio net's per-frame work hangs on (RigHost, R.A.T.S. Rigging), on a DontDestroyOnLoad
+/// object created at load, so it survives scene changes between menu and missions.
 /// </summary>
 internal sealed class RadioHost : RigHost
 {
+    /// <summary>The radio net. Null while no host runs (mod off): the stock voice router and RadioApi then stand aside.</summary>
+    public static RadioPlayer Player { get; private set; }
+
     private RadioPlayer player;
-    private ContactReporter contacts;
-    private WhyNotMonitor whyNot;
-    private FuelMonitor fuel;
-    private SarReporter sar;
+    private bool toolsChecked;
 
     protected override void Awake()
     {
         base.Awake();
-        player = new RadioPlayer(this);
-        contacts = new ContactReporter(player);
-        whyNot = new WhyNotMonitor(player);
-        fuel = new FuelMonitor(player);
-        sar = new SarReporter(player);
-        gameObject.AddComponent<QueueOverlay>();
-        StockVoiceRouter.Player = player;
+        Player = player = new RadioPlayer(this);
         Settings.FemaleVoices.SettingChanged += OnFemaleVoicesChanged;
     }
 
     protected override void OnMissionReady()
     {
         player.Clear();
-        whyNot.Clear();
-        fuel.Clear();
-        sar.Clear();
-        RtbMarker.Clear();
-        contacts.Attach();
+        if (!toolsChecked)
+            LogTools();
+    }
+
+    // Once, at the first mission: by then every mod has started and announced itself.
+    private void LogTools()
+    {
+        toolsChecked = true;
+        bool tools = RatsBus.ToolsHas(RatsBus.WhyNot) || RatsBus.ToolsHas(RatsBus.Contacts);
+        Rig.Log.Info(tools
+            ? "R.A.T.S. Command Tools runs: its reports are spoken on the net."
+            : "R.A.T.S. Command Tools does not run its reports: no why-not, contact, fuel or SAR calls; the game's own contact lines play.");
     }
 
     private static void OnFemaleVoicesChanged(object sender, EventArgs args)
@@ -51,21 +49,14 @@ internal sealed class RadioHost : RigHost
 
     protected override void OnMissionEnded()
     {
-        contacts.Detach();
         player.Clear();
         AlertLink.Clear();
-        RtbMarker.Clear();
         Moods.Reset();
     }
 
     protected override void Tick()
     {
         player.Tick();
-        contacts.Tick();
-        whyNot.Tick();
-        fuel.Tick();
-        sar.Tick();
-        RtbMarker.Tick();
         AlertLink.Tick();
     }
 
@@ -73,5 +64,7 @@ internal sealed class RadioHost : RigHost
     {
         base.OnDestroy();
         Settings.FemaleVoices.SettingChanged -= OnFemaleVoicesChanged;
+        if (Player == player)
+            Player = null;
     }
 }

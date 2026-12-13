@@ -102,9 +102,10 @@ Key `ContactFaded`, one call site: `Taskforce.CheckContactFadedMessage()`. Every
 contacts that faded; one -> `PlayVoiceSequence("ContactFaded", nation, trackId)`, several -> only a text alert. **No
 hysteresis, no per-contact cooldown**: a flickering contact is re-announced every few seconds. (A stored "report
 after +5 s" timestamp is never read.) Without any mod: Options > Audio > **Report Faded Contacts** off. A silent-WAV
-override in voice.ini doesn't work - the track number digits still play. The mod mutes the game's three contact
-callouts (`Taskforce.CheckNewContactMessage`, `CheckContactClassifiedMessage`, `CheckContactFadedMessage`) and keeps
-its own book per contact (`Contacts/ContactReporter.cs`): hysteresis, cooldowns, flicker detection.
+override in voice.ini doesn't work - the track number digits still play. R.A.T.S. Command Tools mutes the game's three
+contact callouts (`Taskforce.CheckNewContactMessage`, `CheckContactClassifiedMessage`, `CheckContactFadedMessage`) and
+keeps its own book per contact (its `Reports/ContactReporter.cs`): hysteresis, cooldowns, flicker detection. Radio Net
+speaks those reports; without Command Tools it leaves the game's contact lines to the game.
 
 ### Keys that don't say what the mod's lines say
 
@@ -157,7 +158,7 @@ Pipeline: `AttackingState.MouseAction` (click-time checks - the only ones with f
 `WeaponBase.CommonLaunchSettings` -> `RecordWeaponLaunch` + `LaunchVoiceover`.
 
 **`WeaponSystem.EngageState`** (`_engageState`, per weapon system, re-evaluated every frame while engaging) already
-holds the reason - `WhyNot/WhyNotMonitor.cs` reads it and speaks it once it has blocked an order for a moment: `TargetTooClose`, `TargetTooFar`, `MissileCanNotReachTarget`, `NoLOSToTarget`,
+holds the reason - R.A.T.S. Command Tools (`Reports/WhyNotMonitor.cs` there) reads it and Radio Net speaks it once it has blocked an order for a moment: `TargetTooClose`, `TargetTooFar`, `MissileCanNotReachTarget`, `NoLOSToTarget`,
 `TargetIsNotDetectableByFCR`, `TargetIsBeyondFCRHorizon`, **`NotInRearAspect`**, `LauncherTooHigh/Low`,
 `TargetIsNotInFiringArcs`, `PrelaunchSensorAlignment`, `TVSeekerCantSeeTarget`, `SpeedTooLow/High`,
 `EngagementNotAllowed`, `FirerateDelay`, ... - localized (`ui.ini` `Status/Weapon_<state>`) but shown only for the

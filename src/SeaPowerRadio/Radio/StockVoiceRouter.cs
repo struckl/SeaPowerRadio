@@ -17,8 +17,6 @@ namespace SeaPowerRadio.Radio;
 /// game today and nothing enforces it; this is the one place that relies on them:
 /// - The pieces the game appends to a call (VoiceMessage.AppendMessage) follow that call at once, with no other call
 ///   in between: whether the call was left to the game decides for its pieces (<see cref="PassAppended"/>).
-/// - WeaponBase.LaunchVoiceover asks for its launch line right after our prefix saw the weapon, in the same frame: a
-///   weapon noted in another frame belongs to another line (<see cref="LaunchIn"/>).
 /// - A message bottom right and the call that speaks it are raised in the same frame, by the game and by R.A.T.S.
 ///   Command Tools alike (<see cref="AlertLink.TakeFor"/>).
 /// - R.A.T.S. Command Tools' prefix on VoiceMessage.SubmitMessage runs before Keel Sound's (it sets a high priority):
@@ -29,17 +27,6 @@ internal static class CallOrder
     /// <summary>True while the pieces the game appends belong to a line that was left to the game: they play too.</summary>
     public static bool PassAppended;
 
-    private static WeaponBase launching;
-    private static int launchingFrame = -1;
-
-    public static void NoteLaunch(WeaponBase weapon)
-    {
-        launching = weapon;
-        launchingFrame = Time.frameCount;
-    }
-
-    /// <summary>The weapon whose launch the game announces in <paramref name="frame"/>, if our prefix saw it.</summary>
-    public static WeaponBase LaunchIn(int frame) => frame == launchingFrame ? launching : null;
 }
 
 /// <summary>
@@ -276,7 +263,7 @@ internal static class StockVoiceRouter
     /// </summary>
     private static string LaunchPhrase(string phrase, StockVoiceRequest request, ref int variant)
     {
-        WeaponBase w = CallOrder.LaunchIn(request.Frame);
+        WeaponBase w = request.Weapon;
         if (w == null || w._launchPlatform != request.Speaker || request.Speaker.IsAirUnit)
             return phrase;
         AmmunitionParameters ap = w._ap;

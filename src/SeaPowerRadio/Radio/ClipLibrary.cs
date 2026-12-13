@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
@@ -29,9 +30,10 @@ internal static class ClipLibrary
 
     /// <summary>
     /// Loads every clip of a transmission; missing clips come back null and are skipped by the caller. Keel Sound may unload
-    /// a clip again once its cache is full, so the caller reads them right after this ends (a destroyed clip is null).
+    /// a clip again once its cache is full: each loaded clip is held (<paramref name="holds"/>) until the caller has built the call
+    /// and disposes them.
     /// </summary>
-    public static IEnumerator LoadAll(string voice, IList<string> keys, AudioClip[] result)
+    public static IEnumerator LoadAll(string voice, IList<string> keys, AudioClip[] result, List<IDisposable> holds)
     {
         int waiting = 0;
         for (int i = 0; i < keys.Count; i++)
@@ -48,6 +50,8 @@ internal static class ClipLibrary
             KeelNet.Load(PathOf(voice, keys[i]), clip =>
             {
                 result[index] = clip;
+                if (clip != null)
+                    holds.Add(KeelNet.Hold(clip));
                 waiting--;
             });
         }

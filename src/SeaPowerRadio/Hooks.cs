@@ -11,7 +11,6 @@ internal static class Hooks
 {
     public static void Declare()
     {
-        Patches.LaunchVoicePatches.Declare();
         Patches.SpeedOrderPatches.Declare();
         Rig.Mission.Declare();
         Patches.AircraftLaunchPatches.Declare();

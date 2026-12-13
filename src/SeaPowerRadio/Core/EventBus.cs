@@ -12,6 +12,7 @@ internal sealed class StockVoiceRequest
     public int Number;            // -1 = none
     public bool Appended;         // AddVoiceToSequence (continues the previous transmission)
     public int Frame;
+    public WeaponBase Weapon;     // the weapon whose launch the line calls out (Keel Sound sees it), or null
 }
 
 /// <summary>A flight deck created an aircraft. Indices point into <c>Deck._vehiclesOnBoard</c> / its squadrons.</summary>

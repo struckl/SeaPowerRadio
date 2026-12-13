@@ -89,7 +89,9 @@ internal static class OptionsPage
         panel.Children.Add(Check(look, "Overlapping voices", Settings.OverlapVoices,
             "On: several stations can talk over each other like a busy net (up to the number in the config file, 3 by default), a little left and right. Off: one call at a time, the others wait."));
 
-        panel.Children.Add(Note(look, "Radio volume: the R.A.T.S. Radio Net slider under Sound on the Keel tab of the Options (it applies at once)."));
+        ConfigEntry<float> radioVolume = Radio.RadioPlayer.Online ? NetVolume() : null;
+        if (radioVolume != null)
+            panel.Children.Add(Slider(look, "Radio volume", "Volume of all radio calls on top of the game's voice slider; the same slider as on Keel's tab (Options > Keel > Sound).", radioVolume, 1f));
         panel.Children.Add(Slider(look, "Radio static", "Hiss and crackle under the voices. 0 = clean voice, 100 % = the default amount. Applies from the next call.", Settings.RadioNoise, 1.5f));
 
         panel.Children.Add(Note(look, "Volume per kind of call (100 % = default):"));
@@ -227,6 +229,10 @@ internal static class OptionsPage
         };
         return box;
     }
+
+    // Own method: it touches Keel Sound, so it is only compiled where Keel Sound is there (Online).
+    [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
+    private static ConfigEntry<float> NetVolume() => Radio.KeelNet.VolumeSetting;
 
     private static Noesis.Grid Slider(Look look, string label, string tip, ConfigEntry<float> entry, float max)
     {

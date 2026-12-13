@@ -76,8 +76,15 @@ internal static class KeelNet
             Number = line.Number,
             Appended = line.Appended,
             Frame = line.Frame,
+            Weapon = line.Weapon as WeaponBase,
         });
     }
+
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    public static IDisposable Hold(AudioClip clip) => KeelSound.Clips.Hold(clip);
+
+    /// <summary>The R.A.T.S. Radio Net bus's saved volume (Keel's tab shows it too), for the mod's own page.</summary>
+    public static BepInEx.Configuration.ConfigEntry<float> VolumeSetting => bus?.Setting;
 
     [MethodImpl(MethodImplOptions.NoInlining)]
     public static void Load(string path, Action<AudioClip> done) => KeelSound.Clips.Load(path, done);
@@ -95,6 +102,8 @@ internal static class KeelNet
             Channel = ChannelId,
             Priority = t.NetPriority,
             CutIn = t.Urgent,
+            Shielded = t.Urgent,          // a warning on air is never cut by the next one
+            ThroughPause = true,          // the net goes on while the game is paused, as Radio always did
             StaleAfter = staleAfter,
             RepeatKey = t.RepeatKey,
             Speaker = t.Speaker?.Unit,

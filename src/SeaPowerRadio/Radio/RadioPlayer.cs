@@ -145,9 +145,24 @@ internal sealed class RadioPlayer
     {
         var clips = new AudioClip[t.Clips.Count];
         IList<string> keys = Moods.Apply(t, out string mood);
-        yield return ClipLibrary.LoadAll(t.Voice, keys, clips);
+        var holds = new List<System.IDisposable>();
+        yield return ClipLibrary.LoadAll(t.Voice, keys, clips, holds);
+        try
+        {
+            Built(t, clips, mood);
+        }
+        finally
+        {
+            foreach (System.IDisposable h in holds)
+                h.Dispose();
+        }
+    }
+
+    // The loaded parts become one call with the radio sound and go on the net.
+    private void Built(Transmission t, AudioClip[] clips, string mood)
+    {
         if (!live.Contains(t))
-            yield break;                       // dropped or cleared meanwhile
+            return;                       // dropped or cleared meanwhile
 
         var parts = new List<AudioClip>();
         var pauses = new List<float>();    // most silence where each part joins the one before
@@ -164,7 +179,7 @@ internal sealed class RadioPlayer
         {
             live.Remove(t);
             AlertLink.Release(t);   // nothing to say after all: its messages fade normally instead of staying pinned
-            yield break;
+            return;
         }
 
         // The mix hierarchy: replies to the player clean and in front, alerts just as loud, reports behind them. On top: the
@@ -182,7 +197,7 @@ internal sealed class RadioPlayer
             live.Remove(t);
             AlertLink.Release(t);
             UnityEngine.Object.Destroy(clip);
-            yield break;
+            return;
         }
         if (Settings.LogRadio.Value && mood != null)
             Rig.Log.Info($"[radio] mood {mood}: {t.Text}");

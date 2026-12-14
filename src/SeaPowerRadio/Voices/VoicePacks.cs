@@ -111,7 +111,8 @@ internal static class VoicePacks
             {
                 if (!pack.LoadContent(baseCatalog))
                     continue;
-                if (baseCatalog == null && string.Equals(Path.GetFullPath(pack.Directory), baseDir, StringComparison.OrdinalIgnoreCase))
+                // The default stock map: the base's own pack, or (Radio Net ships no voices) the NATO pack, which loads first.
+                if (baseCatalog == null && (pack.Id == NatoId || string.Equals(Path.GetFullPath(pack.Directory), baseDir, StringComparison.OrdinalIgnoreCase)))
                     baseCatalog = pack.Catalog;
                 All.Add(pack);
             }

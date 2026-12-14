@@ -34,8 +34,10 @@ internal static class Nations
     {
         if (groups != null) return groups;
         groups = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
-        string file = Path.Combine(VoiceLibrary.VoicesDirectory, "nations.txt");
-        if (!File.Exists(file))
+        // Radio Net ships nations.txt in its own voices folder; a pack that carries one (Radio English) serves as well.
+        string file = new[] { VoiceLibrary.VoicesDirectory }.Concat(VoicePacks.Installed.Select(p => p.Directory))
+            .Select(d => Path.Combine(d, "nations.txt")).FirstOrDefault(File.Exists);
+        if (file == null)
         {
             Rig.Log.Warn("nations.txt missing: every country goes in the group 'Other'.");
             return groups;

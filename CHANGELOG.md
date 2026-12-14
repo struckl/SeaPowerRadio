@@ -10,6 +10,7 @@
 - Every call goes on Keel Sound's speech net: one net with the game's lines and other mods' lines
 - Voice clips load through Keel Sound's shared clip cache (256 MB for all mods) instead of an own 96 MB cache
 - Radio volume moved to Keel's Options tab (Options > Keel > Sound, 0 to 100 %, applies at once); the per-kind volumes stay
+- Radio Net ships no voices: they come as packs (R.A.T.S. Radio English); the country groups and the default phrase map read from a pack when Radio Net has none
 - Urgent calls on air are never cut by the next urgent one; the net goes on while the game is paused
 - Clips of a call stay loaded until the call is built (none lost to the shared cache meanwhile)
 - Launch lines name the weapon from Keel Sound's voice line (no own hook on the launch any more)

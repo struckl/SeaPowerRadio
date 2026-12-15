@@ -7,7 +7,7 @@ using SeaPowerRadio.Voices;
 namespace SeaPowerRadio.Ui;
 
 /// <summary>
-/// The mod's settings as a group "Rats Radio" at the bottom of the Audio tab of the game's Options menu. The page
+/// The mod's settings as a group "R.A.T.S. Radio Net" at the bottom of the Audio tab of the game's Options menu. The page
 /// (OptionsMenuView) is a Noesis XAML control whose Audio tab is a vertical StackPanel of rows (a Grid with label,
 /// slider and value for the volumes, CheckBoxes below). When a view has loaded its XAML (its constructor) the group
 /// is built in code and appended to that panel, found through the named "cb_MuteSoundInPause" check box (or, if
@@ -67,7 +67,7 @@ internal static class OptionsPage
     {
         var look = new Look(view);
 
-        var header = new Noesis.TextBlock { Tag = GroupTag, Text = "Rats Radio", Margin = new Noesis.Thickness(0, 12, 0, 4) };
+        var header = new Noesis.TextBlock { Tag = GroupTag, Text = Plugin.Name, Margin = new Noesis.Thickness(0, 12, 0, 4) };
         if (look.Header != null)
             header.Style = look.Header;
         panel.Children.Add(header);
@@ -87,9 +87,11 @@ internal static class OptionsPage
         panel.Children.Add(Check(look, "Moods", Settings.Moods,
             "On: units sound stressed in danger and combat, pleased after a kill or a rescue, low after a failure. Off: every call calm, as before. Applies from the next call."));
         panel.Children.Add(Check(look, "Overlapping voices", Settings.OverlapVoices,
-            "On: several stations can talk over each other like a busy net (up to the number in the config file, 3 by default). Off: one call at a time, the others wait."));
+            "On: several stations can talk over each other like a busy net (up to the number in the config file, 3 by default), a little left and right. Off: one call at a time, the others wait."));
 
-        panel.Children.Add(Slider(look, "Radio volume", "Master volume of all radio calls, on top of the game's voice volume.", Settings.Volume, 2f));
+        ConfigEntry<float> radioVolume = Radio.RadioPlayer.Online ? NetVolume() : null;
+        if (radioVolume != null)
+            panel.Children.Add(Slider(look, "Radio volume", "Volume of all radio calls on top of the game's voice slider; the same slider as on Keel's tab (Options > Keel > Sound).", radioVolume, 1f));
         panel.Children.Add(Slider(look, "Radio static", "Hiss and crackle under the voices. 0 = clean voice, 100 % = the default amount. Applies from the next call.", Settings.RadioNoise, 1.5f));
 
         panel.Children.Add(Note(look, "Volume per kind of call (100 % = default):"));
@@ -227,6 +229,10 @@ internal static class OptionsPage
         };
         return box;
     }
+
+    // Own method: it touches Keel Sound, so it is only compiled where Keel Sound is there (Online).
+    [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
+    private static ConfigEntry<float> NetVolume() => Radio.KeelNet.VolumeSetting;
 
     private static Noesis.Grid Slider(Look look, string label, string tip, ConfigEntry<float> entry, float max)
     {

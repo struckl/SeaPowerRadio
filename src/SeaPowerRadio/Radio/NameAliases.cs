@@ -198,7 +198,7 @@ internal static class NameAliases
     private static void EnsureUserFile() => UserFiles.Ensure(UserFile, Template, "aliases");
 
     private const string Template =
-@"# Rats Radio: your own ship names. Read at every mission start. Workshop updates never touch this file.
+@"# R.A.T.S. Radio Net: your own ship names. Read at every mission start. Workshop updates never touch this file.
 #
 #   game name = name to say | voice
 #

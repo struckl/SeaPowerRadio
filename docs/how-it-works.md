@@ -76,12 +76,13 @@ Class `SeaPower.VoiceMessage : Singleton<VoiceMessage>` (`Seapower/VoiceMessage.
   `PlayAircraftAltitude(…)`, `AddVoiceToSequence(…)` -> private
   `SubmitMessage(string clip, ObjectBase speaker, string nation, int number, string format, bool sequence, bool altitude)`
   and `AppendMessage(string clip, ObjectBase speaker, string nation, int number, string format)`.
-- => The stock voice router is a **Harmony prefix on `SubmitMessage` and `AppendMessage`** that returns `false` and
-  hands `(key, speaker, nation, number, format)` on. The speaker is the actual `ObjectBase` for unit lines and `null`
+- => Keel Sound hooks both and hands each line to the stock voice router first (**take-over of `voice.line`**,
+  `Radio/KeelNet.cs`): a line the router accepts is never queued by the game, and `SoundEvent.Line` carries
+  `(key, nation, number, appended, frame)`, `SoundEvent.Unit` the speaker. The speaker is the actual `ObjectBase` for unit lines and `null`
   for task force reports (contacts) - then the mod picks the reporting unit itself. Every stock event arrives with its
   semantic key; nothing has to be rediscovered.
-- Playback: two `AudioSource`s on the mixer group `audio/Master → Voice` (2D, `ignoreListenerPause`). The mod plays on
-  the same group, so the game's voice volume slider still applies.
+- Playback: two `AudioSource`s on the mixer group `audio/Master → Voice` (2D, `ignoreListenerPause`). Radio Net speaks on
+  Keel Sound's speech net through its own bus on that group, so the game's voice volume slider still applies.
 - The game's queue logic: priority <= 2 is urgent (pre-empts); `command:*` 0.3 s debounce and same-owner supersede;
   `contact:new|classified|faded` with a 2 s gap between contact reports, stale after 8 s; routine lines stale after
   20 s; at most 64 pending; the second channel ducked to 0.45 (option `SimultaneousVoiceovers`).
@@ -101,9 +102,10 @@ Key `ContactFaded`, one call site: `Taskforce.CheckContactFadedMessage()`. Every
 contacts that faded; one -> `PlayVoiceSequence("ContactFaded", nation, trackId)`, several -> only a text alert. **No
 hysteresis, no per-contact cooldown**: a flickering contact is re-announced every few seconds. (A stored "report
 after +5 s" timestamp is never read.) Without any mod: Options > Audio > **Report Faded Contacts** off. A silent-WAV
-override in voice.ini doesn't work - the track number digits still play. The mod mutes the game's three contact
-callouts (`Taskforce.CheckNewContactMessage`, `CheckContactClassifiedMessage`, `CheckContactFadedMessage`) and keeps
-its own book per contact (`Contacts/ContactReporter.cs`): hysteresis, cooldowns, flicker detection.
+override in voice.ini doesn't work - the track number digits still play. R.A.T.S. Command Tools mutes the game's three
+contact callouts (`Taskforce.CheckNewContactMessage`, `CheckContactClassifiedMessage`, `CheckContactFadedMessage`) and
+keeps its own book per contact (its `Reports/ContactReporter.cs`): hysteresis, cooldowns, flicker detection. Radio Net
+speaks those reports; without Command Tools it leaves the game's contact lines to the game.
 
 ### Keys that don't say what the mod's lines say
 
@@ -156,7 +158,7 @@ Pipeline: `AttackingState.MouseAction` (click-time checks - the only ones with f
 `WeaponBase.CommonLaunchSettings` -> `RecordWeaponLaunch` + `LaunchVoiceover`.
 
 **`WeaponSystem.EngageState`** (`_engageState`, per weapon system, re-evaluated every frame while engaging) already
-holds the reason - `WhyNot/WhyNotMonitor.cs` reads it and speaks it once it has blocked an order for a moment: `TargetTooClose`, `TargetTooFar`, `MissileCanNotReachTarget`, `NoLOSToTarget`,
+holds the reason - R.A.T.S. Command Tools (`Reports/WhyNotMonitor.cs` there) reads it and Radio Net speaks it once it has blocked an order for a moment: `TargetTooClose`, `TargetTooFar`, `MissileCanNotReachTarget`, `NoLOSToTarget`,
 `TargetIsNotDetectableByFCR`, `TargetIsBeyondFCRHorizon`, **`NotInRearAspect`**, `LauncherTooHigh/Low`,
 `TargetIsNotInFiringArcs`, `PrelaunchSensorAlignment`, `TVSeekerCantSeeTarget`, `SpeedTooLow/High`,
 `EngagementNotAllowed`, `FirerateDelay`, ... - localized (`ui.ini` `Status/Weapon_<state>`) but shown only for the

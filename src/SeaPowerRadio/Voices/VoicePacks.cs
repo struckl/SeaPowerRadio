@@ -111,7 +111,8 @@ internal static class VoicePacks
             {
                 if (!pack.LoadContent(baseCatalog))
                     continue;
-                if (baseCatalog == null && string.Equals(Path.GetFullPath(pack.Directory), baseDir, StringComparison.OrdinalIgnoreCase))
+                // The default stock map: the base's own pack, or (Radio Net ships no voices) the NATO pack, which loads first.
+                if (baseCatalog == null && (pack.Id == NatoId || string.Equals(Path.GetFullPath(pack.Directory), baseDir, StringComparison.OrdinalIgnoreCase)))
                     baseCatalog = pack.Catalog;
                 All.Add(pack);
             }
@@ -144,7 +145,7 @@ internal static class VoicePacks
         values.TryGetValue("MinBaseVersion", out string min);
         if (VoicePack.ParseVersion(min, new Version(0, 0)) > baseVersion)
         {
-            Rig.Log.Warn($"Mood pack {dir} needs Rats Radio {min} or newer (this is {baseVersion}), skipped.");
+            Rig.Log.Warn($"Mood pack {dir} needs R.A.T.S. Radio Net {min} or newer (this is {baseVersion}), skipped.");
             return;
         }
         VoicePack pack = ById(packId ?? NatoId);

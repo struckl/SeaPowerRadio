@@ -1,5 +1,32 @@
 # Changelog
 
+## Unreleased
+
+### Radio Net on Keel Sound
+
+- Renamed in the game to R.A.T.S. Radio Net (mod list, Keel's list, Options group); folder, GUID and DLL stay
+- Needs Keel with Keel Sound, Keel's new sound interface; without it the mod says nothing and logs why
+- The game's voice lines come through Keel Sound's take-over of `voice.line`: no own hook on the game's voice queue any more
+- Every call goes on Keel Sound's speech net: one net with the game's lines and other mods' lines
+- Voice clips load through Keel Sound's shared clip cache (256 MB for all mods) instead of an own 96 MB cache
+- Radio volume moved to Keel's Options tab (Options > Keel > Sound, 0 to 100 %, applies at once); the per-kind volumes stay
+- Radio Net ships no voices: they come as packs (R.A.T.S. Radio English); the country groups and the default phrase map read from a pack when Radio Net has none
+- Urgent calls on air are never cut by the next urgent one; the net goes on while the game is paused
+- Clips of a call stay loaded until the call is built (none lost to the shared cache meanwhile)
+- Launch lines name the weapon from Keel Sound's voice line (no own hook on the launch any more)
+- Radio volume also on the mod's own Audio options group again (the same slider as on Keel's tab)
+- Overlapping voices and Voices at once stay: Radio Net has its own channel on the speech net, up to 4 calls at once, a little left and right
+- A newer report of the same unit and phrase replaces the one still waiting (the latest bearing, not every one)
+- The callsign is left out when the call before on the net was the same unit (decided when a call is queued, not when it plays)
+
+### Reports moved to R.A.T.S. Command Tools
+
+- Why-not, contact reports, fuel calls, landing check, search and rescue, clickable units and tracks, RTB highlight, unit roles and the order queue window (F8) left Radio Net: they live in R.A.T.S. Command Tools, one copy each
+- Radio Net speaks Command Tools' reports in the reporting unit's voice, callsign and mood (`rats.radio.say`, [docs/rats-bus.md](docs/rats-bus.md)); messages still stay until spoken
+- Radio Net without Command Tools: no reports of its own, the game's own contact lines play in the game's voice, no "queued, number three" or "holding formation" replies
+- Their settings left Radio Net's config (sections 3 to 7 and "Clickable units and tracks"): set them in Command Tools' config; Command Tools copies a player's old values from Radio's config once, on its very first start, and changes in Radio's file count no more after that
+- In-game description (Mod Manager) names Command Tools for the reports
+
 ## 1.7.1 - 2026-11-22 - shorter R.A.T.S. Rigging notice
 
 - Changed: the built-in copy of R.A.T.S. Rigging is 1.0.1. Its notice about the Workshop item is one sentence and three bullets, and says what Rigging is: just a code library.

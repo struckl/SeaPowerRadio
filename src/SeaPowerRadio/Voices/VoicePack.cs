@@ -112,7 +112,7 @@ internal sealed class VoicePack
         Version min = ParseVersion(Get(values, "MinBaseVersion"), new Version(0, 0));
         if (min > baseVersion)
         {
-            Rig.Log.Warn($"Voice pack '{id}' ({directory}) needs Rats Radio {min} or newer (this is {baseVersion}), skipped.");
+            Rig.Log.Warn($"Voice pack '{id}' ({directory}) needs R.A.T.S. Radio Net {min} or newer (this is {baseVersion}), skipped.");
             return null;
         }
         WarnIfNotEnglish(Get(values, "Language"));

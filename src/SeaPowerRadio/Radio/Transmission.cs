@@ -28,10 +28,18 @@ internal sealed class Transmission
     public bool Urgent => Role == CallRole.Alert;
 
     /// <summary>
-    /// Queue order: alerts first, then units answering the player - an order should be acknowledged right away,
-    /// like the stock system's command channel - then reports by priority.
+    /// Its place on Keel Sound's speech net (1 most urgent ... 7): alerts first, then units answering the player - an order
+    /// should be acknowledged right away, like the stock system's command channel - then reports by their own priority.
     /// </summary>
-    public int Rank => Role == CallRole.Alert ? -1000 + Priority : Role == CallRole.Reply ? -100 : Priority;
+    public int NetPriority => Role == CallRole.Alert ? Math.Min(Math.Max(Priority, 1), 2)
+        : Role == CallRole.Reply ? 3
+        : Math.Min(Math.Max(Priority + 1, 4), 7);
+
+    /// <summary>
+    /// A newer report of the same unit and phrase takes the place of one still waiting: the latest bearing or fuel state, not
+    /// every one. Replies and alerts each stay (two orders, two answers).
+    /// </summary>
+    public string RepeatKey => Role == CallRole.Report && Phrase != null ? $"{Speaker?.Callsign}:{Phrase}" : null;
 }
 
 /// <summary>

@@ -31,7 +31,7 @@ if (AppDomain.CurrentDomain.GetData("rats.radio.say") is Func<object, string[], 
   unit's voice, callsign and mood, and queues the call by its catalog priority (alerts cut in, replies before reports).
 - `phrases`: phrase keys of the unit's voice pack catalog (`catalog.txt`), in order, one transmission.
 - `numbers`: one per phrase; `-1` = no number. A number goes into the phrase's slot (bearing, track, altitude, count).
-- Returns `true` if the call was queued. `false`: no mission, Keel without Keel Sound, a country that keeps the game's
+- Returns `true` if the call was queued. `false`: no mission, Keel without Keel Audio, a country that keeps the game's
   voice, or the voice has no clip for the phrase. The caller's own message then stands alone. It never throws.
 - Messages: raise the message bottom right first, then call `say` in the same frame. Radio Net takes the messages raised
   for that unit in that frame and keeps them visible until the call was spoken, with the amber bar while it is spoken.
@@ -45,7 +45,7 @@ if (AppDomain.CurrentDomain.GetData("rats.radio.say") is Func<object, string[], 
   - `whynot` missing: no "queued, number three in line" for a stacked attack order, no "holding formation" for a VID
     order to a wingman in formation.
 - Order on shared game methods:
-  - `VoiceMessage.SubmitMessage`: Command Tools listens with high Harmony priority, before Keel Sound's take-over that
+  - `VoiceMessage.SubmitMessage`: Command Tools listens with high Harmony priority, before Keel Audio's take-over that
     hands the line to Radio Net; it has released the wingman or raised its message by then.
   - `MainGameViewModel.AlertyMcAlertFace` (message setter): Command Tools makes the links first (high priority), Radio Net
     may then replace the setter to keep messages until spoken.

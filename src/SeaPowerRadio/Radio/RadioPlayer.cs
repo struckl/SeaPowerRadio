@@ -12,7 +12,7 @@ using Random = UnityEngine.Random;
 namespace SeaPowerRadio.Radio;
 
 /// <summary>
-/// The radio net, on Keel Sound's speech net (<see cref="KeelNet"/>): every call is built here (clips, mood, callsign, the radio
+/// The radio net, on Keel Audio's speech net (<see cref="KeelNet"/>): every call is built here (clips, mood, callsign, the radio
 /// sound of <see cref="RadioFx"/>) and said there, one at a time, together with the game's lines and other mods' lines.
 /// - Urgent calls (alerts) cut into a less urgent call; replies to the player's orders go before routine reports (<see cref="Transmission.NetPriority"/>).
 /// - Calls go stale: replies after 6 s, routine reports after 8 s, the rest after 15 s - a late "copy" is worse than none.
@@ -35,11 +35,11 @@ internal sealed class RadioPlayer
 
     public RadioPlayer(MonoBehaviour host) => this.host = host;
 
-    /// <summary>True once Keel Sound carries the net (<see cref="Connect"/>); without it no call is said and the game keeps its voices.</summary>
+    /// <summary>True once Keel Audio carries the net (<see cref="Connect"/>); without it no call is said and the game keeps its voices.</summary>
     public static bool Online { get; private set; }
 
     /// <summary>
-    /// Links the mod to Keel Sound, once at the start. On a Keel without Keel Sound (an older one) the link class cannot load:
+    /// Links the mod to Keel Audio, once at the start. On a Keel without Keel Audio (an older one) the link class cannot load:
     /// that is caught here, logged once, and the mod stays silent while its other features run.
     /// </summary>
     public static void Connect()
@@ -51,16 +51,16 @@ internal sealed class RadioPlayer
         }
         catch (Exception ex) when (ex is FileNotFoundException || ex is TypeLoadException || ex is MissingMethodException)
         {
-            missing = "this Keel has no Keel Sound (update Keel)";
+            missing = "this Keel has no Keel Audio (update Keel)";
         }
         Online = missing == null;
         if (Online)
-            Rig.Log.Info("Radio Net speaks through Keel Sound.");
+            Rig.Log.Info("Radio Net speaks through Keel Audio.");
         else
-            Rig.Log.Error($"Radio Net needs Keel with Keel Sound: {missing}. No call is said; the game keeps its own voice lines.");
+            Rig.Log.Error($"Radio Net needs Keel with Keel Audio: {missing}. No call is said; the game keeps its own voice lines.");
     }
 
-    // The calls into KeelNet sit in their own methods: a method is compiled at its first call, so on a Keel without Keel Sound
+    // The calls into KeelNet sit in their own methods: a method is compiled at its first call, so on a Keel without Keel Audio
     // only these fail, and only Link is ever called there.
     [MethodImpl(MethodImplOptions.NoInlining)]
     private static string Link() => KeelNet.Start();

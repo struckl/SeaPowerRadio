@@ -2,20 +2,20 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using SeaPower;
-using SeaPowerKeel.Sound;
+using SeaPowerKeel.Audio;
 using SeaPowerRadio.Core;
 using UnityEngine;
 
 namespace SeaPowerRadio.Radio;
 
 /// <summary>
-/// Radio Net's one link to Keel Sound (Keel's sound interface, SeaPowerKeel.Sound.dll), and the only class that names its types:
-/// on a Keel without Keel Sound the first call here fails to load, <see cref="RadioPlayer.Connect"/> catches that, and the
+/// Radio Net's one link to Keel Audio (Keel's sound interface, SeaPowerKeel.Audio.dll), and the only class that names its types:
+/// on a Keel without Keel Audio the first call here fails to load, <see cref="RadioPlayer.Connect"/> catches that, and the
 /// rest of the mod never touches this class.
 /// - The game's voice lines: taken over (voice.line) where the stock voice router says the unit speaks them itself.
-/// - Every call: said on Keel Sound's speech net, one at a time, shared with the game's lines and other mods' lines.
+/// - Every call: said on Keel Audio's speech net, one at a time, shared with the game's lines and other mods' lines.
 /// - The volume: a bus of its own on Keel's Options tab, on the game's voice slider.
-/// - Clips: loaded through Keel Sound's shared cache.
+/// - Clips: loaded through Keel Audio's shared cache.
 /// </summary>
 internal static class KeelNet
 {
@@ -36,35 +36,35 @@ internal static class KeelNet
 
     /// <summary>
     /// Registers the bus and the take-over of the game's voice lines. Returns why the net cannot speak at all, or null.
-    /// A Keel Sound without the voice line point still carries the mod's own calls; the game then keeps its voice lines.
+    /// A Keel Audio without the voice line point still carries the mod's own calls; the game then keeps its voice lines.
     /// </summary>
     [MethodImpl(MethodImplOptions.NoInlining)]
     public static string Start()
     {
-        if (!KeelSound.Running)
-            return "Keel Sound did not start (Keel's report says why)";
-        bus = KeelSound.Buses.Register(BusId, Plugin.Name, GameBus.Voice, 1f, BusPriority.High);
+        if (!KeelAudio.Running)
+            return "Keel Audio did not start (Keel's report says why)";
+        bus = KeelAudio.Buses.Register(BusId, Plugin.Name, GameBus.Voice, 1f, BusPriority.High);
         Channel();
         Settings.OverlapVoices.SettingChanged += (s, e) => Channel();
         Settings.MaxOverlap.SettingChanged += (s, e) => Channel();
-        SoundPoint voice = KeelSound.Point(SoundPoints.VoiceLine);
+        SoundPoint voice = KeelAudio.Point(SoundPoints.VoiceLine);
         if (voice != null && voice.Supports(SoundVerb.TakeOver))
-            KeelSound.TakeOver(SoundPoints.VoiceLine, Accept, _ => StockVoiceRouter.Speak());
+            KeelAudio.TakeOver(SoundPoints.VoiceLine, Accept, _ => StockVoiceRouter.Speak());
         else
-            Rig.Log.Warn($"Keel Sound cannot take over the game's voice lines here ({voice?.Unavailable ?? "no voice.line point"}): " +
+            Rig.Log.Warn($"Keel Audio cannot take over the game's voice lines here ({voice?.Unavailable ?? "no voice.line point"}): " +
                          "the game speaks its own lines, Radio Net only its reports.");
         return null;
     }
 
     // Radio Net's own channel on the net: with Overlapping voices several calls at once, each a little to one side, a new one
-    // joining about a second after the last began (the net Radio had before Keel Sound).
+    // joining about a second after the last began (the net Radio had before Keel Audio).
     private static void Channel()
     {
         bool overlap = Settings.OverlapVoices.Value;
-        KeelSound.Speech.Channel(ChannelId, 0f, overlap ? Settings.MaxOverlap.Value : 1, overlap ? 0.25f : 0f, overlap ? 1f : 0f);
+        KeelAudio.Speech.Channel(ChannelId, 0f, overlap ? Settings.MaxOverlap.Value : 1, overlap ? 0.25f : 0f, overlap ? 1f : 0f);
     }
 
-    // Keel Sound asks before the game queues a line: true = Radio Net says it (the router has built the call), the game never queues it.
+    // Keel Audio asks before the game queues a line: true = Radio Net says it (the router has built the call), the game never queues it.
     private static bool Accept(SoundEvent sound)
     {
         VoiceLine line = sound.Line;
@@ -81,13 +81,13 @@ internal static class KeelNet
     }
 
     [MethodImpl(MethodImplOptions.NoInlining)]
-    public static IDisposable Hold(AudioClip clip) => KeelSound.Clips.Hold(clip);
+    public static IDisposable Hold(AudioClip clip) => KeelAudio.Clips.Hold(clip);
 
     /// <summary>The R.A.T.S. Radio Net bus's saved volume (Keel's tab shows it too), for the mod's own page.</summary>
     public static BepInEx.Configuration.ConfigEntry<float> VolumeSetting => bus?.Setting;
 
     [MethodImpl(MethodImplOptions.NoInlining)]
-    public static void Load(string path, Action<AudioClip> done) => KeelSound.Clips.Load(path, done);
+    public static void Load(string path, Action<AudioClip> done) => KeelAudio.Clips.Load(path, done);
 
     /// <summary>
     /// Puts a built call on the speech net. <paramref name="pause"/> is the quiet after it before the next call on its channel. False when the net refused it; the caller then drops the call and its clip.
@@ -95,7 +95,7 @@ internal static class KeelNet
     [MethodImpl(MethodImplOptions.NoInlining)]
     public static bool Say(Transmission t, AudioClip clip, float volume, float staleAfter, float pause)
     {
-        SpeechHandle handle = KeelSound.Speech.Say(new SpeechLine
+        SpeechHandle handle = KeelAudio.Speech.Say(new SpeechLine
         {
             Clips = new[] { clip },
             PauseAfter = pause,
@@ -147,5 +147,5 @@ internal static class KeelNet
 
     /// <summary>Takes back every call of the mod, waiting or on air; the next <see cref="Tick"/> reports them done.</summary>
     [MethodImpl(MethodImplOptions.NoInlining)]
-    public static void Clear() => KeelSound.Speech.Clear();
+    public static void Clear() => KeelAudio.Speech.Clear();
 }

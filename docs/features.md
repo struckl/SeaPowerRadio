@@ -33,7 +33,7 @@ Everything the mod does, in full. The short list is in the [README](../README.md
   Details: [docs/squadron-voices.md](docs/squadron-voices.md).
 - Overlapping voices (on by default): a new call starts 0.6 to 1.4 seconds after the last one began, while that one is
   still playing. Up to 3 at once (Voices at once in the config file, 2 to 4), a little left and right, never the
-  same unit twice: Radio Net's own channel on Keel Sound's speech net. Off: one voice at a time.
+  same unit twice: Radio Net's own channel on Keel Audio's speech net. Off: one voice at a time.
 - Moods (1.5.0): every voice also has stressed, happy and sad takes.
   - Stressed: warnings and weapons calls, and the unit for a minute after its own warning (missile inbound, we're hit,
     flooding).
@@ -54,7 +54,7 @@ Everything the mod does, in full. The short list is in the [README](../README.md
 - The same phrase from a whole flight is said at most twice.
 - Radio sound per transmission: carrier hiss, mic click, crackle, squelch tail. It plays through the game's voice
   channel, so the game's voice volume slider applies.
-- Every call goes on Keel Sound's speech net: one voice at a time, shared with the game's own lines and other mods'
+- Every call goes on Keel Audio's speech net: one voice at a time, shared with the game's own lines and other mods'
   lines, with a short varying quiet after each call. A newer report of the same unit replaces the one still waiting.
 - Radio volume: the R.A.T.S. Radio Net slider under Sound on the Keel tab of the Options, on top of the game's voice slider.
 - The message of a call stays bottom right until it has been spoken, with a thin marker on the one being spoken.

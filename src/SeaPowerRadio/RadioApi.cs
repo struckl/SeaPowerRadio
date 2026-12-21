@@ -12,7 +12,7 @@ namespace SeaPowerRadio;
 /// - The unit is resolved in the roster: its own voice, mood and callsign. Null = the task force's command voice.
 /// - The messages raised for that unit in this same frame are pinned to the call until it was spoken (AlertLink), so
 /// a mod raises its message first and calls this right after.
-/// - False (nothing queued) when no mission is running, Keel Sound is missing, the unit has no voice (game voice country)
+/// - False (nothing queued) when no mission is running, Keel Audio is missing, the unit has no voice (game voice country)
 /// or the voice has no clip for the phrase; the caller's message then stands alone.
 /// Called from other assemblies: it never throws.
 /// </summary>

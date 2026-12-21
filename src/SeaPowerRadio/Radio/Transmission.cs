@@ -28,7 +28,7 @@ internal sealed class Transmission
     public bool Urgent => Role == CallRole.Alert;
 
     /// <summary>
-    /// Its place on Keel Sound's speech net (1 most urgent ... 7): alerts first, then units answering the player - an order
+    /// Its place on Keel Audio's speech net (1 most urgent ... 7): alerts first, then units answering the player - an order
     /// should be acknowledged right away, like the stock system's command channel - then reports by their own priority.
     /// </summary>
     public int NetPriority => Role == CallRole.Alert ? Math.Min(Math.Max(Priority, 1), 2)

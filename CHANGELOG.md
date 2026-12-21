@@ -2,18 +2,18 @@
 
 ## Unreleased
 
-### Radio Net on Keel Sound
+### Radio Net on Keel Audio
 
 - Renamed in the game to R.A.T.S. Radio Net (mod list, Keel's list, Options group); folder, GUID and DLL stay
-- Needs Keel with Keel Sound, Keel's new sound interface; without it the mod says nothing and logs why
-- The game's voice lines come through Keel Sound's take-over of `voice.line`: no own hook on the game's voice queue any more
-- Every call goes on Keel Sound's speech net: one net with the game's lines and other mods' lines
-- Voice clips load through Keel Sound's shared clip cache (256 MB for all mods) instead of an own 96 MB cache
-- Radio volume moved to Keel's Options tab (Options > Keel > Sound, 0 to 100 %, applies at once); the per-kind volumes stay
+- Needs Keel with Keel Audio, Keel's new sound interface; without it the mod says nothing and logs why
+- The game's voice lines come through Keel Audio's take-over of `voice.line`: no own hook on the game's voice queue any more
+- Every call goes on Keel Audio's speech net: one net with the game's lines and other mods' lines
+- Voice clips load through Keel Audio's shared clip cache (256 MB for all mods) instead of an own 96 MB cache
+- Radio volume moved to Keel's Options tab (Options > Keel > Audio, 0 to 100 %, applies at once); the per-kind volumes stay
 - Radio Net ships no voices: they come as packs (R.A.T.S. Radio English); the country groups and the default phrase map read from a pack when Radio Net has none
 - Urgent calls on air are never cut by the next urgent one; the net goes on while the game is paused
 - Clips of a call stay loaded until the call is built (none lost to the shared cache meanwhile)
-- Launch lines name the weapon from Keel Sound's voice line (no own hook on the launch any more)
+- Launch lines name the weapon from Keel Audio's voice line (no own hook on the launch any more)
 - Radio volume also on the mod's own Audio options group again (the same slider as on Keel's tab)
 - Overlapping voices and Voices at once stay: Radio Net has its own channel on the speech net, up to 4 calls at once, a little left and right
 - A call dropped while it waited (old news, replaced by a newer one) no longer lights up its message, and the log says it was dropped instead of spoken

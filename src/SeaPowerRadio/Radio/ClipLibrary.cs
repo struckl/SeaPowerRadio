@@ -9,7 +9,7 @@ namespace SeaPowerRadio.Radio;
 
 /// <summary>
 /// The voice clips of the installed packs (&lt;pack&gt;/&lt;persona&gt;/&lt;key&gt;.mp3, voice = packId/personaId), loaded on demand
-/// through Keel Sound's clip cache, which every mod shares and which unloads what nobody asked for in a while. The library is
+/// through Keel Audio's clip cache, which every mod shares and which unloads what nobody asked for in a while. The library is
 /// ~27k clips; a mission only ever touches a few hundred, so nothing is preloaded.
 /// </summary>
 internal static class ClipLibrary
@@ -29,7 +29,7 @@ internal static class ClipLibrary
     }
 
     /// <summary>
-    /// Loads every clip of a transmission; missing clips come back null and are skipped by the caller. Keel Sound may unload
+    /// Loads every clip of a transmission; missing clips come back null and are skipped by the caller. Keel Audio may unload
     /// a clip again once its cache is full: each loaded clip is held (<paramref name="holds"/>) until the caller has built the call
     /// and disposes them.
     /// </summary>

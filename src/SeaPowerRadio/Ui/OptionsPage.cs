@@ -91,7 +91,7 @@ internal static class OptionsPage
 
         ConfigEntry<float> radioVolume = Radio.RadioPlayer.Online ? NetVolume() : null;
         if (radioVolume != null)
-            panel.Children.Add(Slider(look, "Radio volume", "Volume of all radio calls on top of the game's voice slider; the same slider as on Keel's tab (Options > Keel > Sound).", radioVolume, 1f));
+            panel.Children.Add(Slider(look, "Radio volume", "Volume of all radio calls on top of the game's voice slider; the same slider as on Keel's tab (Options > Keel > Audio).", radioVolume, 1f));
         panel.Children.Add(Slider(look, "Radio static", "Hiss and crackle under the voices. 0 = clean voice, 100 % = the default amount. Applies from the next call.", Settings.RadioNoise, 1.5f));
 
         panel.Children.Add(Note(look, "Volume per kind of call (100 % = default):"));
@@ -230,7 +230,7 @@ internal static class OptionsPage
         return box;
     }
 
-    // Own method: it touches Keel Sound, so it is only compiled where Keel Sound is there (Online).
+    // Own method: it touches Keel Audio, so it is only compiled where Keel Audio is there (Online).
     [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
     private static ConfigEntry<float> NetVolume() => Radio.KeelNet.VolumeSetting;
 

@@ -19,7 +19,7 @@ namespace SeaPowerRadio.Radio;
 ///   in between: whether the call was left to the game decides for its pieces (<see cref="PassAppended"/>).
 /// - A message bottom right and the call that speaks it are raised in the same frame, by the game and by R.A.T.S.
 ///   Command Tools alike (<see cref="AlertLink.TakeFor"/>).
-/// - R.A.T.S. Command Tools' prefix on VoiceMessage.SubmitMessage runs before Keel Sound's (it sets a high priority):
+/// - R.A.T.S. Command Tools' prefix on VoiceMessage.SubmitMessage runs before Keel Audio's (it sets a high priority):
 ///   by the time a line reaches the router, Command Tools has raised its why-not message or released a wingman.
 /// </summary>
 internal static class CallOrder
@@ -30,8 +30,8 @@ internal static class CallOrder
 }
 
 /// <summary>
-/// Decides, for every voice line the game asks for, whether the mod speaks it instead. Keel Sound asks before the game
-/// queues the line (<see cref="KeelNet"/>, take-over of voice.line): true takes the line from the game, and Keel Sound then
+/// Decides, for every voice line the game asks for, whether the mod speaks it instead. Keel Audio asks before the game
+/// queues the line (<see cref="KeelNet"/>, take-over of voice.line): true takes the line from the game, and Keel Audio then
 /// hands it over at once (<see cref="Speak"/>).
 /// - Known key with a phrase -> the speaking unit's own voice and callsign say it.
 /// - Known key without a phrase (contact report building blocks...) -> muted while R.A.T.S. Command Tools reports
@@ -46,7 +46,7 @@ internal static class StockVoiceRouter
 
     private static readonly HashSet<string> ContactStockKeys = new HashSet<string>(ClipRules.ContactStockKeys);
 
-    // The call built for the line just accepted; Keel Sound hands that line over right after, in the same call.
+    // The call built for the line just accepted; Keel Audio hands that line over right after, in the same call.
     private static Transmission accepted;
 
     /// <summary>True when the mod speaks the line itself (or swallows it with the call it belongs to); false = the game plays it.</summary>

@@ -6,22 +6,22 @@
   <PropertyGroup>
     <AssemblyName>SeaPowerRadio</AssemblyName>
     <RootNamespace>SeaPowerRadio</RootNamespace>
-    <Product>Radio Net: per-unit radio voices for Sea Power, through Keel Sound; speaks the reports of R.A.T.S. Command Tools.</Product>
+    <Product>Radio Net: per-unit radio voices for Sea Power, through Keel Audio; speaks the reports of R.A.T.S. Command Tools.</Product>
     <Version>1.7.1</Version>
     <AllowUnsafeBlocks>false</AllowUnsafeBlocks>
     <!--The mod files (_info.ini, voices) sit at the repo root, not next to the project.-->
     <ModFilesRoot>..\..\mod\</ModFilesRoot>
     <RatsWorkspace Condition="'$(RatsWorkspace)' == ''">$([MSBuild]::GetDirectoryNameOfFileAbove($(MSBuildProjectDirectory), mods.json))</RatsWorkspace>
     <RatsRigging Condition="'$(RatsRigging)' == ''">$([MSBuild]::EnsureTrailingSlash('$(RatsWorkspace)'))SeaPowerRigging\</RatsRigging>
-    <!--Keel Sound (SeaPowerKeel.Sound.dll), compile only: Keel ships it. Default: the Release build of the Keel repo in the
-        workspace (dotnet build src\SeaPowerKeel.Sound -c Release there first); -p:KeelSoundRef=<dll> points at another copy.-->
-    <KeelSoundRef Condition="'$(KeelSoundRef)' == ''">$([MSBuild]::EnsureTrailingSlash('$(RatsWorkspace)'))SeaPowerKeel\src\SeaPowerKeel.Sound\bin\Release\netstandard2.1\SeaPowerKeel.Sound.dll</KeelSoundRef>
+    <!--Keel Audio (SeaPowerKeel.Audio.dll), compile only: Keel ships it. Default: the Release build of the Keel repo in the
+        workspace (dotnet build src\SeaPowerKeel.Audio -c Release there first); -p:KeelAudioRef=<dll> points at another copy.-->
+    <KeelAudioRef Condition="'$(KeelAudioRef)' == ''">$([MSBuild]::EnsureTrailingSlash('$(RatsWorkspace)'))SeaPowerKeel\src\SeaPowerKeel.Audio\bin\Release\netstandard2.1\SeaPowerKeel.Audio.dll</KeelAudioRef>
   </PropertyGroup>
 
   <Import Project="$(RatsRigging)build\Rats.Mod.props" />
 
   <ItemGroup>
-    <Reference Include="SeaPowerKeel.Sound"><HintPath>$(KeelSoundRef)</HintPath><Private>false</Private></Reference>
+    <Reference Include="SeaPowerKeel.Audio"><HintPath>$(KeelAudioRef)</HintPath><Private>false</Private></Reference>
     <Reference Include="UnityEngine.AudioModule"><HintPath>$(ManagedDir)\UnityEngine.AudioModule.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="UnityEngine.UnityWebRequestModule"><HintPath>$(ManagedDir)\UnityEngine.UnityWebRequestModule.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="UnityEngine.UnityWebRequestAudioModule"><HintPath>$(ManagedDir)\UnityEngine.UnityWebRequestAudioModule.dll</HintPath><Private>false</Private></Reference>

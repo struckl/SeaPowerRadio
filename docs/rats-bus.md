@@ -49,5 +49,6 @@ if (AppDomain.CurrentDomain.GetData("rats.radio.say") is Func<object, string[], 
     hands the line to Radio Net; it has released the wingman or raised its message by then.
   - `MainGameViewModel.AlertyMcAlertFace` (message setter): Command Tools makes the links first (high priority), Radio Net
     may then replace the setter to keep messages until spoken.
-- A Radio before Radio Net (1.x) still has the report features itself and sets no `rats.radio.version`; Command Tools
-  then stands down completely and logs that Radio should be updated.
+- A Radio before Radio Net (1.x) still has the report features itself. Command Tools tells it by its DLL, which has no class
+  `SeaPowerRadio.RatsBus` (so never rename that class here); it then stands down completely and says so in its log and in
+  Keel's report. A missing `rats.radio.version` does not decide it: Radio Net may start after Command Tools.

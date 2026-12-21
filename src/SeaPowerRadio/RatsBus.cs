@@ -9,7 +9,7 @@ namespace SeaPowerRadio;
 /// R.A.T.S. Command Tools has the same keys (its <c>RatsBus.cs</c> and <c>docs/radio-contract.md</c>); the contract is
 /// written down in <c>docs/rats-bus.md</c>.
 /// - <c>rats.radio.version</c> (string): Radio Net runs and knows this contract. Command Tools stands down for a Radio
-/// assembly without it (Radio 1.x, which still has the report features itself).
+/// assembly without this class (Radio 1.x, which still has the report features itself), so the class keeps its name.
 /// - <c>rats.radio.say</c> (<c>Func&lt;object, string[], int[], bool&gt;</c>): other mods speak over the net, see
 /// <see cref="RadioApi"/>.
 /// - <c>rats.commandtools.version</c> / <c>rats.commandtools.features</c> (strings): R.A.T.S. Command Tools runs, and

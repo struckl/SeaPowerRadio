@@ -16,6 +16,7 @@
 - Launch lines name the weapon from Keel Sound's voice line (no own hook on the launch any more)
 - Radio volume also on the mod's own Audio options group again (the same slider as on Keel's tab)
 - Overlapping voices and Voices at once stay: Radio Net has its own channel on the speech net, up to 4 calls at once, a little left and right
+- A call dropped while it waited (old news, replaced by a newer one) no longer lights up its message, and the log says it was dropped instead of spoken
 - A newer report of the same unit and phrase replaces the one still waiting (the latest bearing, not every one)
 - The callsign is left out when the call before on the net was the same unit (decided when a call is queued, not when it plays)
 

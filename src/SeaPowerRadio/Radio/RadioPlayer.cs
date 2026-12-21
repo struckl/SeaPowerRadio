@@ -120,8 +120,8 @@ internal sealed class RadioPlayer
     {
         live.Remove(t);
         AlertLink.Release(t);
-        if (how != "Spoken")
-            Rig.Log.Debug($"[radio] {how.ToLowerInvariant()}: {t.Text}");
+        if (how != "Spoken" && Settings.LogRadio.Value)
+            Rig.Log.Info($"[radio] {how.ToLowerInvariant()}: {t.Text}");
     }
 
     // A call still being built leaves the list (Prepare then stops); one on the net is taken back there.

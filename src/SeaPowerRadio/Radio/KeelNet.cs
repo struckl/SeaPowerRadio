@@ -127,7 +127,8 @@ internal static class KeelNet
         for (int i = lines.Count - 1; i >= 0; i--)
         {
             Line l = lines[i];
-            if (!l.OnAir && l.Handle.State != SpeechState.Waiting)
+            // Dropped or taken back while it waited: it never went on air, so its message must not light up.
+            if (!l.OnAir && l.Handle.State is (SpeechState.Speaking or SpeechState.Spoken or SpeechState.Cut))
             {
                 l.OnAir = true;
                 onAir(l.Call);

@@ -60,7 +60,7 @@ edge-tts (`generate.py`) remains as a fallback engine.
 | `radio.py` | the radio sound, split into the *voice* half (baked per clip) and the *transmission* half (hiss, click, crackle, squelch, loudness gain and soft limiter - once per transmission, at runtime); its `transmission()` follows the plugin's RadioFx step for step |
 | `reel.py` | stitches clips into transmissions like the plugin will, pauses at numbers closed up the same way -> `tools/voicegen/samples/` (`--as-cut`: joins as cut, for comparison; `--library`: another checkout's voices) |
 | `names.py` | in-game names: ship/shore short names and squadron callsign words from the game's language files, each bound to a few voices -> `mod/voices/names.txt` |
-| `rules.py` | the one source of the rules plugin and tools share: callsign words, clip number ranges, pauses at numbers, phrase groups (call volumes, moods), priority thresholds, the radio sound table |
+| `rules.py` | the one source of the rules plugin and tools share: callsign words, clip number ranges, pauses at numbers, phrase groups (call volumes), priority thresholds, the radio sound table |
 | `rules_cs.py` | writes `rules.py`, the named variants and a few phrase facts into `src/SeaPowerRadio/Radio/ClipRules.g.cs` |
 | `check_sync.py` | checks that `ClipRules.g.cs`, `catalog.txt` and `stockmap.txt` are current, that every phrase group and named variant exists, and that every stock key is mapped - run before a build and a render |
 | `check_library.py` | lists takes still missing from the rendered library |
@@ -104,7 +104,7 @@ src/SeaPowerRadio/        C# plugin (netstandard2.1, BepInEx 5 / HarmonyX)
                           pieces, how much pause each join keeps), ClipLibrary (on-demand loading through Keel Audio's clip cache), RadioFx
                           (joins the clips, hiss, click, crackle, squelch),
                           RadioPlayer (builds each call, hands it to Keel Audio's speech net), KeelNet (the one class naming Keel Audio types), CallCategory (call kind -> volume),
-                          Moods, NameAliases, StockVoiceRouter (stock line -> own voice),
+                          NameAliases, StockVoiceRouter (stock line -> own voice),
                           AlertLink (messages kept until spoken)
   Ui/                     OptionsPage: the "R.A.T.S. Radio Net" group in the Options menu's Audio tab (code-built Noesis controls)
 mod/                      files shipped next to the DLL (voices/: personas.txt, catalog.txt, stockmap.txt,

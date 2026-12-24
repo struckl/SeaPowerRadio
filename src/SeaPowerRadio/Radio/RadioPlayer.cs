@@ -12,7 +12,7 @@ using Random = UnityEngine.Random;
 namespace SeaPowerRadio.Radio;
 
 /// <summary>
-/// The radio net, on Keel Audio's speech net (<see cref="KeelNet"/>): every call is built here (clips, mood, callsign, the radio
+/// The radio net, on Keel Audio's speech net (<see cref="KeelNet"/>): every call is built here (clips, callsign, the radio
 /// sound of <see cref="RadioFx"/>) and said there, one at a time, together with the game's lines and other mods' lines.
 /// - Urgent calls (alerts) cut into a less urgent call; replies to the player's orders go before routine reports (<see cref="Transmission.NetPriority"/>).
 /// - Calls go stale: replies after 6 s, routine reports after 8 s, the rest after 15 s - a late "copy" is worse than none.
@@ -144,12 +144,11 @@ internal sealed class RadioPlayer
     private IEnumerator Prepare(Transmission t)
     {
         var clips = new AudioClip[t.Clips.Count];
-        IList<string> keys = Moods.Apply(t, out string mood);
         var holds = new List<System.IDisposable>();
-        yield return ClipLibrary.LoadAll(t.Voice, keys, clips, holds);
+        yield return ClipLibrary.LoadAll(t.Voice, t.Clips, clips, holds);
         try
         {
-            Built(t, clips, mood);
+            Built(t, clips);
         }
         finally
         {
@@ -159,7 +158,7 @@ internal sealed class RadioPlayer
     }
 
     // The loaded parts become one call with the radio sound and go on the net.
-    private void Built(Transmission t, AudioClip[] clips, string mood)
+    private void Built(Transmission t, AudioClip[] clips)
     {
         if (!live.Contains(t))
             return;                       // dropped or cleared meanwhile
@@ -197,10 +196,7 @@ internal sealed class RadioPlayer
             live.Remove(t);
             AlertLink.Release(t);
             UnityEngine.Object.Destroy(clip);
-            return;
         }
-        if (Settings.LogRadio.Value && mood != null)
-            Rig.Log.Info($"[radio] mood {mood}: {t.Text}");
     }
 
     /// <summary>

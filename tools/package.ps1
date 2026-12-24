@@ -61,7 +61,8 @@ if ($Pack) {
     if ($lacking) { throw "Rendered voices missing for: $($lacking -join ', ')." }
     $target = Join-Path $root "dist\pack-$Pack"
     if (Test-Path $target) { Remove-Item -Recurse -Force $target }
-    robocopy $source $target /E /XF *.part.mp3 /NFL /NDL /NJH /NJS /NP | Out-Null
+    # New voices (moods, panic) are a release of their own: a pack never carries the old mood takes.
+    robocopy $source $target /E /XF *.part.mp3 /XD stressed happy sad /NFL /NDL /NJH /NJS /NP | Out-Null
     if ($LASTEXITCODE -ge 8) { throw "Copying the pack failed (robocopy $LASTEXITCODE)." }
     $n = (Get-ChildItem -Recurse -File -Filter *.mp3 $target).Count
     Write-Host "Staged voice pack '$Pack' $packVersion in $target ($($ids.Count) voices, $n clips)"

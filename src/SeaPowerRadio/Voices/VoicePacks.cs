@@ -46,25 +46,16 @@ internal static class VoicePacks
         folders.AddRange(ModFolders());
 
         var packDirs = new List<string>();
-        var moodDirs = new List<string>();
         foreach (string folder in folders)
         {
             foreach (string dir in new[] { folder, Path.Combine(folder, "voices") })
             {
                 string full;
                 try { full = Path.GetFullPath(dir); } catch (Exception) { continue; }
-                AddIfHas(moodDirs, full, "moodpack.ini");
                 AddIfHas(packDirs, full, "voicepack.ini");
             }
         }
         LoadPacks(NewestById(packDirs, baseVersion));
-        foreach (VoicePack pack in All)
-            AddMoodRoot(pack, pack.Directory, null);
-        foreach (string dir in moodDirs)
-        {
-            try { AttachMoodPack(dir, baseVersion); }
-            catch (Exception ex) { Rig.Log.Warn($"Mood pack in {dir} could not be read: {ex.Message}"); }
-        }
         Rig.Log.Info($"Voice packs installed: {(All.Count == 0 ? "none" : string.Join(", ", All.Select(p => $"{p.Id} {p.Version}")))}");
     }
 
@@ -121,62 +112,6 @@ internal static class VoicePacks
                 Rig.Log.Warn($"Voice pack '{pack.Id}' could not be loaded: {ex.Message}");
             }
         }
-    }
-
-    /// <summary>
-    /// A mood pack: a folder with <c>moodpack.ini</c> ([Moods] Pack=&lt;voice pack id&gt;, Moods=stressed,happy,sad,
-    /// MinBaseVersion) and <c>&lt;persona&gt;/&lt;mood&gt;/&lt;key&gt;.mp3</c> for that voice pack's personas. No code, no catalog.
-    /// </summary>
-    private static void AttachMoodPack(string dir, Version baseVersion)
-    {
-        var values = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
-        foreach (string raw in File.ReadAllLines(Path.Combine(dir, "moodpack.ini")))
-        {
-            string line = raw;
-            int comment = line.IndexOf(';');
-            if (comment >= 0) line = line.Substring(0, comment);
-            line = line.Trim();
-            int eq = line.IndexOf('=');
-            if (eq > 0 && !line.StartsWith("#"))
-                values[line.Substring(0, eq).Trim()] = line.Substring(eq + 1).Trim();
-        }
-        values.TryGetValue("Pack", out string packId);
-        values.TryGetValue("Moods", out string moods);
-        values.TryGetValue("MinBaseVersion", out string min);
-        if (VoicePack.ParseVersion(min, new Version(0, 0)) > baseVersion)
-        {
-            Rig.Log.Warn($"Mood pack {dir} needs R.A.T.S. Radio Net {min} or newer (this is {baseVersion}), skipped.");
-            return;
-        }
-        VoicePack pack = ById(packId ?? NatoId);
-        if (pack == null)
-        {
-            Rig.Log.Warn($"Mood pack {dir}: voice pack '{packId}' is not installed, skipped.");
-            return;
-        }
-        AddMoodRoot(pack, dir, moods);
-    }
-
-    private static void AddMoodRoot(VoicePack pack, string dir, string declared)
-    {
-        // Moods = the declared list, else the sub folders of the first persona that has any (a pack's own folder).
-        var moods = new List<string>();
-        if (!string.IsNullOrWhiteSpace(declared))
-            moods.AddRange(declared.Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries).Select(m => m.Trim().ToLowerInvariant()));
-        else
-            foreach (VoicePersona p in pack.Personas)
-            {
-                string folder = Path.Combine(dir, p.Id);
-                if (!Directory.Exists(folder)) continue;
-                moods.AddRange(Directory.GetDirectories(folder).Select(d => Path.GetFileName(d).ToLowerInvariant()).Where(Radio.Moods.IsMood));
-                if (moods.Count > 0) break;
-            }
-        if (moods.Count == 0 || pack.MoodRoots.Contains(dir, StringComparer.OrdinalIgnoreCase))
-            return;
-        pack.MoodRoots.Add(dir);
-        foreach (string m in moods)
-            pack.Moods.Add(m);
-        Rig.Log.Info($"Voice pack '{pack.Id}': moods {string.Join(",", moods)} from {dir}");
     }
 
     public static IEnumerable<string> ModFolders()

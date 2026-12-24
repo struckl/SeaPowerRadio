@@ -51,7 +51,6 @@ internal sealed class RadioHost : RigHost
     {
         player.Clear();
         AlertLink.Clear();
-        Moods.Reset();
     }
 
     protected override void Tick()

@@ -22,7 +22,6 @@ yours talks in its own voice and callsign, and speaks the reports of [R.A.T.S. C
 - 43 voices in eight English accents, each unit gets its own the moment it exists; accents follow the nation (1.4.0).
 - Ships and shore units say their in-game name, aircraft their squadron callsign, others a NATO callsign ([details](docs/features.md)).
 - The game's voice lines are muted and spoken by the unit that said them; other mods' lines play as before.
-- Moods (1.5.0): stressed, happy and sad takes for warnings, kills and failures ([docs/moods.md](docs/moods.md)).
 - Random voices each mission, female voices and gender per squadron (`squadrons.txt`) are switchable.
 - A radio net on Keel Audio: urgent calls cut in, orders are answered first, stale calls are dropped, one voice at a time.
 - Messages of a call stay bottom right until it is spoken.
@@ -50,7 +49,6 @@ Manual install: unzip the release into `<Sea Power>\Sea Power_Data\StreamingAsse
 | --- | --- | --- |
 | Female voices | off | units use female voices too |
 | Random voices | on | a fresh mission start shuffles the voices |
-| Moods | on | stressed, happy and sad takes |
 | Overlapping voices | on | a new call may start while the last one plays |
 | Radio volume | 100 % | on the Keel tab (Options > Keel > Audio) |
 | Radio static | 100 % | 0 to 150 % |

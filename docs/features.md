@@ -34,13 +34,6 @@ Everything the mod does, in full. The short list is in the [README](../README.md
 - Overlapping voices (on by default): a new call starts 0.6 to 1.4 seconds after the last one began, while that one is
   still playing. Up to 3 at once (Voices at once in the config file, 2 to 4), a little left and right, never the
   same unit twice: Radio Net's own channel on Keel Audio's speech net. Off: one voice at a time.
-- Moods (1.5.0): every voice also has stressed, happy and sad takes.
-  - Stressed: warnings and weapons calls, and the unit for a minute after its own warning (missile inbound, we're hit,
-    flooding).
-  - Pleased: a kill, a hit, a rescue, mission success, and the unit's next acknowledgements.
-  - Low: a failure, survivors in the water, Winchester, a lost contact.
-  - A line the mood has no take for is spoken calmly. The takes live in the voice pack
-    (`<persona>/<mood>/<key>.mp3`): [docs/moods.md](docs/moods.md).
 
 ## The net
 
@@ -66,7 +59,7 @@ contact reports, fuel calls, landing check, search and rescue, clickable units a
 unit roles in the formation manager, the order queue window (F8).
 
 - With both installed, Command Tools raises its messages and Radio Net speaks them in the reporting unit's voice,
-  callsign and mood (`rats.radio.say`, [docs/rats-bus.md](rats-bus.md)).
+  callsign (`rats.radio.say`, [docs/rats-bus.md](rats-bus.md)).
 - Radio Net alone: the game's voice lines are spoken in your units' voices; the game's own contact lines play in the
   game's voice, and there are no why-not, fuel or SAR calls.
 - Radio Net's own replies that need Command Tools' why-not: "queued, number three in line" for a stacked attack order,
@@ -74,7 +67,7 @@ unit roles in the formation manager, the order queue window (F8).
 
 ## Settings and voice packs
 
-- Options > Audio has a group **R.A.T.S. Radio Net**: female voices, random voices, moods,
+- Options > Audio has a group **R.A.T.S. Radio Net**: female voices, random voices,
   radio static (0 to 150 %, 100 % = the default amount) and a volume for each kind of call (contact and track
   calls, combat calls, warning calls, replies to orders, other calls). Changes apply at once and are saved.
 - Every setting has its own entry in the config file (below).

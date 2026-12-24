@@ -1,6 +1,6 @@
 # The R.A.T.S. bus: how mods talk to R.A.T.S. Radio Net
 
-Radio Net is the radio net: voices, roster, callsigns, moods, packs, the game's voice lines. Reports come from other mods
+Radio Net is the radio net: voices, roster, callsigns, packs, the game's voice lines. Reports come from other mods
 (R.A.T.S. Command Tools first) that speak through it. No mod references another's DLL: Keel loads each mod's DLL on its
 own, so a type shared across mods would break, and each mod has to work alone. Mods meet in the AppDomain instead, with
 plain .NET types only.
@@ -28,7 +28,7 @@ if (AppDomain.CurrentDomain.GetData("rats.radio.say") is Func<object, string[], 
 ```
 
 - `unit`: the speaking unit (`SeaPower.ObjectBase`), or `null` for the task force's command voice. Radio Net uses that
-  unit's voice, callsign and mood, and queues the call by its catalog priority (alerts cut in, replies before reports).
+  unit's voice and callsign, and queues the call by its catalog priority (alerts cut in, replies before reports).
 - `phrases`: phrase keys of the unit's voice pack catalog (`catalog.txt`), in order, one transmission.
 - `numbers`: one per phrase; `-1` = no number. A number goes into the phrase's slot (bearing, track, altitude, count).
 - Returns `true` if the call was queued. `false`: no mission, Keel without Keel Audio, a country that keeps the game's

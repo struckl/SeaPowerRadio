@@ -5,10 +5,10 @@
 .DESCRIPTION
     Release builds without the automatic deploy, then dist\SeaPowerRadio\ with exactly what players get:
     SeaPowerRadio.dll (one build for the game's current main version), SeaPowerRigging.dll (the built-in copy of R.A.T.S. Rigging,
-    which the mod needs; the loader runs the newest copy of it), _info.ini, rats-radio-aliases.txt (default hull prefixes), LICENSE.txt, CHANGELOG.md, CREDITS.txt (the voices' CC BY 4.0 attribution), voices\ - the
-    catalog files and the rendered library from mod\voices\ (not in git; rendered with tools\voicegen) - and
+    which the mod needs; the loader runs the newest copy of it), _info.ini, rats-radio-aliases.txt (default hull prefixes), LICENSE.txt, CHANGELOG.md, CREDITS.txt (the voices' CC BY 4.0 attribution), voices\nations.txt
+    (the country groups of the options page) and
     preview.jpg, the Workshop preview (workshop\preview.jpg, if present): the game's upload screen only browses
-    StreamingAssets for it. Refuses to stage a library with personas missing.
+    StreamingAssets for it. The voices are staged apart, as packs (-Pack).
     The game's assemblies are the installed game's (-ManagedDir: a saved copy of its Managed folder when the installed game is
     not the current main version). When the workspace's tools\compat-check is there, the DLL is checked against them and
     against R.A.T.S. Rigging: nothing it uses may be missing.
@@ -74,12 +74,6 @@ if ($Pack) {
     return
 }
 
-# Every persona in personas.txt needs its rendered folder.
-$personas = Get-Content (Join-Path $voices 'personas.txt') | Where-Object { $_ -and -not $_.StartsWith('#') } |
-    ForEach-Object { ($_ -split '[\s|,;=]+')[0] }
-$missing = $personas | Where-Object { -not (Test-Path (Join-Path $voices $_)) }
-if ($missing) { throw "Rendered voices missing for: $($missing -join ', ') - render them (tools\voicegen) first." }
-if (-not (Test-Path (Join-Path $voices 'voicepack.ini'))) { throw 'mod\voices\voicepack.ini is missing: the base''s voices are the NATO pack.' }
 
 if (-not $ManagedDir) { $ManagedDir = Join-Path $GameDir 'Sea Power_Data\Managed' }
 
@@ -90,14 +84,12 @@ Copy-RatsRiggingCopy -Workspace $Workspace -Dist $dist -RiggingDir $RatsRigging
 Copy-Item (Join-Path $root 'mod\rats-radio-aliases.txt') $dist
 Copy-Item (Join-Path $root 'VOICES-LICENSE.md') (Join-Path $dist 'CREDITS.txt')
 
-# robocopy is far faster than Copy-Item for ~57,000 small clips; half-written takes (*.part.mp3) stay behind.
-# The mood takes (<persona>\stressed|happy|sad, docs/moods.md) travel with their voices.
-robocopy $voices (Join-Path $dist 'voices') /E /XF *.part.mp3 /NFL /NDL /NJH /NJS /NP | Out-Null
-if ($LASTEXITCODE -ge 8) { throw "Copying the voice library failed (robocopy $LASTEXITCODE)." }
+# Radio Net ships no voices (they are packs: -Pack nato-en is R.A.T.S. Radio English); only the country groups of its options page.
+New-Item -ItemType Directory -Force (Join-Path $dist 'voices') | Out-Null
+Copy-Item (Join-Path $voices 'nations.txt') (Join-Path $dist 'voices')
 
 $version = Get-RatsModVersion -PluginFile (Join-Path $root "src\$name\Plugin.cs")
-$clips = (Get-ChildItem -Recurse -File -Filter *.mp3 (Join-Path $dist 'voices')).Count
-Write-Host "Staged Sea Power Radio $version in $dist ($($personas.Count) voices, $clips clips)"
+Write-Host "Staged R.A.T.S. Radio Net $version in $dist (no voices: stage them with -Pack nato-en)"
 Show-RatsStage -Dist $dist
 if ($Zip) { New-RatsZip -Dist $dist -Version $version }
 if ($Install) { Install-RatsMod -Dist $dist -GameDir $GameDir }

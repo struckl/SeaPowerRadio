@@ -17,48 +17,61 @@ namespace SeaPowerRadio.Radio;
 /// game today and nothing enforces it; this is the one place that relies on them:
 /// - The pieces the game appends to a call (VoiceMessage.AppendMessage) follow that call at once, with no other call
 ///   in between: whether the call was left to the game decides for its pieces (<see cref="PassAppended"/>).
-/// - WeaponBase.LaunchVoiceover asks for its launch line right after our prefix saw the weapon, in the same frame: a
-///   weapon noted in another frame belongs to another line (<see cref="LaunchIn"/>).
-/// - A message bottom right and the call that speaks it are raised in the same frame, by the game and by
-///   the why-not feature alike (<see cref="AlertLink.TakeFor"/>).
-/// - The why-not checks of the Air and WhyNot folders run in the same game call, before the line reaches the router.
+/// - A message bottom right and the call that speaks it are raised in the same frame, by the game and by R.A.T.S.
+///   Command Tools alike (<see cref="AlertLink.TakeFor"/>).
+/// - R.A.T.S. Command Tools' prefix on VoiceMessage.SubmitMessage runs before Keel Audio's (it sets a high priority):
+///   by the time a line reaches the router, Command Tools has raised its why-not message or released a wingman.
 /// </summary>
 internal static class CallOrder
 {
     /// <summary>True while the pieces the game appends belong to a line that was left to the game: they play too.</summary>
     public static bool PassAppended;
 
-    private static WeaponBase launching;
-    private static int launchingFrame = -1;
-
-    public static void NoteLaunch(WeaponBase weapon)
-    {
-        launching = weapon;
-        launchingFrame = Time.frameCount;
-    }
-
-    /// <summary>The weapon whose launch the game announces in <paramref name="frame"/>, if our prefix saw it.</summary>
-    public static WeaponBase LaunchIn(int frame) => frame == launchingFrame ? launching : null;
 }
 
 /// <summary>
-/// Decides, for every voice line the game asks for, whether the mod speaks it instead. Called synchronously from
-/// the VoiceMessage prefix; returning true mutes the stock line.
+/// Decides, for every voice line the game asks for, whether the mod speaks it instead. Keel Audio asks before the game
+/// queues the line (<see cref="KeelNet"/>, take-over of voice.line): true takes the line from the game, and Keel Audio then
+/// hands it over at once (<see cref="Speak"/>).
 /// - Known key with a phrase -> the speaking unit's own voice and callsign say it.
-/// - Known key without a phrase (contact report building blocks...) -> muted; the mod reports contacts itself.
+/// - Known key without a phrase (contact report building blocks...) -> muted while R.A.T.S. Command Tools reports
+///   contacts; without it the game's own contact lines play.
 /// - Pieces the game appends to a call it already made ("...track 7034", "salvo") -> muted with the call.
 /// - Unknown key (another mod's lines) -> the stock system plays it as before.
 /// </summary>
 internal static class StockVoiceRouter
 {
     // The CIWS appends its kill report to the sequence it is in (WeaponSystemCIWS): a line of its own, not a piece.
-    public static RadioPlayer Player;
-
     private const string AppendedOwnLine = "SplashedTrack";
 
-    public static bool Handle(StockVoiceRequest request)
+    private static readonly HashSet<string> ContactStockKeys = new HashSet<string>(ClipRules.ContactStockKeys);
+
+    // The call built for the line just accepted; Keel Audio hands that line over right after, in the same call.
+    private static Transmission accepted;
+
+    /// <summary>True when the mod speaks the line itself (or swallows it with the call it belongs to); false = the game plays it.</summary>
+    public static bool Accept(StockVoiceRequest request)
     {
-        if (!Settings.ReplaceStockVoices.Value || Player == null)
+        accepted = null;
+        if (Settings.LogStockVoice.Value)
+        {
+            string who = request.Speaker != null ? request.Speaker.getUIDAndName() : "(taskforce " + request.Nation + ")";
+            string num = request.Number >= 0 ? " #" + request.Number : "";
+            Rig.Log.Info($"[stock-voice] {(request.Appended ? "+" : "")}{request.Key}{num} <- {who}");
+        }
+        return Handle(request);
+    }
+
+    /// <summary>The accepted line is the mod's now: its call goes on the net (a swallowed piece has none).</summary>
+    public static void Speak()
+    {
+        RadioHost.Player?.Submit(accepted);
+        accepted = null;
+    }
+
+    private static bool Handle(StockVoiceRequest request)
+    {
+        if (!Settings.ReplaceStockVoices.Value || RadioHost.Player == null)
             return false;
         Roster.Roster roster = RosterService.Current;
         if (roster == null)
@@ -82,6 +95,8 @@ internal static class StockVoiceRouter
             return !CallOrder.PassAppended;
         if (phrase == null)
         {
+            if (ContactStockKeys.Contains(request.Key) && !RatsBus.ToolsHas(RatsBus.Contacts))
+                return StockPlays(request);         // nobody reports contacts in our voices: the game's own line plays
             CallOrder.PassAppended = false;
             return true;
         }
@@ -96,7 +111,7 @@ internal static class StockVoiceRouter
             return StockPlays(request); // the pack has no clip for this line: the game's own line plays
         CallOrder.PassAppended = false;
         t.Alerts.AddRange(AlertLink.TakeFor(request.Speaker));
-        Player.Submit(t);
+        accepted = t;
         return true;
     }
 
@@ -114,7 +129,7 @@ internal static class StockVoiceRouter
     /// </summary>
     public static void SpeedInKnots(ObjectBase unit, float knots)
     {
-        if (!Settings.ReplaceStockVoices.Value || Player == null || unit == null || knots < 0f)
+        if (!Settings.ReplaceStockVoices.Value || RadioHost.Player == null || unit == null || knots < 0f)
             return;
         RosterElement speaker = RosterService.Current?.Resolve(unit);
         if (speaker == null || speaker.Voice == null)
@@ -126,7 +141,7 @@ internal static class StockVoiceRouter
         if (t == null)
             return;
         t.Alerts.AddRange(AlertLink.TakeFor(unit));
-        Player.Submit(t);
+        RadioHost.Player.Submit(t);
     }
 
     private const float FeetPerUnit = 220.47266f; // the game's own conversion (ObjectAltitude)
@@ -136,7 +151,7 @@ internal static class StockVoiceRouter
     /// Say what is actually going to happen instead of the stock acknowledgement:
     /// - A speed or altitude order: which way it goes (<see cref="SpeedPhrase"/>, <see cref="AltitudePhrase"/>).
     /// - A launch: the line that fits the weapon (<see cref="LaunchPhrase"/>).
-    /// - The replies of the why-not feature (<see cref="WhyNotReply"/>).
+    /// - The replies of R.A.T.S. Command Tools' why-not (<see cref="WhyNotReply"/>).
     /// </summary>
     private static string Refine(string phrase, StockVoiceRequest request, string voice, ref int? number, ref int variant)
     {
@@ -154,24 +169,22 @@ internal static class StockVoiceRouter
         }
         if (request.Key.StartsWith("SetSpeed_Ahead_", StringComparison.Ordinal))
             return SpeedPhrase(phrase, request.Key, unit, voice, ref variant);
-        if (!Settings.WhyNot.Value)
-            return phrase;
-        string reply = WhyNotReply(phrase, unit, voice);
+        string reply = RatsBus.ToolsHas(RatsBus.WhyNot) ? WhyNotReply(phrase, unit, voice) : null;
         if (reply == null)
             return phrase;
-        if (reply != phrase)
-            number = null;
+        number = null;
         return reply;
     }
 
     /// <summary>
-    /// The lines the why-not feature adds to a stock acknowledgement; null = none:
+    /// The lines R.A.T.S. Command Tools' why-not adds to a stock acknowledgement; null = none. Command Tools has seen the
+    /// line already (<see cref="CallOrder"/>):
     /// - An attack order stacked behind earlier ones: "copy, queued, number three in line" (the stock line is played
     /// before the order joins the queue, so the queue holds the earlier ones).
     /// - A VID order to a wingman flying in formation: "unable, holding formation on lead". The aircraft state machine
     /// only starts a visual ID from its default state, never from formation flight, so the order would sit there
-    /// unnoticed (docs/how-it-works.md, "VID acknowledged, wingman stays in formation"). With "Detach wingman for VID" on,
-    /// the wingman is released from the formation and the VID goes ahead instead; else the "holding formation" message is raised.
+    /// unnoticed (docs/how-it-works.md, "VID acknowledged, wingman stays in formation"). Command Tools raised the
+    /// "holding formation" message for it, or released the wingman, in which case the VID goes ahead.
     /// </summary>
     private static string WhyNotReply(string phrase, ObjectBase unit, string voice)
     {
@@ -182,16 +195,7 @@ internal static class StockVoiceRouter
             return ahead >= 1 && CanSay(voice, queued) ? queued : null;
         }
         if (phrase == "Identify" && unit is Aircraft aircraft && aircraft.InAirFormation())
-        {
-            if (Settings.DetachForVid.Value && aircraft.Formation != null)
-            {
-                aircraft.Formation.MakeUnitActIndependently(aircraft);
-                Rig.Log.Info($"[why-not] {unit.getName()}: detached from formation for VID");
-                return phrase;
-            }
-            WhyNot.WhyNotMonitor.HoldingFormation(unit);
             return "WhyNot_HoldingFormation";
-        }
         return null;
     }
 
@@ -259,7 +263,7 @@ internal static class StockVoiceRouter
     /// </summary>
     private static string LaunchPhrase(string phrase, StockVoiceRequest request, ref int variant)
     {
-        WeaponBase w = CallOrder.LaunchIn(request.Frame);
+        WeaponBase w = request.Weapon;
         if (w == null || w._launchPlatform != request.Speaker || request.Speaker.IsAirUnit)
             return phrase;
         AmmunitionParameters ap = w._ap;

@@ -1,16 +1,16 @@
-# Sea Power: R.A.T.S. Radio
+# Sea Power: R.A.T.S. Radio Net
 
 Radio voices for [Sea Power: Naval Combat in the Missile Age](https://store.steampowered.com/app/1286220/): every unit of
-yours talks in its own voice and callsign, and says why it is not doing what you ordered.
+yours talks in its own voice and callsign, and speaks the reports of [R.A.T.S. Command Tools](https://github.com/struckl/SeaPowerCommandTools) when it is installed.
 
 | | |
 | --- | --- |
 | Questions | [R.A.T.S. Discord](https://discord.gg/CzuHd4f8Yf): help, ideas, talk; the first place to ask |
 | Version | `1.7.1` |
 | Game | Sea Power 0.9.3 (build 261116), the current main version |
-| Needs | [Keel](https://steamcommunity.com/sharedfiles/filedetails/?id=3835527459), the mod loader, and [R.A.T.S. Rigging](https://steamcommunity.com/sharedfiles/filedetails/?id=3843688859), the part the R.A.T.S. mods share (a copy comes with this mod for now) |
+| Needs | [Keel](https://steamcommunity.com/sharedfiles/filedetails/?id=3835527459), the mod loader, with Keel Audio (the Keel release after 0.9.0), and [R.A.T.S. Rigging](https://steamcommunity.com/sharedfiles/filedetails/?id=3843688859), the part the R.A.T.S. mods share (a copy comes with this mod for now) |
 | Get it | [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3826433579) (about 910 MB) |
-| Settings | Options > Audio > Rats Radio, or `BepInEx\config\dev.sewerlabs.seapowerradio.cfg` |
+| Settings | Options > Audio > R.A.T.S. Radio Net; volume: Options > Keel > Audio; or `BepInEx\config\dev.sewerlabs.seapowerradio.cfg` |
 | Bug reports | [R.A.T.S. feedback board](https://hub.sewerlabs.dev/s/radio) |
 | Video | [YouTube, 1:49](https://youtu.be/pGwOIPXckpY) |
 | Source | R.A.T.S. Source License, see `LICENSE` |
@@ -24,12 +24,11 @@ yours talks in its own voice and callsign, and says why it is not doing what you
 - The game's voice lines are muted and spoken by the unit that said them; other mods' lines play as before.
 - Moods (1.5.0): stressed, happy and sad takes for warnings, kills and failures ([docs/moods.md](docs/moods.md)).
 - Random voices each mission, female voices and gender per squadron (`squadrons.txt`) are switchable.
-- A radio net: urgent calls cut in, orders are answered first, stale calls are dropped, up to 3 voices overlap.
-- Why-not: the reasons the game never says (out of envelope, no lock, reloading, no line of sight and more).
-- Contact calls without spam, joker and bingo fuel calls, landing check, search and rescue.
-- Messages link to the unit or track on the map; returning aircraft turn yellow; role lines in the formation manager.
-- Order queue window (F8): each stacked attack order with its own delete button.
-- Voice packs per country (Options > Audio > Rats Radio > Voice packs): [docs/voice-packs.md](docs/voice-packs.md).
+- A radio net on Keel Audio: urgent calls cut in, orders are answered first, stale calls are dropped, one voice at a time.
+- Messages of a call stay bottom right until it is spoken.
+- With [R.A.T.S. Command Tools](https://github.com/struckl/SeaPowerCommandTools): its why-not, contact, fuel and rescue reports in the reporting unit's voice ([docs/rats-bus.md](docs/rats-bus.md)).
+- Without it: no reports of its own; the game's contact lines play in the game's voice.
+- Voice packs per country (Options > Audio > R.A.T.S. Radio Net > Voice packs): [docs/voice-packs.md](docs/voice-packs.md).
 
 Full detail: [docs/features.md](docs/features.md).
 
@@ -53,7 +52,8 @@ Manual install: unzip the release into `<Sea Power>\Sea Power_Data\StreamingAsse
 | Random voices | on | a fresh mission start shuffles the voices |
 | Moods | on | stressed, happy and sad takes |
 | Overlapping voices | on | a new call may start while the last one plays |
-| Radio volume, radio static | 100 % | overall level; static 0 to 150 % |
+| Radio volume | 100 % | on the Keel tab (Options > Keel > Audio) |
+| Radio static | 100 % | 0 to 150 % |
 | Call volumes | per kind | contacts, combat, warnings, replies, other |
 | Voice packs | Auto | per country: pack, game voice or Auto |
 

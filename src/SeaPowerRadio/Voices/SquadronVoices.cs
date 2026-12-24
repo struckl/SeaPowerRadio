@@ -137,7 +137,7 @@ internal static class SquadronVoices
     private static void EnsureUserFile() => UserFiles.Ensure(UserFile, Template, "squadrons");
 
     private const string Template =
-@"# Rats Radio: the voice gender of a whole squadron. Read at every mission start. Workshop updates never touch this file.
+@"# R.A.T.S. Radio Net: the voice gender of a whole squadron. Read at every mission start. Workshop updates never touch this file.
 #
 #   squadron name = male | female
 #

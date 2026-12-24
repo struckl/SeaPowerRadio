@@ -92,7 +92,7 @@ internal sealed class CampaignMemory
         try
         {
             Directory.CreateDirectory(Path.GetDirectoryName(file));
-            File.WriteAllLines(file, new[] { "# Sea Power Rats Radio: voices of one campaign, key|voice|callsign. Delete a line to give that unit a new voice." }
+            File.WriteAllLines(file, new[] { "# R.A.T.S. Radio Net: voices of one campaign, key|voice|callsign. Delete a line to give that unit a new voice." }
                 .Concat(entries.OrderBy(p => p.Key, StringComparer.Ordinal).Select(p => $"{p.Key}|{p.Value.voice}|{p.Value.callsign}")));
         }
         catch (Exception ex)

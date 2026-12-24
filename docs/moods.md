@@ -1,4 +1,7 @@
-# Moods (1.5.0)
+# Moods (1.5.0 to 1.7.1, removed in 1.8.0)
+
+Radio has no moods since 1.8.0: every call is spoken calmly. This page is the record of how they worked; the takes are
+still in the local voice library and `tools/package.ps1` leaves them out.
 
 Every voice of the NATO (English) pack has three more deliveries, rendered with Chatterbox on the render PC
 (2026-11-08 to 11-11, report in the private repo `struckl/rats-render-handover`, `results/`):

@@ -3,7 +3,7 @@
 1. src/SeaPowerRadio/Radio/ClipRules.g.cs is what rules_cs.py writes from rules.py and phrases.py today (callsign
    words, number ranges, named variants, phrase groups, sound table).
 2. mod/voices/catalog.txt and stockmap.txt are what phrases.py writes today.
-3. Every phrase key in a phrase group of rules.py (call volumes, moods) exists in phrases.PHRASES.
+3. Every phrase key in a phrase group of rules.py (call volumes) exists in phrases.PHRASES.
 4. Every named variant (phrases.NAMED_VARIANTS) is one of its phrase's variants.
 5. Every stock voice key the game can play (voice.ini [US] + literal call sites, docs/stock-voice-events.md) has
    an entry in phrases.STOCK_MAP, and every catalog key it points at exists.

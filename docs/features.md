@@ -31,13 +31,6 @@ Everything the mod does, in full. The short list is in the [README](../README.md
 - Voice gender per squadron, in a text file (no menu entry): `BepInEx/config/SeaPowerRadio/squadrons.txt`, lines like
   `Bear Aces = female` or `Viper = male` (squadron name or callsign). It wins over the Female voices setting.
   Details: [docs/squadron-voices.md](docs/squadron-voices.md).
-- Moods (1.5.0): every voice also has stressed, happy and sad takes.
-  - Stressed: warnings and weapons calls, and the unit for a minute after its own warning (missile inbound, we're hit,
-    flooding).
-  - Pleased: a kill, a hit, a rescue, mission success, and the unit's next acknowledgements.
-  - Low: a failure, survivors in the water, Winchester, a lost contact.
-  - A line the mood has no take for is spoken calmly. The takes live in the voice pack
-    (`<persona>/<mood>/<key>.mp3`): [docs/moods.md](docs/moods.md).
 
 ## The net
 
@@ -92,7 +85,7 @@ Everything the mod does, in full. The short list is in the [README](../README.md
 
 ## Settings and voice packs
 
-- Options > Audio has a group **Rats Radio**: female voices, random voices, moods, overlapping voices, radio volume,
+- Options > Audio has a group **Rats Radio**: female voices, random voices, overlapping voices, radio volume,
   radio static (0 to 150 %, 100 % = the default amount) and a volume for each kind of call (contact and track
   calls, combat calls, warning calls, replies to orders, other calls). Changes apply at once and are saved.
 - Every feature has its own entry in the config file (see Settings).

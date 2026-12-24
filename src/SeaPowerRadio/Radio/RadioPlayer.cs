@@ -206,8 +206,7 @@ internal sealed class RadioPlayer
     private IEnumerator Prepare(Channel ch, Transmission t, int version)
     {
         var clips = new AudioClip[t.Clips.Count];
-        IList<string> keys = Moods.Apply(t, out string mood);
-        yield return ClipLibrary.LoadAll(t.Voice, keys, clips);
+        yield return ClipLibrary.LoadAll(t.Voice, t.Clips, clips);
         if (version != ch.Version || ch.Current != t)
             yield break;
 
@@ -243,7 +242,7 @@ internal sealed class RadioPlayer
         AlertLink.StartSpeaking(t);
         ch.Preparing = false;
         if (Settings.LogRadio.Value)
-            Rig.Log.Info($"[radio] >> {t.Voice}: {t.Text} [{ch.Category}, channel {ch.Index + 1}{(mood != null ? ", " + mood : "")}]");
+            Rig.Log.Info($"[radio] >> {t.Voice}: {t.Text} [{ch.Category}, channel {ch.Index + 1}]");
     }
 
     /// <summary>

@@ -56,7 +56,6 @@ internal sealed class RadioHost : RigHost
         AlertLink.Clear();
         RtbMarker.Clear();
         ClipLibrary.Clear();
-        Moods.Reset();
     }
 
     protected override void Tick()

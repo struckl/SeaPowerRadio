@@ -61,7 +61,7 @@ if ($Pack) {
     if ($lacking) { throw "Rendered voices missing for: $($lacking -join ', ')." }
     $target = Join-Path $root "dist\pack-$Pack"
     if (Test-Path $target) { Remove-Item -Recurse -Force $target }
-    robocopy $source $target /E /XF *.part.mp3 /NFL /NDL /NJH /NJS /NP | Out-Null
+    robocopy $source $target /E /XF *.part.mp3 /XD stressed happy sad /NFL /NDL /NJH /NJS /NP | Out-Null
     if ($LASTEXITCODE -ge 8) { throw "Copying the pack failed (robocopy $LASTEXITCODE)." }
     $n = (Get-ChildItem -Recurse -File -Filter *.mp3 $target).Count
     Write-Host "Staged voice pack '$Pack' $packVersion in $target ($($ids.Count) voices, $n clips)"
@@ -91,8 +91,8 @@ Copy-Item (Join-Path $root 'mod\rats-radio-aliases.txt') $dist
 Copy-Item (Join-Path $root 'VOICES-LICENSE.md') (Join-Path $dist 'CREDITS.txt')
 
 # robocopy is far faster than Copy-Item for ~57,000 small clips; half-written takes (*.part.mp3) stay behind.
-# The mood takes (<persona>\stressed|happy|sad, docs/moods.md) travel with their voices.
-robocopy $voices (Join-Path $dist 'voices') /E /XF *.part.mp3 /NFL /NDL /NJH /NJS /NP | Out-Null
+# The old mood takes (<persona>\stressed|happy|sad, docs/moods.md) stay out since 1.8.0.
+robocopy $voices (Join-Path $dist 'voices') /MIR /XF *.part.mp3 /XD stressed happy sad /NFL /NDL /NJH /NJS /NP | Out-Null
 if ($LASTEXITCODE -ge 8) { throw "Copying the voice library failed (robocopy $LASTEXITCODE)." }
 
 $version = Get-RatsModVersion -PluginFile (Join-Path $root "src\$name\Plugin.cs")

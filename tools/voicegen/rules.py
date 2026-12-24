@@ -76,18 +76,8 @@ CATEGORY_COMBAT = [
 MISSION_ALERTS = ["MissionComplete", "MissionFailed", "NewIntel", "NewTasking", "ObjectiveComplete", "ObjectiveFailed"]
 # Warnings although not alerts.
 OTHER_WARNINGS = ["BeingJammed", "DeckDamaged"]
-# Moods (mood packs): the call's own event decides first.
-MOOD_HAPPY = [
-    "SplashOne", "SplashTrack", "TargetDestroyed", "Shack", "HitTrack", "MissionComplete", "ObjectiveComplete",
-    "SarPickup", "SarPickupCount", "SarPickupMany", "SarDelivered", "HeloRecovered", "AllAircraftRecovered",
-    "ContactRegained",
-]
-MOOD_SAD = [
-    "MissionFailed", "ObjectiveFailed", "SarFull", "SarSurvivors", "Winchester", "BatteryLow", "NeedToCharge",
-    "DeckDamaged", "ContactFaded", "ContactsFaded",
-]
 PHRASE_GROUPS = dict(Contacts=CATEGORY_CONTACTS, Combat=CATEGORY_COMBAT, MissionAlerts=MISSION_ALERTS,
-                     OtherWarnings=OTHER_WARNINGS, Happy=MOOD_HAPPY, Sad=MOOD_SAD)
+                     OtherWarnings=OTHER_WARNINGS)
 
 # The transmission half of the radio sound (RadioFx in the plugin, radio.transmission() for listening samples).
 # Profile: hiss and crackle level, low-pass and high-pass of the voice in Hz.

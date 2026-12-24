@@ -3,6 +3,9 @@
 Radio has no moods since 1.8.0: every call is spoken calmly. This page is the record of how they worked; the takes are
 still in the local voice library and `tools/package.ps1` leaves them out.
 
+**Rule (2026-12-24): new voices are a release of their own.** Moods, panic voices and any other new voice set never ship inside
+Radio, Radio Net or their voice packs; this replaces the decision of 2026-11-11 below.
+
 Every voice of the NATO (English) pack has three more deliveries, rendered with Chatterbox on the render PC
 (2026-11-08 to 11-11, report in the private repo `struckl/rats-render-handover`, `results/`):
 

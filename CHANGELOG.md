@@ -33,6 +33,13 @@
 - Their settings left Radio Net's config (sections 3 to 7 and "Clickable units and tracks"): set them in Command Tools' config; Command Tools copies a player's old values from Radio's config once, on its very first start, and changes in Radio's file count no more after that
 - In-game description (Mod Manager) names Command Tools for the reports
 
+## 1.8.0 - 2026-12-24 - moods removed
+
+- **Moods are gone**: every call is spoken calmly again, as before 1.5.0
+  - The stressed, happy and sad takes are no longer part of the download
+  - The switch Options > Audio > Rats Radio > Moods is gone; an old value in the config file does nothing
+- **About half the download size**: only the calm voices ship
+
 ## 1.7.1 - 2026-11-22 - shorter R.A.T.S. Rigging notice
 
 - Changed: the built-in copy of R.A.T.S. Rigging is 1.0.1. Its notice about the Workshop item is one sentence and three bullets, and says what Rigging is: just a code library.

@@ -38,3 +38,7 @@ workshop/promotion.md
 docs/test-*
 docs/testing.md
 **/test-shots*/
+
+# working notes stay local, never in this repo
+/docs/panic-recording.md
+/docs/panic-reference-script.md

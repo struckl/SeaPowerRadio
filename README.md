@@ -1,7 +1,7 @@
 # Sea Power: R.A.T.S. Radio Net
 
-Radio voices for [Sea Power: Naval Combat in the Missile Age](https://store.steampowered.com/app/1286220/): every unit of
-yours talks in its own voice and callsign.
+The interface for radio voices in [Sea Power: Naval Combat in the Missile Age](https://store.steampowered.com/app/1286220/):
+radio packs run on it, and other mods can speak through it. It has no voices of its own.
 
 | | |
 | --- | --- |
@@ -16,7 +16,12 @@ yours talks in its own voice and callsign.
 | Video | [YouTube, 1:49](https://youtu.be/pGwOIPXckpY) |
 | Source | R.A.T.S. Source License, see `LICENSE` |
 
-![Five units, drawn as voice waves, talking to each other](workshop/screenshots/00-main.jpg)
+![Radio Net in the middle; voice packs, your pack, your mod and the game connect to it](workshop/screenshots/00-main.jpg)
+
+## For modders
+
+- [Make a radio pack](docs/make-a-voice-pack.md): text files and mp3 clips, no code.
+- [Speak on the net](docs/rats-bus.md): one call from your own mod, in the unit's voice and callsign.
 
 ## Features
 

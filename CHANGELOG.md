@@ -25,6 +25,7 @@
 
 ### For mod authors
 
+- **Make your own radio pack**: text files and mp3 clips, no code ([docs/make-a-voice-pack.md](docs/make-a-voice-pack.md))
 - **Other mods can speak on the radio net**: `rats.radio.say`, in the unit's voice and callsign ([docs/rats-bus.md](docs/rats-bus.md))
 - **Sound mods can run next to Radio Net**: it takes the game's voice lines through Keel Audio, not with hooks of its own
 

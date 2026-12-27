@@ -1,4 +1,4 @@
 # 01-04 (screenshots) show features that are mods of their own now; 05 shows a setting that is gone
 00-main.jpg
-01-what-is-in-it.jpg
-02-to-come.jpg
+01-what-it-does.jpg
+02-a-pack-is-a-folder.jpg

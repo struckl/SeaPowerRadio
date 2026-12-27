@@ -48,6 +48,7 @@ internal static class ClipRules
     public static readonly string[] Combat = { "AAM_ARS_Fired", "AAM_IR_Fired", "AAM_SARH_Fired", "AshmAway", "AsumAway", "BombsAway", "BuoyAway", "ChaffOut", "DecoyOut", "GunsGuns", "Magnum", "SalvoFire", "SamAway", "SamReady", "Shack", "SplashOne", "SplashTrack", "HitTrack", "TargetDestroyed", "TorpedoAwayAir", "WeaponAway", "Winchester", "LaunchTransient" };
     public static readonly string[] MissionAlerts = { "MissionComplete", "MissionFailed", "NewIntel", "NewTasking", "ObjectiveComplete", "ObjectiveFailed" };
     public static readonly string[] OtherWarnings = { "BeingJammed", "DeckDamaged" };
+    public static readonly string[] ContactStockKeys = { "ActiveContact", "ClassifiedContactMultiple", "ClassifiedHostileAir", "ClassifiedHostileAirMultiple", "ClassifiedHostileMultiple", "Contact", "ContactAir", "ContactAirF", "ContactAirM", "ContactAirMultiple", "ContactFaded", "ContactLand", "ContactLandF", "ContactLandM", "ContactLandMultiple", "ContactSubmerged", "ContactSubmergedF", "ContactSubmergedM", "ContactSubmergedMultiple", "ContactSurface", "ContactSurfaceF", "ContactSurfaceM", "ContactSurfaceMultiple", "Contacts" };
 
     public sealed class Profile
     {

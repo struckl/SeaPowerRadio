@@ -5,7 +5,7 @@ namespace SeaPowerRadio.Patches;
 
 /// <summary>
 /// The radio settings in the game's Options menu: once an OptionsMenuView has loaded its XAML (its constructor,
-/// also run for the page opened from the pause menu and again after Revert), the "Rats Radio" group is added to
+/// also run for the page opened from the pause menu and again after Revert), the "R.A.T.S. Radio Net" group is added to
 /// its Audio tab (Ui/OptionsPage). Same kind of hook as the formation manager's role line.
 /// </summary>
 internal static class OptionsPatches

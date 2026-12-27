@@ -1,4 +1,4 @@
-# Rats Radio: name aliases shipped with the mod. Do not edit: a Workshop update overwrites this file.
+# R.A.T.S. Radio Net: name aliases shipped with the mod. Do not edit: a Workshop update overwrites this file.
 # Your own lines go in BepInEx/config/SeaPowerRadio/aliases.txt (format and examples there and in the README).
 # A ship mod can ship a file with this name in its own folder.
 #

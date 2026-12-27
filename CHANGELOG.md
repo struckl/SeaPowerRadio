@@ -1,5 +1,39 @@
 # Changelog
 
+## 2.0.0 - 2026-12-27 - Radio is now Radio Net, its voices are an item of their own
+
+### For players
+
+- **R.A.T.S. Radio is now R.A.T.S. Radio Net**: new name in the mod list, in Keel and in the options
+  - your settings stay; the sections of the features that left are no longer read
+- **The voices are a Workshop item of their own, R.A.T.S. Radio English**: a message on the main menu gets them with one click
+  - why: Steam subscribes nobody to a new item, so an update alone would leave you without voices
+  - they speak from the next mission on, without a restart; without a voice pack you hear the game's own voices
+- **Contact calls, fuel warnings, search and rescue, why-not answers, the order queue window, clickable messages, unit roles and RTB highlight are not in this version, they come back soon**: as small mods of their own
+  - why: so you can pick only the ones you want; the main menu message offers them once they are out
+  - until then the game's own contact lines play in the game's voice
+- **Radio Net needs Keel 0.10.0 with Keel Audio**: with an older Keel the main menu says so
+- **The radio volume moved to Options > Keel > Audio**: 0 to 100 %, applies at once, also on Radio Net's own options page
+  - your old value is taken over once; above 100 % becomes 100 %
+- **The net goes on while the game is paused**
+- **An urgent call on air is never cut off by the next urgent one**
+- **Only the newest report of a unit is spoken**: a newer bearing replaces the one still waiting
+- **A dropped call no longer lights up its message**: the log says dropped instead of spoken
+
+### For mod authors
+
+- **Other mods can speak on the radio net**: `rats.radio.say`, in the unit's voice and callsign ([docs/rats-bus.md](docs/rats-bus.md))
+- **Sound mods can run next to Radio Net**: it takes the game's voice lines through Keel Audio, not with hooks of its own
+
+### Under the hood
+
+- Every call goes on Keel Audio's speech net, on a channel of its own: up to 4 calls at once, a little left and right
+- Clips load through Keel Audio's shared cache (256 MB for all mods) instead of an own 96 MB cache, and stay loaded until the call is built
+- Launch lines take the weapon from Keel Audio's voice line
+- The callsign is left out when the call before was the same unit, decided when a call is queued
+- Country groups and the default phrase map come from a voice pack when Radio Net has none
+- Needs R.A.T.S. Rigging 1.1.0 (a copy comes with the mod)
+
 ## 1.8.0 - 2026-12-24 - moods removed
 
 - **Moods are gone**: every call is spoken calmly again, as before 1.5.0

@@ -1,6 +1,6 @@
-# Moods (1.5.0 to 1.7.1, removed in 1.8.0)
+# Moods (1.5.0 to 1.7.1, removed)
 
-Radio has no moods since 1.8.0: every call is spoken calmly. This page is the record of how they worked; the takes are
+Radio since 1.8.0 and Radio Net have no moods: every call is spoken calmly. This page is the record of how they worked; the takes are
 still in the local voice library and `tools/package.ps1` leaves them out.
 
 **Rule (2026-12-24): new voices are a release of their own.** Moods, panic voices and any other new voice set never ship inside

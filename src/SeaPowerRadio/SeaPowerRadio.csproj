@@ -16,6 +16,9 @@
     <!--Keel Audio (SeaPowerKeel.Audio.dll), compile only: Keel ships it. Default: the Release build of the Keel repo in the
         workspace (dotnet build src\SeaPowerKeel.Audio -c Release there first); -p:KeelAudioRef=<dll> points at another copy.-->
     <KeelAudioRef Condition="'$(KeelAudioRef)' == ''">$([MSBuild]::EnsureTrailingSlash('$(RatsWorkspace)'))SeaPowerKeel\src\SeaPowerKeel.Audio\bin\Release\netstandard2.1\SeaPowerKeel.Audio.dll</KeelAudioRef>
+    <!--The Workshop items the notice offers, "id=name+id=name". 0 until an item exists: the notice leaves it out.-->
+    <RadioVoicesItem Condition="'$(RadioVoicesItem)' == ''">0=R.A.T.S. Radio English</RadioVoicesItem>
+    <RadioReportItems Condition="'$(RadioReportItems)' == ''">0=R.A.T.S. Contact Reports+0=R.A.T.S. Fuel Calls+0=R.A.T.S. Rescue Calls+0=R.A.T.S. Why Not+0=R.A.T.S. Order Queue+0=R.A.T.S. Unit Roles+0=R.A.T.S. RTB Highlight+0=R.A.T.S. Message Links</RadioReportItems>
   </PropertyGroup>
 
   <Import Project="$(RatsRigging)build\Rats.Mod.props" />
@@ -30,6 +33,17 @@
     <Reference Include="UnityEngine.ParticleSystemModule"><HintPath>$(ManagedDir)\UnityEngine.ParticleSystemModule.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="Unity.Entities"><HintPath>$(ManagedDir)\Unity.Entities.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="Unity.Collections"><HintPath>$(ManagedDir)\Unity.Collections.dll</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute">
+      <_Parameter1>Radio.VoicesItem</_Parameter1>
+      <_Parameter2>$(RadioVoicesItem)</_Parameter2>
+    </AssemblyAttribute>
+    <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute">
+      <_Parameter1>Radio.ReportItems</_Parameter1>
+      <_Parameter2>$(RadioReportItems)</_Parameter2>
+    </AssemblyAttribute>
   </ItemGroup>
 
   <!--Half-rendered clips stay out of the deployed mod folder.-->

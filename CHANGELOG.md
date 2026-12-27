@@ -20,6 +20,15 @@
 - A newer report of the same unit and phrase replaces the one still waiting (the latest bearing, not every one)
 - The callsign is left out when the call before on the net was the same unit (decided when a call is queued, not when it plays; a call that was never said does not count)
 
+### The game says what happened
+
+- A message on the main menu tells players of Radio 1.x that the voices and the reports are Workshop items of their own now, and gets them with one click (Get voices and reports, Voices only, Not now)
+  - why: Steam subscribes nobody to a new item, so an update alone would leave them without voices
+  - the voices speak from the next mission on, without a restart; the report mods start with the next game start
+- A new player without a voice pack gets the same offer for the voices
+- A Keel that is too old for Keel Audio is said on the main menu too, not only in the log
+- Needs R.A.T.S. Rigging 1.1.0
+
 ### Moods removed
 
 - Radio Net has no moods: every call is spoken calmly, as in Radio 1.8.0; the Moods switch is gone

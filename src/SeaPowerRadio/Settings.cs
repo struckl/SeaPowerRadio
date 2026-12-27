@@ -24,6 +24,7 @@ internal static class Settings
     public static ConfigEntry<bool> OverlapVoices;
     public static ConfigEntry<int> MaxOverlap;
     public static ConfigEntry<int> ConfigMigration;
+    public static ConfigEntry<bool> OfferReports;
 
     // Per-category volume of the calls (multiplier on top of Radio Net's slider on Keel's Options tab), see Radio/CallCategory.
     public static ConfigEntry<float> VolumeContacts;
@@ -103,6 +104,9 @@ internal static class Settings
         ConfigMigration = file.Bind("1. General", "Config migration", 0,
             "Bookkeeping, leave as it is: the number of one-time settings migrations that have run (1 = Female voices " +
             "was reset to off once, 1.4.0; 2 = the radio volume moved to Keel's Options tab). A setting you change afterwards is kept.");
+        // Step 1 done and step 2 not yet: the file was last written by Radio 1.x, whose reports are mods of their own now.
+        OfferReports = file.Bind("1. General", "Offer the report mods", ConfigMigration.Value == 1,
+            "Bookkeeping, leave as it is: true until a player who had R.A.T.S. Radio 1.x has answered the notice about the report mods.");
         BindRadio(file);
         BindCallVolumes(file);
         BindDiagnostics(file);

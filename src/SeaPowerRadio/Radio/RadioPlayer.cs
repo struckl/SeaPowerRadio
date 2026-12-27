@@ -39,6 +39,9 @@ internal sealed class RadioPlayer
     /// <summary>True once Keel Audio carries the net (<see cref="Connect"/>); without it no call is said and the game keeps its voices.</summary>
     public static bool Online { get; private set; }
 
+    /// <summary>Why the net is not up, in the words of the log, or null; the notice on the main menu tells the player.</summary>
+    public static string OfflineReason { get; private set; }
+
     /// <summary>
     /// Links the mod to Keel Audio, once at the start. On a Keel without Keel Audio (an older one) the link class cannot load:
     /// that is caught here, logged once, and the mod stays silent while its other features run.
@@ -55,6 +58,7 @@ internal sealed class RadioPlayer
             missing = "this Keel has no Keel Audio (update Keel)";
         }
         Online = missing == null;
+        OfflineReason = missing;
         if (Online)
             Rig.Log.Info("Radio Net speaks through Keel Audio.");
         else

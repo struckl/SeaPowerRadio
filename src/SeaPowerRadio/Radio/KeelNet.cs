@@ -35,6 +35,17 @@ internal static class KeelNet
     private static SoundBus bus;
 
     /// <summary>
+    /// Why this Keel Audio is too old for the mod, or null. A member it lacks would only show at the first call, with the game's
+    /// lines taken over by then. The constant is the level this DLL was built against, the field is the running one.
+    /// </summary>
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    public static string TooOld()
+    {
+        int running = typeof(KeelAudio).GetField(nameof(KeelAudio.Level))?.GetRawConstantValue() as int? ?? 0;
+        return running < KeelAudio.Level ? $"its Keel Audio is level {running}, this mod needs {KeelAudio.Level} (update Keel)" : null;
+    }
+
+    /// <summary>
     /// Registers the bus and the take-over of the game's voice lines. Returns why the net cannot speak at all, or null.
     /// A Keel Audio without the voice line point still carries the mod's own calls; the game then keeps its voice lines.
     /// </summary>
@@ -44,6 +55,7 @@ internal static class KeelNet
         if (!KeelAudio.Running)
             return "Keel Audio did not start (Keel's report says why)";
         bus = KeelAudio.Buses.Register(BusId, Plugin.Name, GameBus.Voice, 1f, BusPriority.High);
+        Settings.MoveOldVolume(VolumeSetting);
         Channel();
         Settings.OverlapVoices.SettingChanged += (s, e) => Channel();
         Settings.MaxOverlap.SettingChanged += (s, e) => Channel();
@@ -140,6 +152,10 @@ internal static class KeelNet
             done(l.Call, l.Handle.State.ToString());
         }
     }
+
+    /// <summary>The net says this call right now.</summary>
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    public static bool Speaking(Transmission t) => lines.Exists(l => l.Call == t && l.Handle.State == SpeechState.Speaking);
 
     /// <summary>Takes one waiting call back (the player's queue is full).</summary>
     [MethodImpl(MethodImplOptions.NoInlining)]

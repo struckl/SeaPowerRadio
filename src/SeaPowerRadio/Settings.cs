@@ -102,7 +102,7 @@ internal static class Settings
     {
         ConfigMigration = file.Bind("1. General", "Config migration", 0,
             "Bookkeeping, leave as it is: the number of one-time settings migrations that have run (1 = Female voices " +
-            "was reset to off once, 1.4.0). A setting you change afterwards is kept.");
+            "was reset to off once, 1.4.0; 2 = the radio volume moved to Keel's Options tab). A setting you change afterwards is kept.");
         BindRadio(file);
         BindCallVolumes(file);
         BindDiagnostics(file);
@@ -174,6 +174,22 @@ internal static class Settings
 
     // 1.4.0: Female voices now defaults to off; a config saved by an older version that still says true is switched to false
     // once. The step counter keeps a player who turns it back on afterwards.
+    /// <summary>
+    /// Radio 1.x kept the radio volume in this file, now it is Radio Net's slider in Keel: a player's own value goes there once.
+    /// Above 1 there is no more room. A slider that was already moved stays as it is.
+    /// </summary>
+    public static void MoveOldVolume(ConfigEntry<float> slider) => RigSettings.Migrate(ConfigMigration, (2, () =>
+    {
+        ConfigFile file = ConfigMigration.ConfigFile;
+        ConfigEntry<float> old = file.Bind("2. Radio", "Volume", 1f, "Moved to Keel's Options tab.");
+        float volume = UnityEngine.Mathf.Clamp01(old.Value);
+        file.Remove(old.Definition);
+        if (slider == null || volume == 1f || slider.Value != 1f)
+            return;
+        slider.Value = volume;
+        Rig.Log.Info($"Config: the radio volume ({volume * 100f:0} %) moved to Radio Net's slider on Keel's Options tab.");
+    }));
+
     private static void ResetFemaleVoices()
     {
         if (!FemaleVoices.Value)

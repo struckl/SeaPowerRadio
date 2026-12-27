@@ -37,8 +37,7 @@ internal static class RadioApi
             if (t == null)
                 return false;
             t.Alerts.AddRange(AlertLink.TakeFor(obj ?? speaker.Unit));
-            player.Submit(t);
-            return true;
+            return player.Submit(t);
         }
         catch (Exception ex)
         {

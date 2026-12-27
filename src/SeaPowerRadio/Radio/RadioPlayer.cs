@@ -30,7 +30,8 @@ internal sealed class RadioPlayer
 
     private readonly MonoBehaviour host;
     private readonly List<Transmission> live = new List<Transmission>();   // being built, waiting on the net or on air
-    private RosterElement lastSpeaker;      // who was given to the net last: the callsign is only said on a change
+    private Transmission lastCall;          // given to the net last; null when it was never said
+    private RosterElement lastSpeaker;      // who said it: the callsign is only said on a change
     private int seed;
 
     public RadioPlayer(MonoBehaviour host) => this.host = host;
@@ -49,7 +50,7 @@ internal sealed class RadioPlayer
         {
             missing = Link();
         }
-        catch (Exception ex) when (ex is FileNotFoundException || ex is TypeLoadException || ex is MissingMethodException)
+        catch (Exception ex) when (ex is FileNotFoundException || ex is TypeLoadException || ex is MissingMemberException || ex is TypeInitializationException)
         {
             missing = "this Keel has no Keel Audio (update Keel)";
         }
@@ -63,7 +64,7 @@ internal sealed class RadioPlayer
     // The calls into KeelNet sit in their own methods: a method is compiled at its first call, so on a Keel without Keel Audio
     // only these fail, and only Link is ever called there.
     [MethodImpl(MethodImplOptions.NoInlining)]
-    private static string Link() => KeelNet.Start();
+    private static string Link() => KeelNet.TooOld() ?? KeelNet.Start();
 
     [MethodImpl(MethodImplOptions.NoInlining)]
     private void NetTick() => KeelNet.Tick(OnAir, Done);
@@ -71,32 +72,56 @@ internal sealed class RadioPlayer
     [MethodImpl(MethodImplOptions.NoInlining)]
     private static void NetClear() => KeelNet.Clear();
 
-    public void Submit(Transmission t)
+    /// <summary>Queues a call; false when it is not said (no net, a duplicate, or the queue is full of more urgent ones).</summary>
+    public bool Submit(Transmission t)
     {
         if (t == null || t.Voice == null || !Online)
-            return;
+            return false;
         float now = Time.unscaledTime;
         if (live.Count(q => q.Phrase == t.Phrase && now - q.SubmittedAt < SamePhraseWindow) >= 2)
         {
             Rig.Log.Debug($"[radio] drop duplicate {t.Text}");
             AlertLink.Release(t);
-            return;
+            return false;
         }
         live.Add(t);
         AlertLink.Hold(t);
-        if (live.Count > MaxQueue)
-            Drop(live.OrderByDescending(q => q.NetPriority).ThenBy(q => q.SubmittedAt).First());
+        if (live.Count > MaxQueue && Waiting().OrderByDescending(q => q.NetPriority).ThenBy(q => q.SubmittedAt).First() is Transmission least)
+        {
+            Drop(least);
+            if (least == t)
+                return false;
+        }
         if (Settings.LogRadio.Value)
             Rig.Log.Info($"[radio] queued p{t.NetPriority} {t.Voice}: {t.Text}");
-        Abbreviate(t);
+        // It takes the place of the last call while that one waits: the callsign would go with it.
+        if (lastCall == null || t.RepeatKey == null || t.RepeatKey != lastCall.RepeatKey || !Waiting().Contains(lastCall))
+            Abbreviate(t);
+        lastCall = t;
         lastSpeaker = t.Speaker;
         host.StartCoroutine(Prepare(t));
+        return true;
+    }
+
+    // The calls that can still be taken back without cutting one off.
+    private IEnumerable<Transmission> Waiting() => live.Where(q => !KeelNet.Speaking(q));
+
+    // The call is over. One that was never said is no "same unit again" for the next: that one gives its callsign.
+    private void Finish(Transmission t, bool said)
+    {
+        live.Remove(t);
+        AlertLink.Release(t);
+        if (said || t != lastCall)
+            return;
+        lastCall = null;
+        lastSpeaker = null;
     }
 
     public void Clear()
     {
         if (Online)
             NetClear();
+        lastCall = null;
         lastSpeaker = null;
         foreach (Transmission t in live)
             AlertLink.Release(t);
@@ -118,8 +143,7 @@ internal sealed class RadioPlayer
 
     private void Done(Transmission t, string how)
     {
-        live.Remove(t);
-        AlertLink.Release(t);
+        Finish(t, said: how == "Spoken" || how == "Cut");
         if (how != "Spoken" && Settings.LogRadio.Value)
             Rig.Log.Info($"[radio] {how.ToLowerInvariant()}: {t.Text}");
     }
@@ -127,8 +151,7 @@ internal sealed class RadioPlayer
     // A call still being built leaves the list (Prepare then stops); one on the net is taken back there.
     private void Drop(Transmission t)
     {
-        live.Remove(t);
-        AlertLink.Release(t);
+        Finish(t, said: false);
         KeelNet.Cancel(t);
     }
 
@@ -149,6 +172,11 @@ internal sealed class RadioPlayer
         try
         {
             Built(t, clips);
+        }
+        catch (Exception ex)
+        {
+            Finish(t, said: false);   // else its messages stay pinned for good
+            Rig.Log.Warn($"[radio] {t.Text} is not said: {ex.Message}");
         }
         finally
         {
@@ -176,8 +204,7 @@ internal sealed class RadioPlayer
         }
         if (!parts.Any(c => c != null))
         {
-            live.Remove(t);
-            AlertLink.Release(t);   // nothing to say after all: its messages fade normally instead of staying pinned
+            Finish(t, said: false);   // nothing to say after all: its messages fade normally instead of staying pinned
             return;
         }
 
@@ -193,8 +220,7 @@ internal sealed class RadioPlayer
             stale = Mathf.Max(0.1f, stale - (Time.unscaledTime - t.SubmittedAt));
         if (!KeelNet.Say(t, clip, Mathf.Clamp01(gain / boost), stale, Random.Range(SilenceGapMin, SilenceGapMax)))
         {
-            live.Remove(t);
-            AlertLink.Release(t);
+            Finish(t, said: false);
             UnityEngine.Object.Destroy(clip);
         }
     }

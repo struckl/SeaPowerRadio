@@ -1,32 +1,32 @@
 # Sea Power: R.A.T.S. Radio Net
 
 Radio voices for [Sea Power: Naval Combat in the Missile Age](https://store.steampowered.com/app/1286220/): every unit of
-yours talks in its own voice and callsign, and speaks the reports of the R.A.T.S. report mods (Why Not, Contact Reports, Fuel Calls, Rescue Calls) that are installed.
+yours talks in its own voice and callsign.
 
 | | |
 | --- | --- |
 | Questions | [R.A.T.S. Discord](https://discord.gg/CzuHd4f8Yf): help, ideas, talk; the first place to ask |
-| Version | `1.7.1` |
+| Version | `1.8.0`; Radio Net is the next release |
 | Game | Sea Power 0.9.3 (build 261116), the current main version |
-| Needs | [Keel](https://steamcommunity.com/sharedfiles/filedetails/?id=3835527459), the mod loader, with Keel Audio (the Keel release after 0.9.0), and [R.A.T.S. Rigging](https://steamcommunity.com/sharedfiles/filedetails/?id=3843688859), the part the R.A.T.S. mods share (a copy comes with this mod for now) |
-| Get it | [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3826433579) (about 910 MB) |
+| Needs | [Keel](https://steamcommunity.com/sharedfiles/filedetails/?id=3835527459), the mod loader, 0.10.0 or newer, and [R.A.T.S. Rigging](https://steamcommunity.com/sharedfiles/filedetails/?id=3843688859), the part the R.A.T.S. mods share (a copy comes with this mod for now) |
+| Voices | R.A.T.S. Radio English, a Workshop item of its own (about 400 MB); the mod offers it on the main menu |
+| Get it | [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3826433579) |
 | Settings | Options > Audio > R.A.T.S. Radio Net; volume: Options > Keel > Audio; or `BepInEx\config\dev.sewerlabs.seapowerradio.cfg` |
 | Bug reports | [R.A.T.S. feedback board](https://hub.sewerlabs.dev/s/radio) |
 | Video | [YouTube, 1:49](https://youtu.be/pGwOIPXckpY) |
 | Source | R.A.T.S. Source License, see `LICENSE` |
 
-![The message log full of radio calls over the Aegean](workshop/screenshots/01-radio-net.jpg)
+![Ships and aircraft on the map, each with a voice of its own](workshop/screenshots/00-main.jpg)
 
 ## Features
 
-- 43 voices in eight English accents, each unit gets its own the moment it exists; accents follow the nation (1.4.0).
+- 43 voices in eight English accents (R.A.T.S. Radio English), each unit gets its own the moment it exists; accents follow the nation (1.4.0).
 - Ships and shore units say their in-game name, aircraft their squadron callsign, others a NATO callsign ([details](docs/features.md)).
 - The game's voice lines are muted and spoken by the unit that said them; other mods' lines play as before.
 - Random voices each mission, female voices and gender per squadron (`squadrons.txt`) are switchable.
-- A radio net on Keel Audio: urgent calls cut in, orders are answered first, stale calls are dropped, one voice at a time.
+- A radio net on Keel Audio: urgent calls cut in, orders are answered first, stale calls are dropped, up to four voices overlap.
 - Messages of a call stay bottom right until it is spoken.
-- With R.A.T.S. Why Not, Contact Reports, Fuel Calls and Rescue Calls: their reports in the reporting unit's voice ([docs/rats-bus.md](docs/rats-bus.md)).
-- Without it: no reports of its own; the game's contact lines play in the game's voice.
+- Speaks the calls of other R.A.T.S. mods in the unit's voice ([docs/rats-bus.md](docs/rats-bus.md)): contact calls, fuel warnings, rescue and why-not answers left Radio and come back soon as small mods.
 - Voice packs per country (Options > Audio > R.A.T.S. Radio Net > Voice packs): [docs/voice-packs.md](docs/voice-packs.md).
 
 Full detail: [docs/features.md](docs/features.md).
@@ -35,10 +35,10 @@ Full detail: [docs/features.md](docs/features.md).
 
 1. Install [Keel](https://steamcommunity.com/sharedfiles/filedetails/?id=3835527459), the mod loader
    (subscribe, switch it on in the Mods menu, run its setup once).
-2. Subscribe to [Sea Power: R.A.T.S. Radio](https://steamcommunity.com/sharedfiles/filedetails/?id=3826433579) on the Workshop;
+2. Subscribe to [R.A.T.S. Radio Net](https://steamcommunity.com/sharedfiles/filedetails/?id=3826433579) on the Workshop;
    Steam offers its required items with it, [Keel](https://steamcommunity.com/sharedfiles/filedetails/?id=3835527459)
    and [R.A.T.S. Rigging](https://steamcommunity.com/sharedfiles/filedetails/?id=3843688859).
-3. Already have Radio? Nothing to do: a copy of Rigging comes with this update, and a notice on the main menu offers the Rigging item.
+3. Start the game: a message on the main menu gets the voices with one click. Your settings from R.A.T.S. Radio stay.
 4. Start a mission. `<Sea Power>\BepInEx\LogOutput.log` lists the voice packs and the roster (unit, callsign, voice, nation).
 
 Manual install: unzip the release into `<Sea Power>\Sea Power_Data\StreamingAssets\SeaPowerRadio\`.

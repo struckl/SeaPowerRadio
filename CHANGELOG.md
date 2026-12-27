@@ -2,46 +2,37 @@
 
 ## Unreleased
 
-### Radio Net on Keel Audio
+### For players
 
-- Renamed in the game to R.A.T.S. Radio Net (mod list, Keel's list, Options group); folder, GUID and DLL stay
-- Needs Keel with Keel Audio, Keel's new sound interface; without it the mod says nothing and logs why
-- The game's voice lines come through Keel Audio's take-over of `voice.line`: no own hook on the game's voice queue any more
-- Every call goes on Keel Audio's speech net: one net with the game's lines and other mods' lines
-- Voice clips load through Keel Audio's shared clip cache (256 MB for all mods) instead of an own 96 MB cache
-- Radio volume moved to Keel's Options tab (Options > Keel > Audio, 0 to 100 %, applies at once); the per-kind volumes stay, and your old value is taken over once (above 100 % becomes 100 %)
-- Radio Net ships no voices: they come as packs (R.A.T.S. Radio English); the country groups and the default phrase map read from a pack when Radio Net has none
-- Urgent calls on air are never cut by the next urgent one; the net goes on while the game is paused
-- Clips of a call stay loaded until the call is built (none lost to the shared cache meanwhile)
-- Launch lines name the weapon from Keel Audio's voice line (no own hook on the launch any more)
-- Radio volume also on the mod's own Audio options group again (the same slider as on Keel's tab)
-- Overlapping voices and Voices at once stay: Radio Net has its own channel on the speech net, up to 4 calls at once, a little left and right
-- A call dropped while it waited (old news, replaced by a newer one) no longer lights up its message, and the log says it was dropped instead of spoken
-- A newer report of the same unit and phrase replaces the one still waiting (the latest bearing, not every one)
-- The callsign is left out when the call before on the net was the same unit (decided when a call is queued, not when it plays; a call that was never said does not count)
+- **R.A.T.S. Radio is now R.A.T.S. Radio Net**: new name in the mod list, in Keel and in the options
+  - your settings stay; the sections of the features that left are no longer read
+- **The voices are a Workshop item of their own, R.A.T.S. Radio English**: a message on the main menu gets them with one click
+  - why: Steam subscribes nobody to a new item, so an update alone would leave you without voices
+  - they speak from the next mission on, without a restart; without a voice pack you hear the game's own voices
+- **Contact calls, fuel warnings, search and rescue, why-not answers, the order queue window, clickable messages, unit roles and RTB highlight are not in this version, they come back soon**: as small mods of their own
+  - why: so you can pick only the ones you want; the main menu message offers them once they are out
+  - until then the game's own contact lines play in the game's voice
+- **Radio Net needs Keel 0.10.0 with Keel Audio**: with an older Keel the main menu says so
+- **The radio volume moved to Options > Keel > Audio**: 0 to 100 %, applies at once, also on Radio Net's own options page
+  - your old value is taken over once; above 100 % becomes 100 %
+- **The net goes on while the game is paused**
+- **An urgent call on air is never cut off by the next urgent one**
+- **Only the newest report of a unit is spoken**: a newer bearing replaces the one still waiting
+- **A dropped call no longer lights up its message**: the log says dropped instead of spoken
 
-### The game says what happened
+### For mod authors
 
-- A message on the main menu tells players of Radio 1.x that the voices are a Workshop item of their own now, and gets them with one click
-  - why: Steam subscribes nobody to a new item, so an update alone would leave them without voices
-  - the voices speak from the next mission on, without a restart
-  - it also says that contact calls, fuel warnings, the order queue window and the other extras come back soon as small mods; once they are out, the message offers them
-- A new player without a voice pack gets the same offer for the voices
-- A Keel that is too old for Keel Audio is said on the main menu too, not only in the log
-- Needs R.A.T.S. Rigging 1.1.0
+- **Other mods can speak on the radio net**: `rats.radio.say`, in the unit's voice and callsign ([docs/rats-bus.md](docs/rats-bus.md))
+- **Sound mods can run next to Radio Net**: it takes the game's voice lines through Keel Audio, not with hooks of its own
 
-### Moods removed
+### Under the hood
 
-- Radio Net has no moods: every call is spoken calmly, as in Radio 1.8.0; the Moods switch is gone
-- New voices are a release of their own, never part of Radio Net or its voice pack
-
-### Reports are mods of their own
-
-- Why-not, contact reports, fuel calls, landing check, search and rescue, clickable units and tracks, RTB highlight, unit roles and the order queue window (F8) left Radio Net: each is a mod of its own (Why Not, Contact Reports, Fuel Calls, Rescue Calls, Message Links, RTB Highlight, Unit Roles, Order Queue)
-- Radio Net speaks their reports in the reporting unit's voice and callsign (`rats.radio.say`, [docs/rats-bus.md](docs/rats-bus.md)); messages still stay until spoken
-- Radio Net without them: no reports of its own, the game's own contact lines play in the game's voice, no "queued, number three" or "holding formation" replies
-- Their settings left Radio Net's config (sections 3 to 7 and "Clickable units and tracks"): each report mod has its own config and copies a player's old values from Radio's config once, on its very first start
-- In-game description (Mod Manager) names the report mods
+- Every call goes on Keel Audio's speech net, on a channel of its own: up to 4 calls at once, a little left and right
+- Clips load through Keel Audio's shared cache (256 MB for all mods) instead of an own 96 MB cache, and stay loaded until the call is built
+- Launch lines take the weapon from Keel Audio's voice line
+- The callsign is left out when the call before was the same unit, decided when a call is queued
+- Country groups and the default phrase map come from a voice pack when Radio Net has none
+- Needs R.A.T.S. Rigging 1.1.0 (a copy comes with the mod)
 
 ## 1.8.0 - 2026-12-24 - moods removed
 

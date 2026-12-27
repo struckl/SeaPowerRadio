@@ -30,7 +30,9 @@ param(
     [string]$ManagedDir = $env:ManagedDir,
     [switch]$Install,
     [switch]$Zip,
-    [string]$Pack
+    [string]$Pack,
+    # Where the pack's rendered clips are, when they are not in this checkout (they are not in git).
+    [string]$VoicesDir
 )
 
 $ErrorActionPreference = 'Stop'
@@ -57,13 +59,19 @@ if ($Pack) {
     $ini = Get-Content (Join-Path $source 'voicepack.ini')
     $packVersion = ($ini | Where-Object { $_ -match '^\s*Version\s*=' } | Select-Object -First 1) -replace '^\s*Version\s*=\s*([^\s;]+).*$', '$1'
     $ids = Get-Content (Join-Path $source 'personas.txt') | Where-Object { $_ -and -not $_.StartsWith('#') } | ForEach-Object { ($_ -split '[\s|,;=]+')[0] }
-    $lacking = $ids | Where-Object { -not (Test-Path (Join-Path $source $_)) }
+    $clips = if ($VoicesDir) { $VoicesDir } else { $source }
+    $lacking = $ids | Where-Object { -not (Test-Path (Join-Path $clips $_)) }
     if ($lacking) { throw "Rendered voices missing for: $($lacking -join ', ')." }
     $target = Join-Path $root "dist\pack-$Pack"
     if (Test-Path $target) { Remove-Item -Recurse -Force $target }
-    # New voices (moods, panic) are a release of their own: a pack never carries the old mood takes.
-    robocopy $source $target /E /XF *.part.mp3 /XD stressed happy sad /NFL /NDL /NJH /NJS /NP | Out-Null
-    if ($LASTEXITCODE -ge 8) { throw "Copying the pack failed (robocopy $LASTEXITCODE)." }
+    # Only the files of the voices themselves: new voices (moods, panic) are a release of their own, so a pack never carries
+    # the folders with the old mood takes.
+    New-Item -ItemType Directory -Force $target | Out-Null
+    Get-ChildItem -File $source | Copy-Item -Destination $target
+    foreach ($id in $ids) {
+        $voice = New-Item -ItemType Directory -Force (Join-Path $target $id)
+        Get-ChildItem -File (Join-Path $clips $id) | Where-Object { $_.Name -notlike '*.part.mp3' } | Copy-Item -Destination $voice
+    }
     $n = (Get-ChildItem -Recurse -File -Filter *.mp3 $target).Count
     Write-Host "Staged voice pack '$Pack' $packVersion in $target ($($ids.Count) voices, $n clips)"
     if ($Zip) {

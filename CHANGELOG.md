@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 2.0.0 - 2026-12-27 - Radio is now Radio Net, its voices are an item of their own
 
 ### For players
 

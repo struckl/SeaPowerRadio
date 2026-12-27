@@ -39,7 +39,7 @@ internal sealed class SplitNotice : MonoBehaviour
 
     private const string NoVoicesText =
         "R.A.T.S. Radio Net has no voices yet.\n\n" +
-        "• They come in a Workshop item of their own: R.A.T.S. Radio English, 43 voices, about 400 MB\n" +
+        "• They come in a Workshop item of their own: R.A.T.S. Radio English, 43 voices, about 435 MB\n" +
         "• Without it you hear the game's own voices";
 
     private const string OfferExtrasText =

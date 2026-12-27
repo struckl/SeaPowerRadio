@@ -79,7 +79,9 @@ if ($Pack) {
 if (-not $ManagedDir) { $ManagedDir = Join-Path $GameDir 'Sea Power_Data\Managed' }
 
 Build-RatsMod -Project $project -Dist $dist -GameDir $GameDir -ManagedDir $ManagedDir -Workspace $Workspace -RiggingDir $RatsRigging | Out-Null
-Test-RatsCompat -Workspace $Workspace -Dist $dist -RootNamespace $name -ManagedDir $ManagedDir -RiggingDir $RatsRigging
+# Radio Net uses Keel Audio: the same DLL the project builds against (KeelAudioRef in the .csproj).
+$keelAudio = if ($env:KeelAudioRef) { $env:KeelAudioRef } else { Join-Path $Workspace 'SeaPowerKeel\src\SeaPowerKeel.Audio\bin\Release\netstandard2.1\SeaPowerKeel.Audio.dll' }
+Test-RatsCompat -Workspace $Workspace -Dist $dist -RootNamespace $name -ManagedDir $ManagedDir -RiggingDir $RatsRigging -Also (Split-Path -Parent $keelAudio)
 Copy-RatsCommon -Root $root -Dist $dist -InfoIni (Join-Path $root 'mod\_info.ini')
 Copy-RatsRiggingCopy -Workspace $Workspace -Dist $dist -RiggingDir $RatsRigging
 Copy-Item (Join-Path $root 'mod\rats-radio-aliases.txt') $dist

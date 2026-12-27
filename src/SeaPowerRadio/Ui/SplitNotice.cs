@@ -11,38 +11,46 @@ using UnityEngine;
 namespace SeaPowerRadio.Ui;
 
 /// <summary>
-/// R.A.T.S. Radio became Radio Net and came apart: its voices and its reports are Workshop items of their own, and Steam
-/// subscribes nobody to them. So the mod says it itself, in a game message box on the settled main menu:
+/// R.A.T.S. Radio became Radio Net and came apart: its voices are a Workshop item of their own, and its extras (contact calls, fuel
+/// warnings, the order queue window ...) are small mods of their own. Steam subscribes nobody to them, so the mod says it itself,
+/// in a game message box on the settled main menu:
 /// - Keel too old for Keel Audio: says that no call is spoken and how to update.
-/// - No voice pack: a player who comes from Radio 1.x reads what happened and gets the voices, and the reports if wanted, with
+/// - No voice pack: a player who comes from Radio 1.x reads what happened and gets the voices, and the extras if wanted, with
 ///   one click; a new player is only offered the voices. The box comes again at each start until there is a pack.
-/// - Voices there, but the player had Radio 1.x: the reports are offered once.
-/// The Workshop items come from the build (RadioVoicesItem, RadioReportItems in the .csproj); without them no box offers them.
+/// - Voices there, but the player had Radio 1.x: the extras are offered once.
+/// The Workshop items come from the build (RadioVoicesItem, RadioReportItems in the .csproj). As long as the extras have none, the
+/// box says that they come soon, and the offer waits for the build that names them.
 /// </summary>
 internal sealed class SplitNotice : MonoBehaviour
 {
-    private const string VoicesName = "R.A.T.S. Radio English";
-
     private const string MovedText =
-        "R.A.T.S. Radio is now R.A.T.S. Radio Net, and it comes in parts. You need one more Workshop item to keep your voices.\n\n" +
-        "• Voices: now in R.A.T.S. Radio English. Without it you hear the game's own voices\n" +
-        "• Reports: contacts, fuel, rescue, why-not, order queue and more are eight small mods now, so you can keep only the ones you like\n" +
-        "• Your settings stay as they are";
+        "R.A.T.S. Radio is now R.A.T.S. Radio Net. Its voices moved to a Workshop item of their own: R.A.T.S. Radio English.\n\n" +
+        "• Without that item you hear the game's own voices\n";
+
+    private const string Extras = "Contact calls, fuel warnings, search and rescue, why-not answers, the order queue window and more";
+
+    private const string ExtrasSoonText =
+        "• " + Extras + " are not in this version. They come back soon as small mods of their own, so you can pick the ones you want\n";
+
+    private const string ExtrasOutText =
+        "• " + Extras + " are small mods of their own now, so you can keep only the ones you want\n";
+
+    private const string SettingsText = "• Your settings stay as they are";
 
     private const string NoVoicesText =
         "R.A.T.S. Radio Net has no voices yet.\n\n" +
         "• They come in a Workshop item of their own: R.A.T.S. Radio English, 43 voices, about 400 MB\n" +
         "• Without it you hear the game's own voices";
 
-    private const string ReportsText =
-        "The reports of R.A.T.S. Radio are mods of their own now.\n\n" +
-        "• Contact Reports, Fuel Calls, Rescue Calls, Why Not, Order Queue, Unit Roles, RTB Highlight, Message Links\n" +
-        "• Radio Net speaks them when they are installed\n" +
-        "• \"Get the reports\" adds all eight; you can switch single ones off in the Mods menu";
+    private const string OfferExtrasText =
+        "The extras of the old R.A.T.S. Radio are out as small mods of their own.\n\n" +
+        "• " + Extras + "\n" +
+        "• Radio Net speaks their calls\n" +
+        "• \"Get the extras\" adds all eight; you can switch single ones off in the Mods menu";
 
     private readonly MenuBox box = new MenuBox(Plugin.Name, Rig.Log);
     private WorkshopItem voices;
-    private List<WorkshopItem> reports;
+    private List<WorkshopItem> extras;
 
     /// <summary>Called from the mod's start, after the packs were looked for and Keel Audio was asked. Never throws.</summary>
     public static void Begin()
@@ -62,7 +70,7 @@ internal sealed class SplitNotice : MonoBehaviour
     private void Awake()
     {
         voices = Items("Radio.VoicesItem").FirstOrDefault();
-        reports = Items("Radio.ReportItems");
+        extras = Items("Radio.ReportItems");
     }
 
     // "<id>=<name>+<id>=<name>" in the build's metadata; an item without an id yet is left out.
@@ -105,8 +113,8 @@ internal sealed class SplitNotice : MonoBehaviour
             ShowKeelTooOld();
         else if (VoicePacks.Installed.Count == 0 && voices != null)
             ShowVoices(hadRadio);
-        else if (hadRadio && reports.Any(NotOn))
-            ShowReports();
+        else if (hadRadio && extras.Any(NotOn))
+            ShowExtras();
         else
         {
             Rig.Log.Info(voices == null ? "No Workshop items are named for this build: no notice." : "Voices are installed: no notice.");
@@ -129,33 +137,34 @@ internal sealed class SplitNotice : MonoBehaviour
     private void ShowVoices(bool hadRadio)
     {
         var later = new MenuBox.Button("Not now", () => Rig.Log.Info("Not now: no voices this time, the notice comes again at the next start."));
-        if (hadRadio && reports.Count > 0)
-            box.Show(MovedText,
-                new MenuBox.Button("Get voices and reports", () => Get(new[] { voices }.Concat(reports))),
+        if (hadRadio && extras.Count > 0)
+            box.Show(MovedText + ExtrasOutText + SettingsText,
+                new MenuBox.Button("Get voices and extras", () => Get(new[] { voices }.Concat(extras))),
                 later,
                 new MenuBox.Button("Voices only", () => Get(new[] { voices })));
         else
-            box.Show(hadRadio ? MovedText : NoVoicesText, new MenuBox.Button("Get the voices", () => Get(new[] { voices })), later);
+            box.Show(hadRadio ? MovedText + ExtrasSoonText + SettingsText : NoVoicesText,
+                new MenuBox.Button("Get the voices", () => Get(new[] { voices })), later);
         Rig.Log.Info($"Notice shown: no voice pack{(hadRadio ? ", the player had Radio 1.x" : "")}.");
     }
 
-    private void ShowReports()
+    private void ShowExtras()
     {
-        box.Show(ReportsText,
-            new MenuBox.Button("Get the reports", () => Get(reports)),
+        box.Show(OfferExtrasText,
+            new MenuBox.Button("Get the extras", () => Get(extras)),
             new MenuBox.Button("No thanks", () => Settings.OfferReports.Value = false));
-        Rig.Log.Info("Notice shown: the reports are mods of their own.");
+        Rig.Log.Info("Notice shown: the extras are mods of their own.");
     }
 
     private void Get(IEnumerable<WorkshopItem> wanted)
     {
         List<WorkshopItem> items = wanted.ToList();
         Rig.Log.Info($"Getting from the Workshop: {string.Join(", ", items.Select(i => i.Name))}.");
-        bool withReports = items.Any(reports.Contains);
-        StartCoroutine(WorkshopItem.Get(items, box, Rig.Log, first: false, result => Done(result, withReports)));
+        bool withExtras = items.Any(extras.Contains);
+        StartCoroutine(WorkshopItem.Get(items, box, Rig.Log, first: false, result => Done(result, withExtras)));
     }
 
-    private void Done(WorkshopItem.Result result, bool withReports)
+    private void Done(WorkshopItem.Result result, bool withExtras)
     {
         // A pack is data: found again now, it speaks from the next mission on. The report mods are code and start with the game.
         VoicePacks.Discover(Version.Parse(Plugin.Version));
@@ -166,9 +175,11 @@ internal sealed class SplitNotice : MonoBehaviour
             ShowFailure(result);
             return;
         }
-        Settings.OfferReports.Value = false;
+        // Not out yet: the offer stays open for the update that names them.
+        if (extras.Count > 0)
+            Settings.OfferReports.Value = false;
         box.Show((VoicePacks.Installed.Count > 0 ? "The voices are ready.\n\n• They speak from the next mission on, no restart needed" : "Everything is switched on.\n") +
-                 (withReports ? "\n• The reports start with the next game start" : ""),
+                 (withExtras ? "\n• The extras start with the next game start" : ""),
             new MenuBox.Button("OK"));
         Rig.Log.Info("Everything is there; notice done.");
     }

@@ -22,9 +22,10 @@
 
 ### The game says what happened
 
-- A message on the main menu tells players of Radio 1.x that the voices and the reports are Workshop items of their own now, and gets them with one click (Get voices and reports, Voices only, Not now)
+- A message on the main menu tells players of Radio 1.x that the voices are a Workshop item of their own now, and gets them with one click
   - why: Steam subscribes nobody to a new item, so an update alone would leave them without voices
-  - the voices speak from the next mission on, without a restart; the report mods start with the next game start
+  - the voices speak from the next mission on, without a restart
+  - it also says that contact calls, fuel warnings, the order queue window and the other extras come back soon as small mods; once they are out, the message offers them
 - A new player without a voice pack gets the same offer for the voices
 - A Keel that is too old for Keel Audio is said on the main menu too, not only in the log
 - Needs R.A.T.S. Rigging 1.1.0

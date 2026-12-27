@@ -95,7 +95,7 @@ Copy-RatsRiggingCopy -Workspace $Workspace -Dist $dist -RiggingDir $RatsRigging
 Copy-Item (Join-Path $root 'mod\rats-radio-aliases.txt') $dist
 Copy-Item (Join-Path $root 'VOICES-LICENSE.md') (Join-Path $dist 'CREDITS.txt')
 
-# Radio Net ships no voices (they are packs: -Pack nato-en is R.A.T.S. Radio English); only the country groups of its options page.
+# Radio Net ships no voices (they are packs: -Pack nato-en is R.A.T.S. Radio - English Pack); only the country groups of its options page.
 New-Item -ItemType Directory -Force (Join-Path $dist 'voices') | Out-Null
 Copy-Item (Join-Path $voices 'nations.txt') (Join-Path $dist 'voices')
 

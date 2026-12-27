@@ -24,7 +24,7 @@ namespace SeaPowerRadio.Ui;
 internal sealed class SplitNotice : MonoBehaviour
 {
     private const string MovedText =
-        "R.A.T.S. Radio is now R.A.T.S. Radio Net. Its voices moved to a Workshop item of their own: R.A.T.S. Radio English.\n\n" +
+        "R.A.T.S. Radio is now R.A.T.S. Radio Net. Its voices moved to a Workshop item of their own: R.A.T.S. Radio - English Pack.\n\n" +
         "• Without that item you hear the game's own voices\n";
 
     private const string Extras = "Contact calls, fuel warnings, search and rescue, why-not answers, the order queue window and more";
@@ -39,7 +39,7 @@ internal sealed class SplitNotice : MonoBehaviour
 
     private const string NoVoicesText =
         "R.A.T.S. Radio Net has no voices yet.\n\n" +
-        "• They come in a Workshop item of their own: R.A.T.S. Radio English, 43 voices, about 435 MB\n" +
+        "• They come in a Workshop item of their own: R.A.T.S. Radio - English Pack, 43 voices, about 435 MB\n" +
         "• Without it you hear the game's own voices";
 
     private const string OfferExtrasText =

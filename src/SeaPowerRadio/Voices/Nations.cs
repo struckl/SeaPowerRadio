@@ -34,7 +34,7 @@ internal static class Nations
     {
         if (groups != null) return groups;
         groups = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
-        // Radio Net ships nations.txt in its own voices folder; a pack that carries one (Radio English) serves as well.
+        // Radio Net ships nations.txt in its own voices folder; a pack that carries one (the English Pack) serves as well.
         string file = new[] { VoiceLibrary.VoicesDirectory }.Concat(VoicePacks.Installed.Select(p => p.Directory))
             .Select(d => Path.Combine(d, "nations.txt")).FirstOrDefault(File.Exists);
         if (file == null)

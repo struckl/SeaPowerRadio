@@ -18,7 +18,7 @@ Every voice of the NATO (English) pack has three more deliveries, rendered with 
 ## Where the takes live
 
 In the voice pack, next to the calm clips: `<persona>/<mood>/<key>.mp3`. Since 1.5.0 they ship inside the R.A.T.S.
-Radio item (the NATO pack is the base's `voices/` until 2.0, then the item R.A.T.S. Radio English), so a language or
+Radio item (the NATO pack is the base's `voices/` until 2.0, then the item R.A.T.S. Radio - English Pack), so a language or
 accent pack brings its own moods. Discovery (`VoicePacks.Discover`) adds a pack's own folder as a mood root when its
 personas have mood sub folders; a separate folder with a `moodpack.ini` ([Moods] Pack, Moods, MinBaseVersion) still works
 for a mod that adds moods to a pack it does not own. Mood clips are keys `mood/key` (`VoicePack.PathOf`).

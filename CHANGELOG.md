@@ -6,7 +6,7 @@
 
 - **R.A.T.S. Radio is now R.A.T.S. Radio Net**: new name in the mod list, in Keel and in the options
   - your settings stay; the sections of the features that left are no longer read
-- **The voices are a Workshop item of their own, R.A.T.S. Radio English**: a message on the main menu gets them with one click
+- **The voices are a Workshop item of their own, R.A.T.S. Radio - English Pack**: a message on the main menu gets them with one click
   - why: Steam subscribes nobody to a new item, so an update alone would leave you without voices
   - they speak from the next mission on, without a restart; without a voice pack you hear the game's own voices
 - **Contact calls, fuel warnings, search and rescue, why-not answers, the order queue window, clickable messages, unit roles and RTB highlight are not in this version, they come back soon**: as small mods of their own

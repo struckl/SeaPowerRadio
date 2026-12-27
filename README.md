@@ -9,7 +9,7 @@ yours talks in its own voice and callsign.
 | Version | `2.0.0` (2026-12-27) |
 | Game | Sea Power 0.9.3 (build 261116), the current main version |
 | Needs | [Keel](https://steamcommunity.com/sharedfiles/filedetails/?id=3835527459), the mod loader, 0.10.0 or newer, and [R.A.T.S. Rigging](https://steamcommunity.com/sharedfiles/filedetails/?id=3843688859), the part the R.A.T.S. mods share (a copy comes with this mod for now) |
-| Voices | [R.A.T.S. Radio English](https://steamcommunity.com/sharedfiles/filedetails/?id=3864560961), a Workshop item of its own (about 435 MB); the mod offers it on the main menu |
+| Voices | [R.A.T.S. Radio - English Pack](https://steamcommunity.com/sharedfiles/filedetails/?id=3864560961), a Workshop item of its own (about 435 MB); the mod offers it on the main menu |
 | Get it | [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3826433579) |
 | Settings | Options > Audio > R.A.T.S. Radio Net; volume: Options > Keel > Audio; or `BepInEx\config\dev.sewerlabs.seapowerradio.cfg` |
 | Bug reports | [R.A.T.S. Discord](https://discord.gg/CzuHd4f8Yf) |
@@ -20,7 +20,7 @@ yours talks in its own voice and callsign.
 
 ## Features
 
-- 43 voices in eight English accents (R.A.T.S. Radio English), each unit gets its own the moment it exists; accents follow the nation (1.4.0).
+- 43 voices in eight English accents (R.A.T.S. Radio - English Pack), each unit gets its own the moment it exists; accents follow the nation (1.4.0).
 - Ships and shore units say their in-game name, aircraft their squadron callsign, others a NATO callsign ([details](docs/features.md)).
 - The game's voice lines are muted and spoken by the unit that said them; other mods' lines play as before.
 - Random voices each mission, female voices and gender per squadron (`squadrons.txt`) are switchable.

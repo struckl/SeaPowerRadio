@@ -14,7 +14,7 @@ MyRadioPack/
     catalog.txt          what they can say
     stockmap.txt         which game line plays which phrase
     my_voice_01/         one folder of clips per voice
-      Affirmative_1.mp3
+      SpeedUpStandard_1.mp3
 ```
 
 - Where: `Sea Power_Data/StreamingAssets/` while you build it, a Workshop item when it is done.
@@ -28,7 +28,7 @@ MyRadioPack/
 Id=my-pack
 Name=My radio pack
 Language=en
-Nations=Sweden
+Nations=US
 Version=1.0.0
 MinBaseVersion=2.0.0
 ```
@@ -46,7 +46,7 @@ MinBaseVersion=2.0.0
 `id|language|gender|accent`, one voice per line. The id is the folder of its clips, gender is `m` or `f`, the accent is a word of your choice.
 
 ```text
-my_voice_01|en|m|se
+my_voice_01|en|m|us
 ```
 
 ## stockmap.txt: from the game's line to your phrase
@@ -55,6 +55,7 @@ my_voice_01|en|m|se
 
 ```text
 Affirmative|Affirmative|-
+SetSpeed_Ahead_Standard|SpeedUpStandard|-
 ```
 
 - A game line that is not in the file plays in the game's own voice.
@@ -64,11 +65,12 @@ Affirmative|Affirmative|-
 
 ## catalog.txt: what your voices can say
 
-`phrase|variant|slot|has _a|has _b|priority|role`. Two takes of one phrase:
+`phrase|variant|slot|has _a|has _b|priority|role`.
 
 ```text
 Affirmative|1|-|0|0|7|reply
 Affirmative|2|-|0|0|7|reply
+SpeedUpStandard|1|-|0|0|6|reply
 ```
 
 - The clips are `<phrase>_<variant>.mp3`: `Affirmative_1.mp3`, `Affirmative_2.mp3`. Radio Net does not repeat the same take twice in a row.
@@ -76,6 +78,21 @@ Affirmative|2|-|0|0|7|reply
 - Priority: a smaller number is more urgent.
 - Lines with a number use a slot (such as `brg` for a bearing) and clips for the part before (`_a`) and after (`_b`) the number.
   The English packs are the full example, clips included.
+
+## Phrases with a fixed name
+
+Radio Net picks these itself, from what the unit really does. Use exactly these names:
+
+| Order | Phrases |
+| --- | --- |
+| Ahead one third, two thirds, standard | `SpeedUpOneThird`, `SpeedUpTwoThirds`, `SpeedUpStandard`; slower: `SpeedDownOneThird`, `SpeedDownTwoThirds`, `SpeedDownStandard` |
+| Ahead full, or faster when the lines above are missing | `SetSpeedFull`, variant 1 "ahead full", variant 2 "increasing speed" |
+| Slower, when the lines above are missing | `SetSpeedSlow` |
+| The speed it already has | `Confirmed` |
+| New altitude (slot `alt`) | `SetAltitude`, variant 1 climbing, 2 leveling off, 3 descending |
+| Launch from a ship or submarine | `AshmAway` (variant 1 Harpoon, 2 other anti-ship missile), `AsumAway` (torpedo), `SamAway` (other missile) |
+
+The game line still has to be in `stockmap.txt`.
 
 ## Optional files
 
@@ -86,11 +103,15 @@ Affirmative|2|-|0|0|7|reply
 
 Without `names.txt` units use generated callsigns.
 
+- Their clips are `cs_<word>.mp3` in the voice's folder, such as `cs_intrepid.mp3` (ships) or `cs_viper.mp3` (fighters).
+- A missing one is written to the log, and the call goes out without the callsign.
+
 ## Try it
 
 1. Start the game with Keel, Rigging and Radio Net on.
 2. `BepInEx/LogOutput.log` shows your pack: `Voice pack 'my-pack' ...: 1 personas ...`, and says what is wrong with a file.
 3. Options > Audio > R.A.T.S. Radio Net > Voice packs: choose it for a country, then start a mission.
+4. With the two files above, order a US ship from slower to Ahead Standard: your clip plays.
 
 Questions, or a pack to show: [R.A.T.S. Discord](https://discord.gg/CzuHd4f8Yf).
 

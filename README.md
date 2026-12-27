@@ -16,7 +16,7 @@ yours talks in its own voice and callsign.
 | Video | [YouTube, 1:49](https://youtu.be/pGwOIPXckpY) |
 | Source | R.A.T.S. Source License, see `LICENSE` |
 
-![Ships and aircraft on the map, each with a voice of its own](workshop/screenshots/00-main.jpg)
+![Poster: a ship whose mast sends radio waves](workshop/screenshots/00-main.jpg)
 
 ## Features
 

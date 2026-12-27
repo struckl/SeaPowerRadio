@@ -6,7 +6,7 @@ namespace SeaPowerRadio.Patches;
 /// <summary>
 /// The bottom-right message list: every RaiseAlert overload ends in the AlertyMcAlertFace setter, which appends to
 /// TopAlerts and evicts the oldest beyond three. The prefix does the same, but keeps messages whose radio call
-/// is still waiting (Radio/AlertLink). R.A.T.S. Command Tools makes the mentions in a message links with its own,
+/// is still waiting (Radio/AlertLink). R.A.T.S. Message Links makes the mentions in a message links with its own,
 /// higher-priority prefix on the same setter, so it runs before this one.
 /// </summary>
 internal static class AlertPatches

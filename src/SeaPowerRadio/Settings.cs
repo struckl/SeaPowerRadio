@@ -10,7 +10,7 @@ namespace SeaPowerRadio;
 /// BepInEx config at <c>BepInEx/config/dev.sewerlabs.seapowerradio.cfg</c> (opened by Rig.Settings, R.A.T.S. Rigging, which
 /// binds "1. General" Enable mod and Verbose log). Sections are numbered so they sort in the order a player would look for them.
 /// Sections 3 to 7 (contacts, why-not, order queue, air ops, formation manager) and "Clickable units and tracks" went to
-/// R.A.T.S. Command Tools with those features; their numbers stay free so the other sections keep their saved values.
+/// the report mods with those features; their numbers stay free so the other sections keep their saved values.
 /// </summary>
 internal static class Settings
 {

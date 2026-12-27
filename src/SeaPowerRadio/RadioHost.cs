@@ -33,10 +33,12 @@ internal sealed class RadioHost : RigHost
     private void LogTools()
     {
         toolsChecked = true;
-        bool tools = RatsBus.ToolsHas(RatsBus.WhyNot) || RatsBus.ToolsHas(RatsBus.Contacts);
-        Rig.Log.Info(tools
-            ? "R.A.T.S. Command Tools runs: its reports are spoken on the net."
-            : "R.A.T.S. Command Tools does not run its reports: no why-not, contact, fuel or SAR calls; the game's own contact lines play.");
+        string features = RatsBus.ToolsFeatures;
+        Rig.Log.Info(features.Length > 0
+            ? $"Report mods on: {features}. Their reports are spoken on the net."
+            : "No report mod is on: no why-not, contact, fuel or rescue calls.");
+        if (!RatsBus.ToolsHas(RatsBus.Contacts))
+            Rig.Log.Info("R.A.T.S. Contact Reports does not run: the game's own contact lines play.");
     }
 
     private static void OnFemaleVoicesChanged(object sender, EventArgs args)

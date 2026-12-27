@@ -7,7 +7,7 @@ namespace SeaPowerRadio;
 
 /// <summary>
 /// Other mods speak over the radio net through <c>rats.radio.say</c> (see RatsBus and <c>docs/rats-bus.md</c>): a unit
-/// and the phrase keys of the catalog, each with a number or -1. R.A.T.S. Command Tools uses it for its why-not, contact,
+/// and the phrase keys of the catalog, each with a number or -1. The R.A.T.S. report mods use it for their why-not, contact,
 /// fuel and SAR reports.
 /// - The unit is resolved in the roster: its own voice and callsign. Null = the task force's command voice.
 /// - The messages raised for that unit in this same frame are pinned to the call until it was spoken (AlertLink), so

@@ -92,7 +92,7 @@ src/SeaPowerRadio/        C# plugin (netstandard2.1, BepInEx 5 / HarmonyX)
   Hooks.cs                every game hook, grouped by feature (Rig.Hooks); a missing target disables only that
                           feature, except the mission and launch hooks the roster needs (then the mod stays off)
   RadioHost.cs, Settings.cs  the host object (RigHost) and the config entries (Rig.Settings)
-  RadioApi.cs, RatsBus.cs  rats.radio.say for other mods (R.A.T.S. Command Tools speaks its reports through it) and the
+  RadioApi.cs, RatsBus.cs  rats.radio.say for other mods (the R.A.T.S. report mods speak through it) and the
                           AppDomain keys both mods read (docs/rats-bus.md)
   Core/EventBus.cs        the aircraft-launched event (mission start/end come from Rig.Mission)
   Core/                   StableRandom (seeded picks)

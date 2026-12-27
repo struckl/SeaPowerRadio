@@ -18,9 +18,9 @@ namespace SeaPowerRadio.Radio;
 /// - The pieces the game appends to a call (VoiceMessage.AppendMessage) follow that call at once, with no other call
 ///   in between: whether the call was left to the game decides for its pieces (<see cref="PassAppended"/>).
 /// - A message bottom right and the call that speaks it are raised in the same frame, by the game and by R.A.T.S.
-///   Command Tools alike (<see cref="AlertLink.TakeFor"/>).
-/// - R.A.T.S. Command Tools' prefix on VoiceMessage.SubmitMessage runs before Keel Audio's (it sets a high priority):
-///   by the time a line reaches the router, Command Tools has raised its why-not message or released a wingman.
+///   report mods alike (<see cref="AlertLink.TakeFor"/>).
+/// - R.A.T.S. Why Not's prefix on VoiceMessage.SubmitMessage runs before Keel Audio's (it sets a high priority):
+///   by the time a line reaches the router, Why Not has raised its why-not message or released a wingman.
 /// </summary>
 internal static class CallOrder
 {
@@ -34,7 +34,7 @@ internal static class CallOrder
 /// queues the line (<see cref="KeelNet"/>, take-over of voice.line): true takes the line from the game, and Keel Audio then
 /// hands it over at once (<see cref="Speak"/>).
 /// - Known key with a phrase -> the speaking unit's own voice and callsign say it.
-/// - Known key without a phrase (contact report building blocks...) -> muted while R.A.T.S. Command Tools reports
+/// - Known key without a phrase (contact report building blocks...) -> muted while R.A.T.S. Contact Reports reports
 ///   contacts; without it the game's own contact lines play.
 /// - Pieces the game appends to a call it already made ("...track 7034", "salvo") -> muted with the call.
 /// - Unknown key (another mod's lines) -> the stock system plays it as before.
@@ -151,7 +151,7 @@ internal static class StockVoiceRouter
     /// Say what is actually going to happen instead of the stock acknowledgement:
     /// - A speed or altitude order: which way it goes (<see cref="SpeedPhrase"/>, <see cref="AltitudePhrase"/>).
     /// - A launch: the line that fits the weapon (<see cref="LaunchPhrase"/>).
-    /// - The replies of R.A.T.S. Command Tools' why-not (<see cref="WhyNotReply"/>).
+    /// - The replies of R.A.T.S. Why Not (<see cref="WhyNotReply"/>).
     /// </summary>
     private static string Refine(string phrase, StockVoiceRequest request, string voice, ref int? number, ref int variant)
     {
@@ -177,13 +177,13 @@ internal static class StockVoiceRouter
     }
 
     /// <summary>
-    /// The lines R.A.T.S. Command Tools' why-not adds to a stock acknowledgement; null = none. Command Tools has seen the
+    /// The lines R.A.T.S. Why Not adds to a stock acknowledgement; null = none. Why Not has seen the
     /// line already (<see cref="CallOrder"/>):
     /// - An attack order stacked behind earlier ones: "copy, queued, number three in line" (the stock line is played
     /// before the order joins the queue, so the queue holds the earlier ones).
     /// - A VID order to a wingman flying in formation: "unable, holding formation on lead". The aircraft state machine
     /// only starts a visual ID from its default state, never from formation flight, so the order would sit there
-    /// unnoticed (docs/how-it-works.md, "VID acknowledged, wingman stays in formation"). Command Tools raised the
+    /// unnoticed (docs/how-it-works.md, "VID acknowledged, wingman stays in formation"). Why Not raised the
     /// "holding formation" message for it, or released the wingman, in which case the VID goes ahead.
     /// </summary>
     private static string WhyNotReply(string phrase, ObjectBase unit, string voice)

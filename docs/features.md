@@ -52,17 +52,16 @@ Everything the mod does, in full. The short list is in the [README](../README.md
 - Radio volume: the R.A.T.S. Radio Net slider under Sound on the Keel tab of the Options, on top of the game's voice slider.
 - The message of a call stays bottom right until it has been spoken, with a thin marker on the one being spoken.
 
-## With R.A.T.S. Command Tools
+## With the R.A.T.S. report mods
 
-The reports live in [R.A.T.S. Command Tools](https://github.com/struckl/SeaPowerCommandTools), a mod of its own: why-not,
-contact reports, fuel calls, landing check, search and rescue, clickable units and tracks in messages, RTB highlight,
-unit roles in the formation manager, the order queue window (F8).
+Each report feature is a mod of its own: Why Not, Contact Reports, Fuel Calls, Rescue Calls, Message Links, RTB Highlight,
+Unit Roles and Order Queue.
 
-- With both installed, Command Tools raises its messages and Radio Net speaks them in the reporting unit's voice,
+- With one of them installed, that mod raises its messages and Radio Net speaks them in the reporting unit's voice,
   callsign (`rats.radio.say`, [docs/rats-bus.md](rats-bus.md)).
 - Radio Net alone: the game's voice lines are spoken in your units' voices; the game's own contact lines play in the
   game's voice, and there are no why-not, fuel or SAR calls.
-- Radio Net's own replies that need Command Tools' why-not: "queued, number three in line" for a stacked attack order,
+- Radio Net's own replies that need R.A.T.S. Why Not: "queued, number three in line" for a stacked attack order,
   "holding formation on lead" for a VID order to a wingman in formation.
 
 ## Settings and voice packs
@@ -90,7 +89,7 @@ rendered at runtime; everything works offline.
   Voice packs.
   - Settings with no menu entry: Callsign on every call, Reports volume, Voices at once, the log switches.
   - The report settings (contacts, why-not, order queue, air ops, formation manager, clickable units and tracks) are in
-    R.A.T.S. Command Tools' config file since the report features moved there.
+    the config files of the report mods since those features became mods of their own.
 - Text files in `<Sea Power>\BepInEx\config\SeaPowerRadio\`: `aliases.txt` (ship names, below), `squadrons.txt`
   (voice gender per squadron), `voice-salts.txt` (kept by the mod, do not edit).
 

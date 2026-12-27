@@ -6,7 +6,7 @@
   <PropertyGroup>
     <AssemblyName>SeaPowerRadio</AssemblyName>
     <RootNamespace>SeaPowerRadio</RootNamespace>
-    <Product>Radio Net: per-unit radio voices for Sea Power, through Keel Audio; speaks the reports of R.A.T.S. Command Tools.</Product>
+    <Product>Radio Net: per-unit radio voices for Sea Power, through Keel Audio; speaks the reports of the R.A.T.S. report mods.</Product>
     <Version>1.8.0</Version>
     <AllowUnsafeBlocks>false</AllowUnsafeBlocks>
     <!--The mod files (_info.ini, voices) sit at the repo root, not next to the project.-->

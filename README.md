@@ -1,7 +1,7 @@
 # Sea Power: R.A.T.S. Radio Net
 
 Radio voices for [Sea Power: Naval Combat in the Missile Age](https://store.steampowered.com/app/1286220/): every unit of
-yours talks in its own voice and callsign, and speaks the reports of [R.A.T.S. Command Tools](https://github.com/struckl/SeaPowerCommandTools) when it is installed.
+yours talks in its own voice and callsign, and speaks the reports of the R.A.T.S. report mods (Why Not, Contact Reports, Fuel Calls, Rescue Calls) that are installed.
 
 | | |
 | --- | --- |
@@ -25,7 +25,7 @@ yours talks in its own voice and callsign, and speaks the reports of [R.A.T.S. C
 - Random voices each mission, female voices and gender per squadron (`squadrons.txt`) are switchable.
 - A radio net on Keel Audio: urgent calls cut in, orders are answered first, stale calls are dropped, one voice at a time.
 - Messages of a call stay bottom right until it is spoken.
-- With [R.A.T.S. Command Tools](https://github.com/struckl/SeaPowerCommandTools): its why-not, contact, fuel and rescue reports in the reporting unit's voice ([docs/rats-bus.md](docs/rats-bus.md)).
+- With R.A.T.S. Why Not, Contact Reports, Fuel Calls and Rescue Calls: their reports in the reporting unit's voice ([docs/rats-bus.md](docs/rats-bus.md)).
 - Without it: no reports of its own; the game's contact lines play in the game's voice.
 - Voice packs per country (Options > Audio > R.A.T.S. Radio Net > Voice packs): [docs/voice-packs.md](docs/voice-packs.md).
 

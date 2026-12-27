@@ -25,13 +25,13 @@
 - Radio Net has no moods: every call is spoken calmly, as in Radio 1.8.0; the Moods switch is gone
 - New voices are a release of their own, never part of Radio Net or its voice pack
 
-### Reports moved to R.A.T.S. Command Tools
+### Reports are mods of their own
 
-- Why-not, contact reports, fuel calls, landing check, search and rescue, clickable units and tracks, RTB highlight, unit roles and the order queue window (F8) left Radio Net: they live in R.A.T.S. Command Tools, one copy each
-- Radio Net speaks Command Tools' reports in the reporting unit's voice and callsign (`rats.radio.say`, [docs/rats-bus.md](docs/rats-bus.md)); messages still stay until spoken
-- Radio Net without Command Tools: no reports of its own, the game's own contact lines play in the game's voice, no "queued, number three" or "holding formation" replies
-- Their settings left Radio Net's config (sections 3 to 7 and "Clickable units and tracks"): set them in Command Tools' config; Command Tools copies a player's old values from Radio's config once, on its very first start, and changes in Radio's file count no more after that
-- In-game description (Mod Manager) names Command Tools for the reports
+- Why-not, contact reports, fuel calls, landing check, search and rescue, clickable units and tracks, RTB highlight, unit roles and the order queue window (F8) left Radio Net: each is a mod of its own (Why Not, Contact Reports, Fuel Calls, Rescue Calls, Message Links, RTB Highlight, Unit Roles, Order Queue)
+- Radio Net speaks their reports in the reporting unit's voice and callsign (`rats.radio.say`, [docs/rats-bus.md](docs/rats-bus.md)); messages still stay until spoken
+- Radio Net without them: no reports of its own, the game's own contact lines play in the game's voice, no "queued, number three" or "holding formation" replies
+- Their settings left Radio Net's config (sections 3 to 7 and "Clickable units and tracks"): each report mod has its own config and copies a player's old values from Radio's config once, on its very first start
+- In-game description (Mod Manager) names the report mods
 
 ## 1.8.0 - 2026-12-24 - moods removed
 

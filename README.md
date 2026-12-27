@@ -9,7 +9,7 @@ yours talks in its own voice and callsign.
 | Version | `1.8.0`; Radio Net is the next release |
 | Game | Sea Power 0.9.3 (build 261116), the current main version |
 | Needs | [Keel](https://steamcommunity.com/sharedfiles/filedetails/?id=3835527459), the mod loader, 0.10.0 or newer, and [R.A.T.S. Rigging](https://steamcommunity.com/sharedfiles/filedetails/?id=3843688859), the part the R.A.T.S. mods share (a copy comes with this mod for now) |
-| Voices | R.A.T.S. Radio English, a Workshop item of its own (about 400 MB); the mod offers it on the main menu |
+| Voices | R.A.T.S. Radio English, a Workshop item of its own (about 435 MB); the mod offers it on the main menu |
 | Get it | [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3826433579) |
 | Settings | Options > Audio > R.A.T.S. Radio Net; volume: Options > Keel > Audio; or `BepInEx\config\dev.sewerlabs.seapowerradio.cfg` |
 | Bug reports | [R.A.T.S. feedback board](https://hub.sewerlabs.dev/s/radio) |

@@ -80,8 +80,6 @@ internal static class OptionsPage
 
         panel.Children.Add(Note(look, "Changes apply at once and are kept by the mod (Accept and Revert on this page do not affect them)."));
 
-        panel.Children.Add(Check(look, "Female voices", Settings.FemaleVoices,
-            "Off (the default): units speak with male voices only. On: women's voices are used too. Applies at once to the units of a running mission when switched off; a unit whose name exists only in a female voice keeps it."));
         panel.Children.Add(Check(look, "Random voices each mission", Settings.RandomVoices,
             "On: every fresh start of a mission shuffles the voices (a save you load keeps the voices of its latest start; linear campaigns keep their remembered voices, dynamic campaigns are not shuffled). Off: a mission always has the same voices. Applies at the next mission start."));
         panel.Children.Add(Check(look, "Overlapping voices", Settings.OverlapVoices,

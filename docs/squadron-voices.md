@@ -18,8 +18,7 @@ VF-11* = male             # '*' is a wildcard: every squadron name that starts w
 - **Matching.** Without a `*` the rule matches every squadron with a name that *contains* it; case and punctuation are ignored.
   With a `*` it is a wildcard over the whole name (`VF-11*` starts with, `*Aces` ends with, `*Ghost*` contains).
 - **Several lines match.** The last one in the file wins.
-- **Beats the "Female voices" setting** for that squadron: a `female` squadron speaks with women even while the setting is
-  off, a `male` squadron with men even while it is on. Every other unit follows the setting as before.
+- **No voice of that gender installed** (only one of the two English packs): the squadron takes any voice.
 - **Accents still apply.** The voice is chosen among the voices of that gender as usual (nation's accents first, unused
   voices first).
 - **Callsign words.** A squadron callsign ("Lancer 3") only exists in a few rendered voices. If none of them has the gender you

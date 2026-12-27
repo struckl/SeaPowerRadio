@@ -52,13 +52,10 @@ internal sealed class VoiceAssignment
     public int PoolSize => order.Count;
 
     /// <summary>
-    /// "Female voices" off: women's voices are skipped while a male voice is still available. <paramref name="gender"/> = a squadron rule (squadrons.txt, "m" / "f"): only that gender, whatever the setting says.
-    /// Null = the "Female voices" setting decides.
+    /// Whether a unit may take this voice. <paramref name="gender"/> = a squadron rule (squadrons.txt, "m" / "f"): only that
+    /// gender. Null = every voice of the installed packs.
     /// </summary>
-    private static bool Allowed(VoicePersona p, string gender = null) =>
-        gender != null ? p.Gender == gender : p.Gender != "f" || Settings.FemaleVoices == null || Settings.FemaleVoices.Value;
-
-    public static bool IsAllowed(VoicePersona p, string gender = null) => p == null || Allowed(p, gender);
+    public static bool IsAllowed(VoicePersona p, string gender = null) => p == null || gender == null || p.Gender == gender;
 
     /// <summary>
     /// Next unused voice for an element (stable key: unit id, or carrier + air-wing slot). <paramref name="accents"/> = the
@@ -82,11 +79,11 @@ internal sealed class VoiceAssignment
         for (int i = 0; i < order.Count && persona == null; i++)
         {
             VoicePersona candidate = order[(next + i) % order.Count];
-            if (!used.Contains(candidate.Id) && Allowed(candidate, gender))
+            if (!used.Contains(candidate.Id) && IsAllowed(candidate, gender))
                 persona = candidate;
         }
-        // Everyone is taken: share (a man, if women are switched off).
-        persona ??= order.Where(p => Allowed(p, gender)).Skip(next % Math.Max(1, order.Count(p => Allowed(p, gender)))).FirstOrDefault() ?? order[next % order.Count];
+        // Everyone is taken: share, inside the squadron rule when it has voices.
+        persona ??= order.Where(p => IsAllowed(p, gender)).Skip(next % Math.Max(1, order.Count(p => IsAllowed(p, gender)))).FirstOrDefault() ?? order[next % order.Count];
         next++;
         return Bind(elementKey, persona);
     }
@@ -97,7 +94,7 @@ internal sealed class VoiceAssignment
     /// <summary>The next voice of an accent family: unused ones first (first accent first, shuffled inside it), then shared round-robin. Null when the family has no allowed voice.</summary>
     private VoicePersona FromFamily(string[] accents, string gender = null)
     {
-        var family = accents.SelectMany(a => order.Where(p => string.Equals(p.Accent, a, StringComparison.OrdinalIgnoreCase) && Allowed(p, gender))).ToList();
+        var family = accents.SelectMany(a => order.Where(p => string.Equals(p.Accent, a, StringComparison.OrdinalIgnoreCase) && IsAllowed(p, gender))).ToList();
         if (family.Count == 0)
             return null;
         VoicePersona free = family.FirstOrDefault(p => !used.Contains(p.Id));
@@ -119,7 +116,7 @@ internal sealed class VoiceAssignment
         var known = candidates?.Where(byId.ContainsKey).ToList();
         if (known == null || known.Count == 0)
             return For(elementKey, accents, gender);
-        var allowed = known.Where(c => Allowed(byId[c], gender)).ToList();
+        var allowed = known.Where(c => IsAllowed(byId[c], gender)).ToList();
         if (allowed.Count > 0)
             known = allowed;             // none of the voices the name exists in is allowed: the name matters more
         if (accents != null)
@@ -133,13 +130,6 @@ internal sealed class VoiceAssignment
             known = known.OrderBy(c => StableRandom.Hash(seed + "|name|" + elementKey + "|" + c)).ThenBy(c => c, StringComparer.Ordinal).ToList();
         string id = known.FirstOrDefault(c => !used.Contains(c)) ?? known[0];
         return Bind(elementKey, byId[id]);
-    }
-
-    /// <summary>A new voice for an element that already has one (the settings changed): forgets the old binding.</summary>
-    public VoicePersona Rebind(string elementKey, IEnumerable<string> candidates, string[] accents = null, string gender = null)
-    {
-        byElement.Remove(elementKey);
-        return candidates != null ? Prefer(elementKey, candidates, accents, gender) : For(elementKey, accents, gender);
     }
 
     public bool IsAmong(VoicePersona persona, IEnumerable<string> candidates) =>

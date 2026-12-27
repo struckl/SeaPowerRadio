@@ -9,7 +9,7 @@ namespace SeaPowerRadio.Voices;
 /// Player-editable voice gender per squadron (<c>BepInEx/config/SeaPowerRadio/squadrons.txt</c>, docs/squadron-voices.md):
 /// <c>Bear Aces = female</c>, <c>Ghostriders = male</c>. Text file only, no setting in the game's menu. A name without '*'
 /// matches every squadron whose name contains it (case and punctuation ignored); a '*' in it is a wildcard. Read at every
-/// mission start, so an edit applies from the next mission. The rule beats the "Female voices" setting for that squadron.
+/// mission start, so an edit applies from the next mission.
 /// </summary>
 internal static class SquadronVoices
 {
@@ -141,7 +141,7 @@ internal static class SquadronVoices
 #
 #   squadron name = male | female
 #
-# Every pilot of a matching squadron then speaks with a voice of that gender, whatever the 'Female voices' setting says.
+# Every pilot of a matching squadron then speaks with a voice of that gender.
 # The name can be the squadron's name as the game shows it, its short name or its callsign (Viper = female: every
 # squadron whose aircraft launch as 'Viper 1', 'Viper 2' ...).
 # Without a '*' the name matches every squadron whose name contains it (case and punctuation ignored);

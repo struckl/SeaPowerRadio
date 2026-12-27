@@ -55,7 +55,7 @@ internal static class VoicePacks
                 AddIfHas(packDirs, full, "voicepack.ini");
             }
         }
-        LoadPacks(NewestById(packDirs, baseVersion));
+        LoadPacks(GroupById(packDirs, baseVersion));
         Rig.Log.Info($"Voice packs installed: {(All.Count == 0 ? "none" : string.Join(", ", All.Select(p => $"{p.Id} {p.Version}")))}");
     }
 
@@ -65,28 +65,33 @@ internal static class VoicePacks
             dirs.Add(dir);
     }
 
-    /// <summary>The voicepack.ini of every folder; a pack found twice keeps its newest version.</summary>
-    private static Dictionary<string, VoicePack> NewestById(List<string> packDirs, Version baseVersion)
+    /// <summary>The voicepack.ini of every folder. Folders with the same Id are parts of one pack, the newest first.</summary>
+    private static Dictionary<string, VoicePack> GroupById(List<string> packDirs, Version baseVersion)
     {
-        var found = new Dictionary<string, VoicePack>(StringComparer.OrdinalIgnoreCase);
+        var read = new List<VoicePack>();
         foreach (string dir in packDirs)
         {
             try
             {
                 VoicePack pack = VoicePack.ReadIni(dir, baseVersion);
-                if (pack == null) continue;
-                if (found.TryGetValue(pack.Id, out VoicePack other))
-                {
-                    bool newer = pack.Version > other.Version;
-                    Rig.Log.Info($"Voice pack '{pack.Id}' found twice ({other.Directory} {other.Version}, {pack.Directory} {pack.Version}): keeping {(newer ? pack.Directory : other.Directory)}.");
-                    if (!newer) continue;
-                }
-                found[pack.Id] = pack;
+                if (pack != null)
+                    read.Add(pack);
             }
             catch (Exception ex)
             {
                 Rig.Log.Warn($"Voice pack in {dir} could not be read: {ex.Message}");
             }
+        }
+        var found = new Dictionary<string, VoicePack>(StringComparer.OrdinalIgnoreCase);
+        foreach (VoicePack pack in read.OrderByDescending(p => p.Version))   // a stable sort: the same version keeps the folder order
+        {
+            if (!found.TryGetValue(pack.Id, out VoicePack first))
+            {
+                found[pack.Id] = pack;
+                continue;
+            }
+            first.AddPart(pack);
+            Rig.Log.Info($"Voice pack '{pack.Id}' has another folder: {pack.Directory} {pack.Version}.");
         }
         return found;
     }

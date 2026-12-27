@@ -26,10 +26,9 @@ Everything the mod does, in full. The short list is in the [README](../README.md
   - Loading a save keeps the voices of that mission's latest start (`BepInEx/config/SeaPowerRadio/voice-salts.txt`).
   - Linear campaigns keep their remembered voices; dynamic campaigns are not shuffled.
   - Off: a mission always has the same voices.
-- Female voices are off by default since 1.4.0. Switched on, units use them too. Off, a unit whose name was rendered
-  only in a female voice keeps it.
+- Male or female voices are chosen by the pack: English Male Pack, English Female Pack or both (the setting Female voices is gone since 2.0).
 - Voice gender per squadron, in a text file (no menu entry): `BepInEx/config/SeaPowerRadio/squadrons.txt`, lines like
-  `Bear Aces = female` or `Viper = male` (squadron name or callsign). It wins over the Female voices setting.
+  `Bear Aces = female` or `Viper = male` (squadron name or callsign).
   Details: [docs/squadron-voices.md](docs/squadron-voices.md).
 - Overlapping voices (on by default): a new call starts 0.6 to 1.4 seconds after the last one began, while that one is
   still playing. Up to 3 at once (Voices at once in the config file, 2 to 4), a little left and right, never the
@@ -66,11 +65,13 @@ Unit Roles and Order Queue.
 
 ## Settings and voice packs
 
-- Options > Audio has a group **R.A.T.S. Radio Net**: female voices, random voices,
+- Options > Audio has a group **R.A.T.S. Radio Net**: random voices,
   radio static (0 to 150 %, 100 % = the default amount) and a volume for each kind of call (contact and track
   calls, combat calls, warning calls, replies to orders, other calls). Changes apply at once and are saved.
 - Every setting has its own entry in the config file (below).
-- The 43 voices are the **NATO (English)** pack. Other languages come later as separate Workshop items (no DLL needed).
+- An installed pack speaks, also without a tick in the Mod Manager (the game lists new subscriptions as off). To silence one, unsubscribe.
+- The 43 voices are the **NATO (English)** pack, in two Workshop items (30 male, 13 female). With one of them a ship whose name
+  it cannot say gets a callsign. Other languages come later as separate Workshop items (no DLL needed).
 - Options > Audio > R.A.T.S. Radio Net > **Voice packs** lists every country (NATO, Warsaw Pact, Other) with a drop-down:
   *Auto* (the installed pack for that country, else the game's voice), *Game voice* or a pack.
   - A country without a pack keeps the game's own voice: the Soviets speak the game's Russian. Choose *NATO (English)*

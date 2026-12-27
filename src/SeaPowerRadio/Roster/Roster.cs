@@ -79,7 +79,7 @@ internal sealed class Roster
 
     /// <summary>
     /// Gives the element the voice and callsign the campaign remembers for it. Not when the pack of that country is not the
-    /// remembered one (setting changed or pack gone), the voice is gone or not allowed (female voices off), or the unit's name
+    /// remembered one (setting changed or pack gone), the voice is gone or not allowed (a squadron rule asks for the other gender), or the unit's name
     /// does not exist in that voice: then it is chosen anew and the memory updated.
     /// </summary>
     private bool ApplyMemory(RosterElement e)
@@ -232,29 +232,6 @@ internal sealed class Roster
             memory.SaveIfDirty();
             Rig.Log.Info($"[campaign] '{memory.Id}': {memory.Count} units remembered");
         }
-    }
-
-    /// <summary>
-    /// "Female voices" was switched off during the mission: every element with a woman's voice gets a man's (a unit
-    /// whose name exists only in women's voices keeps it). Returns how many changed.
-    /// </summary>
-    public int Revoice()
-    {
-        int changed = 0;
-        foreach (RosterElement e in elements)
-        {
-            if (e.Voice == null || VoiceAssignment.IsAllowed(e.Voice, e.Gender) || e.Alias?.Voice != null)
-                continue;   // a voice the player pinned stays
-            VoicePersona before = e.Voice;
-            e.Voice = VoicesOf(e.Pack).Rebind(e.Key, e.BoundName?.Voices, AccentsOf(e), e.Gender);
-            if (e.Voice != before)
-            {
-                changed++;
-                Remember(e);
-            }
-        }
-        memory?.SaveIfDirty();
-        return changed;
     }
 
     /// <summary>

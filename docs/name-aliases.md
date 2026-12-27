@@ -35,7 +35,7 @@ CVN-68* = Nimitz
   other unit gets it, and it wins over a campaign's remembered callsign and over the unit's own name. A word that is
   also a unit name in `names.txt` is said as that name. Optional when a voice is given.
 - **voice**: a persona folder of the unit's pack (`gb_m_06`) or `packId/personaId`. Pins the unit to that voice for every
-  mission; it wins over the campaign memory and the name's own voices, and stays when female voices are switched off. If
+  mission; it wins over the campaign memory and the name's own voices. If
   the name has no clip in that voice, the unit keeps the voice and says its generated callsign. A voice of another pack than
   the one the unit's country uses is ignored (logged).
 - **`*prefix`**: comma- or space-separated hull prefixes. A name without its own clip and without an alias is tried again

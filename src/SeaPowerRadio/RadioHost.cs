@@ -1,4 +1,3 @@
-using System;
 using SeaPowerRadio.Radio;
 
 namespace SeaPowerRadio;
@@ -19,7 +18,6 @@ internal sealed class RadioHost : RigHost
     {
         base.Awake();
         Player = player = new RadioPlayer(this);
-        Settings.FemaleVoices.SettingChanged += OnFemaleVoicesChanged;
     }
 
     protected override void OnMissionReady()
@@ -41,14 +39,6 @@ internal sealed class RadioHost : RigHost
             Rig.Log.Info("R.A.T.S. Contact Reports does not run: the game's own contact lines play.");
     }
 
-    private static void OnFemaleVoicesChanged(object sender, EventArgs args)
-    {
-        if (Settings.FemaleVoices.Value)
-            return;                                   // back on: voices already chosen stay, new missions use the whole pool
-        int changed = Roster.RosterService.Current?.Revoice() ?? 0;
-        Rig.Log.Info($"Female voices off: {changed} speaker(s) moved to a male voice.");
-    }
-
     protected override void OnMissionEnded()
     {
         player.Clear();
@@ -64,7 +54,6 @@ internal sealed class RadioHost : RigHost
     protected override void OnDestroy()
     {
         base.OnDestroy();
-        Settings.FemaleVoices.SettingChanged -= OnFemaleVoicesChanged;
         if (Player == player)
             Player = null;
     }

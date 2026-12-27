@@ -9,7 +9,8 @@ namespace SeaPowerRadio.Voices;
 /// <summary>
 /// One voice pack: a folder with a <c>voicepack.ini</c>, its personas, phrase catalog, in-game names and one folder
 /// of clips per persona. The NATO (English) pack is the base mod's own <c>voices/</c> folder and goes through the
-/// same code as every pack found in another mod folder (docs/voice-packs.md).
+/// same code as every pack found in another mod folder (docs/voice-packs.md). A pack can come in parts: folders with the same Id
+/// (the English male and the English female voices, a Workshop item each) are one pack with the voices of all of them.
 /// </summary>
 internal sealed class VoicePack
 {
@@ -17,7 +18,9 @@ internal sealed class VoicePack
     public string Name;
     public string[] Nations;                // countries that use this pack under "Auto"
     public Version Version;
-    public string Directory;                // the folder that holds voicepack.ini
+    public string Directory;                // the folder that holds voicepack.ini; of a pack in parts, the newest one
+
+    private readonly List<VoicePack> parts = new List<VoicePack>();   // the other folders with this Id, newest first
 
     public readonly List<VoicePersona> Personas = new List<VoicePersona>();
     public Catalog Catalog;
@@ -48,7 +51,17 @@ internal sealed class VoicePack
     }
 
     /// <summary>File of a clip in the persona's folder.</summary>
-    public string PathOf(string persona, string key) => System.IO.Path.Combine(Directory, persona, key + ".mp3");
+    public string PathOf(string persona, string key) =>
+        folders.TryGetValue(persona, out string folder) ? System.IO.Path.Combine(folder, key + ".mp3") : null;
+
+    private readonly Dictionary<string, string> folders = new Dictionary<string, string>();   // persona -> its clips
+
+    /// <summary>Another folder with this pack's Id. Its voices join; phrases and names come from the newest folder.</summary>
+    public void AddPart(VoicePack part)
+    {
+        parts.Add(part);
+        Nations = Nations.Union(part.Nations, StringComparer.OrdinalIgnoreCase).ToArray();
+    }
 
     /// <summary>Reads <c>voicepack.ini</c> in <paramref name="directory"/>; null (with a log line) if it is unusable.</summary>
     public static VoicePack ReadIni(string directory, Version baseVersion)
@@ -123,11 +136,23 @@ internal sealed class VoicePack
     /// <summary>Loads personas, catalog and names. Returns false when the pack has nothing to speak with.</summary>
     public bool LoadContent(Catalog baseCatalog)
     {
-        string personas = System.IO.Path.Combine(Directory, "personas.txt");
+        foreach (string folder in new[] { Directory }.Concat(parts.Select(p => p.Directory)))
+            LoadPersonas(folder);
+        LoadAccents();
+        Catalog = new Catalog(Directory, baseCatalog);
+        Names = new Names(Directory, folders.Keys);
+        Rig.Log.Info($"Voice pack '{Id}' ({Name}) {Version}: {Personas.Count} personas from {parts.Count + 1} folder(s), {Catalog.PhraseCount} phrases, {Names.Count} names, nations: {string.Join(",", Nations)}");
+        return Catalog.Loaded && Personas.Count > 0;
+    }
+
+    /// <summary>The voices of one folder. A voice two folders have (an old copy next to a new one) comes from the newer.</summary>
+    private void LoadPersonas(string folder)
+    {
+        string personas = System.IO.Path.Combine(folder, "personas.txt");
         if (!File.Exists(personas))
         {
-            Rig.Log.Warn($"Voice pack '{Id}': no personas.txt in {Directory}, skipped.");
-            return false;
+            Rig.Log.Warn($"Voice pack '{Id}': no personas.txt in {folder}, skipped.");
+            return;
         }
         foreach (string raw in File.ReadAllLines(personas))
         {
@@ -139,13 +164,11 @@ internal sealed class VoicePack
                 Rig.Log.Warn($"{Id}/personas.txt: bad line '{line}'");
                 continue;
             }
-            Personas.Add(new VoicePersona { Pack = this, Id = f[0].Trim(), Gender = f[2].Trim(), Accent = f[3].Trim() });
+            string id = f[0].Trim();
+            if (folders.ContainsKey(id)) continue;
+            folders[id] = System.IO.Path.Combine(folder, id);
+            Personas.Add(new VoicePersona { Pack = this, Id = id, Gender = f[2].Trim(), Accent = f[3].Trim() });
         }
-        LoadAccents();
-        Catalog = new Catalog(Directory, baseCatalog);
-        Names = new Names(Directory);
-        Rig.Log.Info($"Voice pack '{Id}' ({Name}) {Version}: {Personas.Count} personas, {Catalog.PhraseCount} phrases, {Names.Count} names, nations: {string.Join(",", Nations)}");
-        return Catalog.Loaded && Personas.Count > 0;
     }
 
     private void LoadAccents()
@@ -164,7 +187,7 @@ internal sealed class VoicePack
                 : new string[0];
             if (f[0].Trim().Length == 0 || accents.Length == 0)
             {
-                Rig.Log.Warn($"{Id}/accents.txt: no usable accent in '{line}', the nation uses the whole pack.");
+                Rig.Log.Info($"{Id}/accents.txt: no usable accent in '{line}', the nation uses the whole pack.");
                 continue;
             }
             nationAccents[f[0].Trim()] = accents;

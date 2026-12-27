@@ -31,6 +31,8 @@ param(
     [switch]$Install,
     [switch]$Zip,
     [string]$Pack,
+    # Only the male (m) or female (f) voices of the pack: each is a Workshop item, Radio Net joins folders with the same Id.
+    [ValidateSet('', 'm', 'f')][string]$Gender = '',
     # Where the pack's rendered clips are, when they are not in this checkout (they are not in git).
     [string]$VoicesDir
 )
@@ -58,7 +60,9 @@ if ($Pack) {
     if (-not $source) { throw "No voice pack with Id '$Pack' (looked for voicepack.ini in mod\voices and packs\*)." }
     $ini = Get-Content (Join-Path $source 'voicepack.ini')
     $packVersion = ($ini | Where-Object { $_ -match '^\s*Version\s*=' } | Select-Object -First 1) -replace '^\s*Version\s*=\s*([^\s;]+).*$', '$1'
-    $ids = Get-Content (Join-Path $source 'personas.txt') | Where-Object { $_ -and -not $_.StartsWith('#') } | ForEach-Object { ($_ -split '[\s|,;=]+')[0] }
+    # id|language|gender|accent
+    $personas = Get-Content (Join-Path $source 'personas.txt') | Where-Object { $_.StartsWith('#') -or ($_ -and (-not $Gender -or ($_ -split '\|')[2].Trim() -eq $Gender)) }
+    $ids = $personas | Where-Object { -not $_.StartsWith('#') } | ForEach-Object { ($_ -split '\|')[0].Trim() }
     $clips = if ($VoicesDir) { $VoicesDir } else { $source }
     $lacking = $ids | Where-Object { -not (Test-Path (Join-Path $clips $_)) }
     if ($lacking) { throw "Rendered voices missing for: $($lacking -join ', ')." }
@@ -68,6 +72,7 @@ if ($Pack) {
     # the folders with the old mood takes.
     New-Item -ItemType Directory -Force $target | Out-Null
     Get-ChildItem -File $source | Copy-Item -Destination $target
+    [IO.File]::WriteAllLines((Join-Path $target 'personas.txt'), [string[]]$personas, (New-Object Text.UTF8Encoding $false))
     foreach ($id in $ids) {
         $voice = New-Item -ItemType Directory -Force (Join-Path $target $id)
         Get-ChildItem -File (Join-Path $clips $id) | Where-Object { $_.Name -notlike '*.part.mp3' } | Copy-Item -Destination $voice
@@ -95,7 +100,7 @@ Copy-RatsRiggingCopy -Workspace $Workspace -Dist $dist -RiggingDir $RatsRigging
 Copy-Item (Join-Path $root 'mod\rats-radio-aliases.txt') $dist
 Copy-Item (Join-Path $root 'VOICES-LICENSE.md') (Join-Path $dist 'CREDITS.txt')
 
-# Radio Net ships no voices (they are packs: -Pack nato-en is R.A.T.S. Radio - English Pack); only the country groups of its options page.
+# Radio Net ships no voices (they are packs: -Pack nato-en -Gender m is R.A.T.S. Radio - English Male Pack, -Gender f the female one); only the country groups of its options page.
 New-Item -ItemType Directory -Force (Join-Path $dist 'voices') | Out-Null
 Copy-Item (Join-Path $voices 'nations.txt') (Join-Path $dist 'voices')
 

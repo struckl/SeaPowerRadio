@@ -17,7 +17,7 @@
         workspace (dotnet build src\SeaPowerKeel.Audio -c Release there first); -p:KeelAudioRef=<dll> points at another copy.-->
     <KeelAudioRef Condition="'$(KeelAudioRef)' == ''">$([MSBuild]::EnsureTrailingSlash('$(RatsWorkspace)'))SeaPowerKeel\src\SeaPowerKeel.Audio\bin\Release\netstandard2.1\SeaPowerKeel.Audio.dll</KeelAudioRef>
     <!--The Workshop items the notice offers, "id=name+id=name". 0 until an item exists: the notice leaves it out.-->
-    <RadioVoicesItem Condition="'$(RadioVoicesItem)' == ''">3864560961=R.A.T.S. Radio - English Pack</RadioVoicesItem>
+    <RadioVoicesItem Condition="'$(RadioVoicesItem)' == ''">3864560961=R.A.T.S. Radio - English Male Pack+3864604906=R.A.T.S. Radio - English Female Pack</RadioVoicesItem>
     <RadioReportItems Condition="'$(RadioReportItems)' == ''">0=R.A.T.S. Contact Reports+0=R.A.T.S. Fuel Calls+0=R.A.T.S. Rescue Calls+0=R.A.T.S. Why Not+0=R.A.T.S. Order Queue+0=R.A.T.S. Unit Roles+0=R.A.T.S. RTB Highlight+0=R.A.T.S. Message Links</RadioReportItems>
   </PropertyGroup>
 

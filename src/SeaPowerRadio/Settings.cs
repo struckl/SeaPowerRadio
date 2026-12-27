@@ -19,7 +19,6 @@ internal static class Settings
     public static ConfigEntry<float> ReportVolume;
     public static ConfigEntry<bool> LinkAlerts;
     public static ConfigEntry<bool> CallsignEveryCall;
-    public static ConfigEntry<bool> FemaleVoices;
     public static ConfigEntry<bool> RandomVoices;
     public static ConfigEntry<bool> OverlapVoices;
     public static ConfigEntry<int> MaxOverlap;
@@ -102,8 +101,8 @@ internal static class Settings
     public static void Bind(ConfigFile file)
     {
         ConfigMigration = file.Bind("1. General", "Config migration", 0,
-            "Bookkeeping, leave as it is: the number of one-time settings migrations that have run (1 = Female voices " +
-            "was reset to off once, 1.4.0; 2 = the radio volume moved to Keel's Options tab). A setting you change afterwards is kept.");
+            "Bookkeeping, leave as it is: the number of one-time settings migrations that have run (1 = Radio 1.4.0 " +
+            "to 1.8.0; 2 = the radio volume moved to Keel's Options tab). A setting you change afterwards is kept.");
         // Step 1 done and step 2 not yet: the file was last written by Radio 1.x, whose reports are mods of their own now.
         OfferReports = file.Bind("1. General", "Offer the report mods", ConfigMigration.Value == 1,
             "Bookkeeping, leave as it is: true until a player who had R.A.T.S. Radio 1.x has answered the notice about the report mods.");
@@ -111,7 +110,6 @@ internal static class Settings
         BindCallVolumes(file);
         BindDiagnostics(file);
         BindNations();
-        RigSettings.Migrate(ConfigMigration, (1, ResetFemaleVoices));
     }
 
     private static void BindRadio(ConfigFile file)
@@ -132,10 +130,6 @@ internal static class Settings
             new ConfigDescription("Static: how much hiss and crackle sits under the voices, and how loud the mic click and squelch are. 1 = the default " +
                                   "amount, 0 = clean voice without click or squelch. Also on the Audio page of the game's Options (0-150 %). Applies from the next call.",
                                   new AcceptableValueRange<float>(0f, 3f)));
-        FemaleVoices = file.Bind("2. Radio", "Female voices", false,
-            "On: women's voices are picked for units too. Off (the default since 1.4.0): only male voices. Takes effect at the " +
-            "next mission start; switching it off during a mission moves the speakers that have a female voice to a male one " +
-            "at once. A unit whose name exists only in a female voice keeps it.");
         RandomVoices = file.Bind("2. Radio", "Random voices each mission", true,
             "On: every fresh start of a mission shuffles the voices anew (ships and aircraft sound different each time you " +
             "play it); loading a save of that mission keeps the voices it had at its latest start. Callsigns stay as they are. " +
@@ -176,11 +170,9 @@ internal static class Settings
             "Log every call the mod queues and speaks.");
     }
 
-    // 1.4.0: Female voices now defaults to off; a config saved by an older version that still says true is switched to false
-    // once. The step counter keeps a player who turns it back on afterwards.
     /// <summary>
     /// Radio 1.x kept the radio volume in this file, now it is Radio Net's slider in Keel: a player's own value goes there once.
-    /// Above 1 there is no more room. A slider that was already moved stays as it is.
+    /// Above 1 there is no more room. A slider that was already moved stays as it is. Called once Keel Audio runs.
     /// </summary>
     public static void MoveOldVolume(ConfigEntry<float> slider) => RigSettings.Migrate(ConfigMigration, (2, () =>
     {
@@ -193,12 +185,4 @@ internal static class Settings
         slider.Value = volume;
         Rig.Log.Info($"Config: the radio volume ({volume * 100f:0} %) moved to Radio Net's slider on Keel's Options tab.");
     }));
-
-    private static void ResetFemaleVoices()
-    {
-        if (!FemaleVoices.Value)
-            return;
-        FemaleVoices.Value = false;
-        Rig.Log.Info("Config: 'Female voices' was on (the old default); switched to off once, as in 1.4.0.");
-    }
 }

@@ -1,5 +1,7 @@
 # Voice packs (base 1.2.0)
 
+- Design of 1.2.0, kept as written. Changed since: the setting Female voices is gone in 2.0, male and female English voices are two Workshop items with the same pack Id.
+
 Design agreed with Lukas on 2026-11-01. This replaces phase 1 of [languages-roadmap.md](languages-roadmap.md); the
 later phases (Russian, Spanish, ...) stay as planned there.
 
@@ -187,7 +189,8 @@ Run with Lukas's OK. The 1.2.0 DLLs and pack files were laid over both installed
 plus a dummy pack (`test-dummy`, three relabelled English voices) in `StreamingAssets/RadioTestDummy`. Afterwards everything went
 back to 1.1.0 and the dummy and its campaign memory were deleted.
 
-- **Discovery:** both packs found; the base pack found in both copies, the StreamingAssets one kept (`found twice` info line).
+- **Discovery:** both packs found; since 2.0 folders with the same Id are parts of one pack (`has another folder` info line), and a voice
+  in two folders comes from the newer version.
 - **NATO mission** (Intro 01 Red Sea Breakout): nation id `US`, three elements on `nato-en`, contact calls spoken. Not compared
   voice by voice with 1.1.0.
 - **Soviet side, Auto** (Warsaw Pact > Breakthrough): all 64 elements `(game voice)`. `NewTaskReceived` and `NewContactMultiple`

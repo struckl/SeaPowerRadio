@@ -11,7 +11,7 @@ using UnityEngine;
 namespace SeaPowerRadio.Ui;
 
 /// <summary>
-/// R.A.T.S. Radio became Radio Net and came apart: its voices are a Workshop item of their own, and its extras (contact calls, fuel
+/// R.A.T.S. Radio became Radio Net and came apart: its voices are Workshop items of their own (male, female), and its extras (contact calls, fuel
 /// warnings, the order queue window ...) are small mods of their own. Steam subscribes nobody to them, so the mod says it itself,
 /// in a game message box on the settled main menu:
 /// - Keel too old for Keel Audio: says that no call is spoken and how to update.
@@ -23,9 +23,14 @@ namespace SeaPowerRadio.Ui;
 /// </summary>
 internal sealed class SplitNotice : MonoBehaviour
 {
+    private const string PacksText =
+        "• R.A.T.S. Radio - English Male Pack: 30 voices, about 300 MB\n" +
+        "• R.A.T.S. Radio - English Female Pack: 13 voices, about 135 MB\n" +
+        "• Take one or both; without a pack you hear the game's own voices";
+
     private const string MovedText =
-        "R.A.T.S. Radio is now R.A.T.S. Radio Net. Its voices moved to a Workshop item of their own: R.A.T.S. Radio - English Pack.\n\n" +
-        "• Without that item you hear the game's own voices\n";
+        "R.A.T.S. Radio is now R.A.T.S. Radio Net. Its voices are Workshop items of their own now.\n\n" +
+        PacksText + "\n";
 
     private const string Extras = "Contact calls, fuel warnings, search and rescue, why-not answers, the order queue window and more";
 
@@ -39,8 +44,7 @@ internal sealed class SplitNotice : MonoBehaviour
 
     private const string NoVoicesText =
         "R.A.T.S. Radio Net has no voices yet.\n\n" +
-        "• They come in a Workshop item of their own: R.A.T.S. Radio - English Pack, 43 voices, about 435 MB\n" +
-        "• Without it you hear the game's own voices";
+        PacksText;
 
     private const string OfferExtrasText =
         "The extras of the old R.A.T.S. Radio are out as small mods of their own.\n\n" +
@@ -49,7 +53,7 @@ internal sealed class SplitNotice : MonoBehaviour
         "• \"Get the extras\" adds all eight; you can switch single ones off in the Mods menu";
 
     private readonly MenuBox box = new MenuBox(Plugin.Name, Rig.Log);
-    private WorkshopItem voices;
+    private List<WorkshopItem> voices;      // the male pack first
     private List<WorkshopItem> extras;
 
     /// <summary>Called from the mod's start, after the packs were looked for and Keel Audio was asked. Never throws.</summary>
@@ -69,7 +73,7 @@ internal sealed class SplitNotice : MonoBehaviour
 
     private void Awake()
     {
-        voices = Items("Radio.VoicesItem").FirstOrDefault();
+        voices = Items("Radio.VoicesItem");
         extras = Items("Radio.ReportItems");
     }
 
@@ -111,13 +115,13 @@ internal sealed class SplitNotice : MonoBehaviour
         bool hadRadio = Settings.OfferReports.Value;
         if (RadioPlayer.OfflineReason != null)
             ShowKeelTooOld();
-        else if (VoicePacks.Installed.Count == 0 && voices != null)
+        else if (VoicePacks.Installed.Count == 0 && voices.Count > 0)
             ShowVoices(hadRadio);
         else if (hadRadio && extras.Any(NotOn))
             ShowExtras();
         else
         {
-            Rig.Log.Info(voices == null ? "No Workshop items are named for this build: no notice." : "Voices are installed: no notice.");
+            Rig.Log.Info(voices.Count == 0 ? "No Workshop items are named for this build: no notice." : "Voices are installed: no notice.");
             Destroy(gameObject);
         }
     }
@@ -139,12 +143,14 @@ internal sealed class SplitNotice : MonoBehaviour
         var later = new MenuBox.Button("Not now", () => Rig.Log.Info("Not now: no voices this time, the notice comes again at the next start."));
         if (hadRadio && extras.Count > 0)
             box.Show(MovedText + ExtrasOutText + SettingsText,
-                new MenuBox.Button("Get voices and extras", () => Get(new[] { voices }.Concat(extras))),
+                new MenuBox.Button("Get voices and extras", () => Get(voices.Concat(extras))),
                 later,
-                new MenuBox.Button("Voices only", () => Get(new[] { voices })));
+                new MenuBox.Button("Voices only", () => Get(voices)));
         else
             box.Show(hadRadio ? MovedText + ExtrasSoonText + SettingsText : NoVoicesText,
-                new MenuBox.Button("Get the voices", () => Get(new[] { voices })), later);
+                new MenuBox.Button(voices.Count > 1 ? "Get both packs" : "Get the voices", () => Get(voices)),
+                later,
+                voices.Count > 1 ? new MenuBox.Button("Male voices only", () => Get(voices.Take(1))) : null);
         Rig.Log.Info($"Notice shown: no voice pack{(hadRadio ? ", the player had Radio 1.x" : "")}.");
     }
 

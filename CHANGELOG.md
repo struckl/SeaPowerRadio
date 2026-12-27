@@ -1,14 +1,17 @@
 # Changelog
 
-## 2.0.0 - 2026-12-27 - Radio is now Radio Net, its voices are an item of their own
+## 2.0.0 - 2026-12-27 - Radio is now Radio Net, its voices are items of their own
 
 ### For players
 
 - **R.A.T.S. Radio is now R.A.T.S. Radio Net**: new name in the mod list, in Keel and in the options
   - your settings stay; the sections of the features that left are no longer read
-- **The voices are a Workshop item of their own, R.A.T.S. Radio - English Pack**: a message on the main menu gets them with one click
+- **The voices are Workshop items of their own, R.A.T.S. Radio - English Male Pack and English Female Pack**: a message on the main menu gets them with one click
+  - take one or both; together they speak on one net, as before
   - why: Steam subscribes nobody to a new item, so an update alone would leave you without voices
   - they speak from the next mission on, without a restart; without a voice pack you hear the game's own voices
+- **The setting Female voices is gone**: the pack is the choice now
+  - without female voices: leave the Female Pack out; male or female per squadron still works (`squadrons.txt`)
 - **Contact calls, fuel warnings, search and rescue, why-not answers, the order queue window, clickable messages, unit roles and RTB highlight are not in this version, they come back soon**: as small mods of their own
   - why: so you can pick only the ones you want; the main menu message offers them once they are out
   - until then the game's own contact lines play in the game's voice
@@ -27,10 +30,11 @@
 
 ### Under the hood
 
-- Every call goes on Keel Audio's speech net, on a channel of its own: up to 4 calls at once, a little left and right
+- Every call goes on Keel Audio's speech net, on a channel of its own: up to 3 calls at once by default, a little left and right
 - Clips load through Keel Audio's shared cache (256 MB for all mods) instead of an own 96 MB cache, and stay loaded until the call is built
 - Launch lines take the weapon from Keel Audio's voice line
 - The callsign is left out when the call before was the same unit, decided when a call is queued
+- Folders with the same voice pack Id are one pack: each voice from its own folder, a voice found twice from the newer one
 - Country groups and the default phrase map come from a voice pack when Radio Net has none
 - Needs R.A.T.S. Rigging 1.1.0 (a copy comes with the mod)
 

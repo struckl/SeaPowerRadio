@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.Text.RegularExpressions;
 
 namespace SeaPowerRadio.Radio;
@@ -27,7 +28,11 @@ internal sealed class Names
 
     public int Count => byKey.Count;
 
-    public Names(string packDirectory)
+    /// <summary>
+    /// The names at least one of <paramref name="voices"/> can say: with only the male or only the female part of a pack
+    /// installed, a unit whose name the part lacks gets a generated callsign.
+    /// </summary>
+    public Names(string packDirectory, ICollection<string> voices)
     {
         string file = Path.Combine(packDirectory, "names.txt");
         if (!File.Exists(file))
@@ -41,12 +46,14 @@ internal sealed class Names
             if (line.Length == 0 || line.StartsWith("#")) continue;
             string[] f = line.Split('|');
             if (f.Length < 4) continue;
+            string[] able = f[3].Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries).Where(voices.Contains).ToArray();
+            if (able.Length == 0) continue;
             byKey[f[0]] = new GameName
             {
                 Key = f[0],
                 Text = f[1],
                 Squadron = f[2] == "squadron",
-                Voices = f[3].Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries),
+                Voices = able,
             };
         }
     }

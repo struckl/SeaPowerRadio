@@ -118,7 +118,7 @@ internal static class Settings
             "Mute the game's voice lines and have every unit say them in its own voice and callsign.");
         ReportVolume = file.Bind("2. Radio", "Reports volume", 0.5f,
             new ConfigDescription("Level of the background traffic (contacts, launches, status) relative to replies to your " +
-                                  "orders and alerts, which always play at full level. 0.5 = about 6 dB quieter.",
+                                  "orders, which always play at full level (warnings a little above it). 0.5 = about 6 dB quieter.",
                                   new AcceptableValueRange<float>(0f, 1f)));
         LinkAlerts = file.Bind("2. Radio", "Keep messages until spoken", true,
             "The message bottom right that belongs to a radio call stays visible until the call has been spoken, " +

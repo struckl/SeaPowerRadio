@@ -27,7 +27,7 @@ if (AppDomain.CurrentDomain.GetData("rats.radio.say") is Func<object, string[], 
 ```
 
 - `unit`: the speaking unit (`SeaPower.ObjectBase`), or `null` for the task force's command voice. Radio Net uses that
-  unit's voice and callsign, and queues the call by its catalog priority (alerts cut in, replies before reports).
+  unit's voice and callsign, and queues the call by its catalog priority (alerts first, replies before reports).
 - `phrases`: phrase keys of the unit's voice pack catalog (`catalog.txt`), in order, one transmission.
 - `numbers`: one per phrase; `-1` = no number. A number goes into the phrase's slot (bearing, track, altitude, count).
 - Returns `true` if the call was queued. `false`: no mission, Keel without Keel Audio, a country that keeps the game's

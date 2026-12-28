@@ -113,8 +113,8 @@ internal static class KeelNet
             PauseAfter = pause,
             Channel = ChannelId,
             Priority = t.NetPriority,
-            CutIn = t.Urgent,
-            Shielded = t.Urgent,          // a warning on air is never cut by the next one
+            CutIn = false,                // a warning goes first in the queue, but lets the call on air finish
+            Shielded = true,              // and no other mod's line cuts a call either
             ThroughPause = true,          // the net goes on while the game is paused, as Radio always did
             StaleAfter = staleAfter,
             RepeatKey = t.RepeatKey,
@@ -152,6 +152,10 @@ internal static class KeelNet
             done(l.Call, l.Handle.State.ToString());
         }
     }
+
+    /// <summary>Someone speaks on the net right now, this mod or another one.</summary>
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    public static bool Busy() => KeelAudio.Speech.Speaking;
 
     /// <summary>The net says this call right now.</summary>
     [MethodImpl(MethodImplOptions.NoInlining)]

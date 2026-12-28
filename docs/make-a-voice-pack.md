@@ -74,7 +74,7 @@ SpeedUpStandard|1|-|0|0|6|reply
 ```
 
 - The clips are `<phrase>_<variant>.mp3`: `Affirmative_1.mp3`, `Affirmative_2.mp3`. Radio Net does not repeat the same take twice in a row.
-- Role: `reply` (an answer to an order), `alert` (urgent, cuts in) or `report` (background).
+- Role: `reply` (an answer to an order), `alert` (urgent, speaks next) or `report` (background).
 - Priority: a smaller number is more urgent.
 - Lines with a number use a slot (such as `brg` for a bearing) and clips for the part before (`_a`) and after (`_b`) the number.
   The English packs are the full example, clips included.

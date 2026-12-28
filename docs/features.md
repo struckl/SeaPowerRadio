@@ -39,7 +39,9 @@ Everything the mod does, in full. The short list is in the [README](../README.md
 - A unit says its name only when it takes over the net from someone else. The same unit again just goes on, and a
   wingman of the same flight gives its number only ("two, fox three"). The setting Callsign on every call (config file
   only, off by default) makes every call start with the name.
-- Urgent calls (missile inbound, we're hit, bingo) cut in.
+- No call is cut off. Urgent calls (missile inbound, we're hit, bingo) are the next to speak.
+- The game's own lines (contact reports, countries set to Game voice) finish too: a new one waits instead of stopping the one
+  on air, only the newest contact report waits, and after 8 seconds it is dropped.
 - Replies to your orders go before routine reports and are mixed louder and cleaner. Routine traffic plays at half
   level by default (Reports volume in the config file).
 - Stale calls are dropped: a late "copy" is worse than none.

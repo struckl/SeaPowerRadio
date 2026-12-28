@@ -14,7 +14,7 @@ namespace SeaPowerRadio.Radio;
 /// <summary>
 /// The radio net, on Keel Audio's speech net (<see cref="KeelNet"/>): every call is built here (clips, callsign, the radio
 /// sound of <see cref="RadioFx"/>) and said there, one at a time, together with the game's lines and other mods' lines.
-/// - Urgent calls (alerts) cut into a less urgent call; replies to the player's orders go before routine reports (<see cref="Transmission.NetPriority"/>).
+/// - A call on air is never cut off. Urgent calls (alerts) are the next to speak; replies to the player's orders go before routine reports (<see cref="Transmission.NetPriority"/>).
 /// - Calls go stale: replies after 6 s, routine reports after 8 s, the rest after 15 s - a late "copy" is worse than none.
 /// - A newer report of the same unit and phrase replaces the waiting one; the same phrase from several units at once (a whole
 ///   flight acknowledging) is said at most twice.
@@ -72,6 +72,15 @@ internal sealed class RadioPlayer
 
     [MethodImpl(MethodImplOptions.NoInlining)]
     private void NetTick() => KeelNet.Tick(OnAir, Done);
+
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    private static bool NetBusy() => KeelNet.Busy();
+
+    /// <summary>The mod runs the voices, so it also keeps the game's own lines from cutting each other off (Patches/GameLinePatches).</summary>
+    public static bool KeepsLinesWhole => Online && Settings.ReplaceStockVoices.Value;
+
+    /// <summary>A call is on air and voices do not overlap: the game's own lines wait.</summary>
+    public static bool HoldsGameLines => Online && !Settings.OverlapVoices.Value && NetBusy();
 
     [MethodImpl(MethodImplOptions.NoInlining)]
     private static void NetClear() => KeelNet.Clear();

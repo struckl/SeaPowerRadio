@@ -21,6 +21,7 @@ internal static class KeelNet
 {
     private const string BusId = "seapowerradio.net";
     private const string ChannelId = "seapowerradio.net";
+    private const string WarningChannelId = "seapowerradio.warnings";
 
     /// <summary>A call handed to the net, until the net is done with it.</summary>
     private sealed class Line
@@ -74,7 +75,11 @@ internal static class KeelNet
     {
         bool overlap = Settings.OverlapVoices.Value;
         KeelAudio.Speech.Channel(ChannelId, 0f, overlap ? Settings.MaxOverlap.Value : 1, overlap ? 0.25f : 0f, overlap ? 1f : 0f);
+        KeelAudio.Speech.Channel(WarningChannelId, 0f, Settings.MaxOverlap.Value, 0.25f, 1f);
     }
+
+    // With Overlapping voices a warning has a channel of its own: it speaks over a full net at once instead of waiting for a place.
+    private static bool SpeaksOver(Transmission t) => t.Urgent && Settings.OverlapVoices.Value;
 
     // Keel Audio asks before the game queues a line: true = Radio Net says it (the router has built the call), the game never queues it.
     private static bool Accept(SoundEvent sound)
@@ -111,9 +116,10 @@ internal static class KeelNet
         {
             Clips = new[] { clip },
             PauseAfter = pause,
-            Channel = ChannelId,
+            Channel = SpeaksOver(t) ? WarningChannelId : ChannelId,
+            WaitForGame = !SpeaksOver(t),
             Priority = t.NetPriority,
-            CutIn = false,                // a warning goes first in the queue, but lets the call on air finish
+            CutIn = false,                // a warning speaks over the others or goes first in the queue, but cuts nobody off
             Shielded = true,              // and no other mod's line cuts a call either
             ThroughPause = true,          // the net goes on while the game is paused, as Radio always did
             StaleAfter = staleAfter,

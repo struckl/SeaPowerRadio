@@ -29,7 +29,7 @@ radio packs run on it, and other mods can speak through it. It has no voices of 
 - Ships and shore units say their in-game name, aircraft their squadron callsign, others a NATO callsign ([details](docs/features.md)).
 - The game's voice lines are muted and spoken by the unit that said them; other mods' lines play as before.
 - Random voices each mission are switchable; male or female per squadron goes in `squadrons.txt`.
-- A radio net on Keel Audio: no call is cut off, urgent ones go first, then answers to orders, stale calls are dropped, up to three voices overlap (2 to 4 in the config file).
+- A radio net on Keel Audio: no call is cut off, warnings speak over the others and louder, then answers to orders, stale calls are dropped, up to three voices overlap (2 to 4 in the config file).
 - Messages of a call stay bottom right until it is spoken.
 - Speaks the calls of other R.A.T.S. mods in the unit's voice ([docs/rats-bus.md](docs/rats-bus.md)): contact calls, fuel warnings, rescue and why-not answers left Radio and come back soon as small mods.
 - Voice packs per country (Options > Audio > R.A.T.S. Radio Net > Voice packs): [docs/voice-packs.md](docs/voice-packs.md).

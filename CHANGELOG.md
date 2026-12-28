@@ -7,7 +7,9 @@
 - **Contact reports no longer cut each other off**: a new one waits until the one on air is over
   - why: since 2.0.0 the game speaks them itself again, and there each new line stopped the one before
   - only the newest waits; after 8 seconds it is dropped as old news
-- **A warning no longer cuts off a radio call**: it is the next to speak, or speaks at once next to another unit's call
+- **A warning no longer cuts off a radio call**: it speaks over the other calls at once, and louder
+  - also when three calls are on air already, or the game speaks a line of its own
+  - the same unit finishes its own call first; with *Overlapping voices* off the warning is the next to speak
 
 ## 2.0.0 - 2026-12-27 - Radio is now Radio Net, its voices are items of their own
 

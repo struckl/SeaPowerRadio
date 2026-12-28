@@ -6,7 +6,7 @@ radio packs run on it, and other mods can speak through it. It has no voices of 
 | | |
 | --- | --- |
 | Questions | [R.A.T.S. Discord](https://discord.gg/CzuHd4f8Yf): help, ideas, talk; the first place to ask |
-| Version | `2.0.0` (2026-12-27) |
+| Version | `2.0.1` (2026-12-28) |
 | Game | Sea Power 0.9.3 (build 261116), the current main version |
 | Needs | [Keel](https://steamcommunity.com/sharedfiles/filedetails/?id=3835527459), the mod loader, 0.10.0 or newer, and [R.A.T.S. Rigging](https://steamcommunity.com/sharedfiles/filedetails/?id=3843688859), the part the R.A.T.S. mods share (a copy comes with this mod for now) |
 | Voices | [R.A.T.S. Radio - English Male Pack](https://steamcommunity.com/sharedfiles/filedetails/?id=3864626995) (30 voices, about 300 MB) and [English Female Pack](https://steamcommunity.com/sharedfiles/filedetails/?id=3864604906) (13 voices, about 135 MB), Workshop items of their own; the mod offers them on the main menu |

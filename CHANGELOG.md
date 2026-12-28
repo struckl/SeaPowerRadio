@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 2.0.1 - 2026-12-28 - calls finish, warnings come through
 
 ### For players
 

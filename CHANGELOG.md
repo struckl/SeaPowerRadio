@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 2.0.2 - 2027-01-01 - contact calls are back in your units' voices
 
 ### For players
 

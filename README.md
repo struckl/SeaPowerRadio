@@ -6,7 +6,7 @@ radio packs run on it, and other mods can speak through it. It has no voices of 
 | | |
 | --- | --- |
 | Questions | [R.A.T.S. Discord](https://discord.gg/CzuHd4f8Yf): help, ideas, talk; the first place to ask |
-| Version | `2.0.1` (2026-12-28) |
+| Version | `2.0.2` (2027-01-01) |
 | Game | Sea Power 0.9.3 (build 261116), the current main version |
 | Needs | [Keel](https://steamcommunity.com/sharedfiles/filedetails/?id=3835527459), the mod loader, 0.10.0 or newer, and [R.A.T.S. Rigging](https://steamcommunity.com/sharedfiles/filedetails/?id=3843688859), the part the R.A.T.S. mods share (a copy comes with this mod for now) |
 | Voices | [R.A.T.S. Radio - English Male Pack](https://steamcommunity.com/sharedfiles/filedetails/?id=3864626995) (30 voices, about 300 MB) and [English Female Pack](https://steamcommunity.com/sharedfiles/filedetails/?id=3864604906) (13 voices, about 135 MB), Workshop items of their own; the mod offers them on the main menu |
@@ -31,7 +31,8 @@ radio packs run on it, and other mods can speak through it. It has no voices of 
 - Random voices each mission are switchable; male or female per squadron goes in `squadrons.txt`.
 - A radio net on Keel Audio: no call is cut off, warnings speak over the others and louder, then answers to orders, stale calls are dropped, up to three voices overlap (2 to 4 in the config file).
 - Messages of a call stay bottom right until it is spoken.
-- Speaks the calls of other R.A.T.S. mods in the unit's voice ([docs/rats-bus.md](docs/rats-bus.md)): contact calls, fuel warnings, rescue and why-not answers left Radio and come back soon as small mods.
+- Speaks the game's contact reports in your units' voices: new, classified and lost contacts, with bearing or track number.
+- Speaks the calls of other R.A.T.S. mods in the unit's voice ([docs/rats-bus.md](docs/rats-bus.md)): detailed contact reports, fuel warnings, rescue and why-not answers left Radio and come back soon as small mods.
 - Voice packs per country (Options > Audio > R.A.T.S. Radio Net > Voice packs): [docs/voice-packs.md](docs/voice-packs.md).
 
 Full detail: [docs/features.md](docs/features.md).

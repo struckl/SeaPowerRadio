@@ -105,7 +105,7 @@ after +5 s" timestamp is never read.) Without any mod: Options > Audio > **Repor
 override in voice.ini doesn't work - the track number digits still play. R.A.T.S. Contact Reports mutes the game's three
 contact callouts (`Taskforce.CheckNewContactMessage`, `CheckContactClassifiedMessage`, `CheckContactFadedMessage`) and
 keeps its own book per contact (its `ContactReporter.cs`): hysteresis, cooldowns, flicker detection. Radio Net
-speaks those reports; without Contact Reports it leaves the game's contact lines to the game.
+speaks those reports; without Contact Reports `ContactCalls.cs` says the game's own reports in the units' voices.
 
 ### Keys that don't say what the mod's lines say
 

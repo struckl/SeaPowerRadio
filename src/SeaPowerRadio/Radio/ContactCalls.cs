@@ -98,9 +98,11 @@ internal static class ContactCalls
     private static Transmission Classified(Taskforce own, Roster.Roster roster)
     {
         var tracks = Waiting(own, "_classifiedContactsToReport")
-            .Where(c => c != null && c._taskforce != null)
-            .Select(c => (track: c.GetMapVehicle(own), phrase: RelationPhrase(c._taskforce.RelationshipTo(own))))
-            .Where(c => c.track != null && c.phrase != null)
+            .Select(c => c == null ? null : c.GetMapVehicle(own))
+            .Where(track => track != null)
+            // the side the plot knows, never the contact's true one: a disguised enemy stays what the plot says
+            .Select(track => (track, phrase: RelationPhrase(track.CurrentRelationship())))
+            .Where(c => c.phrase != null)
             .OrderBy(c => c.phrase == "TrackHostile" ? 0 : 1).ToList();
         if (tracks.Count == 0)
             return null;

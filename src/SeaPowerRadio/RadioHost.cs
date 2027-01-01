@@ -34,9 +34,9 @@ internal sealed class RadioHost : RigHost
         string features = RatsBus.ToolsFeatures;
         Rig.Log.Info(features.Length > 0
             ? $"Report mods on: {features}. Their reports are spoken on the net."
-            : "No report mod is on: no why-not, contact, fuel or rescue calls.");
+            : "No report mod is on: no why-not, fuel or rescue calls.");
         if (!RatsBus.ToolsHas(RatsBus.Contacts))
-            Rig.Log.Info("R.A.T.S. Contact Reports does not run: the game's own contact lines play.");
+            Rig.Log.Info("R.A.T.S. Contact Reports does not run: the game's own contact reports are spoken on the net.");
     }
 
     protected override void OnMissionEnded()

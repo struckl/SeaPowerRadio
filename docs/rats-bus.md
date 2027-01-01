@@ -40,7 +40,7 @@ if (AppDomain.CurrentDomain.GetData("rats.radio.say") is Func<object, string[], 
 - A report mod works alone (messages, windows, colours) and voices its reports through `rats.radio.say`
   when Radio Net is there.
 - Radio Net reads `rats.commandtools.features`:
-  - `contacts` missing: the game's own contact lines play in the game's voice (nobody reports contacts in ours).
+  - `contacts` missing: the game's own contact reports are spoken by the units' voices.
   - `whynot` missing: no "queued, number three in line" for a stacked attack order, no "holding formation" for a VID
     order to a wingman in formation.
 - Order on shared game methods:

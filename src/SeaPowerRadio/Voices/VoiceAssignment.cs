@@ -21,9 +21,13 @@ internal sealed class VoicePersona
 /// only use the few voices their name was rendered in, so they ask for those first; everyone else gets the next
 /// unused voice of a per-mission shuffle. Deterministic per mission (same seed and order -> same voices after a
 /// reload) and unique while the pool lasts; after that voices are shared.
+/// Most units sound male where the pack has a male voice for them: the packs have more American women than men, and a Cold War
+/// fleet did not. About one unit in ten takes a female voice first, and so does every unit only women can speak for.
 /// </summary>
 internal sealed class VoiceAssignment
 {
+    private const int FemalePercent = 10;
+
     private readonly List<VoicePersona> order;
     private readonly Dictionary<string, VoicePersona> byId;
     private readonly Dictionary<string, VoicePersona> byElement = new Dictionary<string, VoicePersona>();
@@ -69,23 +73,27 @@ internal sealed class VoiceAssignment
             return persona;
         if (order.Count == 0)
             return null;
+        string wanted = gender ?? WantedGender(elementKey);
         if (accents != null)
         {
-            persona = FromFamily(accents, gender);
+            persona = FromFamily(accents, wanted) ?? FromFamily(accents, gender);
             if (persona != null)
                 return Bind(elementKey, persona);
         }
-        persona = null;
-        for (int i = 0; i < order.Count && persona == null; i++)
-        {
-            VoicePersona candidate = order[(next + i) % order.Count];
-            if (!used.Contains(candidate.Id) && IsAllowed(candidate, gender))
-                persona = candidate;
-        }
-        // Everyone is taken: share, inside the squadron rule when it has voices.
-        persona ??= order.Where(p => IsAllowed(p, gender)).Skip(next % Math.Max(1, order.Count(p => IsAllowed(p, gender)))).FirstOrDefault() ?? order[next % order.Count];
-        next++;
-        return Bind(elementKey, persona);
+        return Bind(elementKey, FromPool(wanted) ?? FromPool(gender) ?? FromPool(null));
+    }
+
+    // By the unit's own key, so the choice is the same after a reload and does not depend on who was asked first.
+    private string WantedGender(string elementKey) =>
+        StableRandom.Hash(seed + "|gender|" + elementKey) % 100 < FemalePercent ? "f" : "m";
+
+    /// <summary>The next voice of the whole pack: an unused one first, then shared round-robin. Null when it has none of that gender.</summary>
+    private VoicePersona FromPool(string gender)
+    {
+        List<VoicePersona> voices = order.Where(p => IsAllowed(p, gender)).ToList();
+        if (voices.Count == 0)
+            return null;
+        return voices.FirstOrDefault(p => !used.Contains(p.Id)) ?? voices[next++ % voices.Count];
     }
 
     private static bool InFamily(VoicePersona p, string[] accents) =>
@@ -100,7 +108,7 @@ internal sealed class VoiceAssignment
         VoicePersona free = family.FirstOrDefault(p => !used.Contains(p.Id));
         if (free != null)
             return free;
-        string key = string.Join(",", accents);
+        string key = string.Join(",", accents) + "|" + gender;
         familyNext.TryGetValue(key, out int n);
         familyNext[key] = n + 1;
         return family[n % family.Count];
@@ -126,6 +134,10 @@ internal sealed class VoiceAssignment
             if (inFamily.Count > 0)
                 known = inFamily;
         }
+        string wanted = gender ?? WantedGender(elementKey);
+        var ofWanted = known.Where(c => byId[c].Gender == wanted).ToList();
+        if (ofWanted.Count > 0)
+            known = ofWanted;
         if (randomize)                   // a salted start picks among the name's voices in a new order
             known = known.OrderBy(c => StableRandom.Hash(seed + "|name|" + elementKey + "|" + c)).ThenBy(c => c, StringComparer.Ordinal).ToList();
         string id = known.FirstOrDefault(c => !used.Contains(c)) ?? known[0];

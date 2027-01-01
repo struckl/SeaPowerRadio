@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using SeaPower;
 using SeaPowerRadio.Radio;
 using UnityEngine;
 
@@ -10,8 +11,8 @@ namespace SeaPowerRadio.Voices;
 /// <summary>
 /// Finds the installed voice packs and says which one speaks for a country. Discovery scans every folder the game
 /// loads mods from - <c>StreamingAssets/&lt;folder&gt;</c> and the Steam Workshop items of the game - plus the base
-/// mod's own folder, for a <c>voicepack.ini</c> at the top level or in <c>voices/</c>. It reads the folders
-/// itself instead of asking the game's FileManager (whose API differs between the two game versions).
+/// mod's own folder, for a <c>voicepack.ini</c> at the top level or in <c>voices/</c>. A pack the player switched off in
+/// the Mods menu stays silent; a folder the game's mod list does not have yet counts as on.
 /// </summary>
 internal static class VoicePacks
 {
@@ -23,6 +24,11 @@ internal static class VoicePacks
     private static readonly HashSet<string> Warned = new HashSet<string>();
 
     public static IReadOnlyList<VoicePack> Installed => All;
+
+    /// <summary>The pack folders that are there but switched off in the Mods menu.</summary>
+    public static IReadOnlyList<string> SwitchedOff => off;
+
+    private static List<string> off = new List<string>();
 
     /// <summary>The stock key table (NATO pack's, else the first pack's): which keys the mod knows, for lines of units no pack speaks for.</summary>
     public static Catalog StockCatalog => (ById(NatoId) ?? All.FirstOrDefault())?.Catalog;
@@ -39,11 +45,21 @@ internal static class VoicePacks
 
     public static string PersonaOf(string voice) => voice.Substring(voice.IndexOf('/') + 1);
 
+    /// <summary>Looks again when the player switched a pack on or off since; called before a mission's roster is built.</summary>
+    public static void Refresh(Version baseVersion)
+    {
+        if (!FindOff().SequenceEqual(off))
+            Discover(baseVersion);
+    }
+
     public static void Discover(Version baseVersion)
     {
         All.Clear();
+        off = FindOff();
+        foreach (string folder in off)
+            Rig.Log.Info($"Voice pack in {folder} is switched off in the Mods menu: it stays silent.");
         var folders = new List<string> { VoiceLibrary.ModDirectory };
-        folders.AddRange(ModFolders());
+        folders.AddRange(ModFolders().Where(f => !off.Contains(f)));
 
         var packDirs = new List<string>();
         foreach (string folder in folders)
@@ -58,6 +74,20 @@ internal static class VoicePacks
         LoadPacks(GroupById(packDirs, baseVersion));
         Rig.Log.Info($"Voice packs installed: {(All.Count == 0 ? "none" : string.Join(", ", All.Select(p => $"{p.Id} {p.Version}")))}");
     }
+
+    private static List<string> FindOff()
+    {
+        if (!Singleton<FileManager>.InstanceExists())
+            return new List<string>();
+        var unticked = new HashSet<string>(Singleton<FileManager>.Instance.Directories.Where(d => !d.IsChecked && d.DirectoryInfo != null)
+            .Select(d => FullPath(d.DirectoryInfo.FullName)), StringComparer.OrdinalIgnoreCase);
+        return ModFolders().Where(f => unticked.Contains(FullPath(f)) && HasPack(f)).ToList();
+    }
+
+    private static string FullPath(string folder) => Path.GetFullPath(folder).TrimEnd('\\', '/');
+
+    private static bool HasPack(string folder) =>
+        File.Exists(Path.Combine(folder, "voicepack.ini")) || File.Exists(Path.Combine(folder, "voices", "voicepack.ini"));
 
     private static void AddIfHas(List<string> dirs, string dir, string ini)
     {

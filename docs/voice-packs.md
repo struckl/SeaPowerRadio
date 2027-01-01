@@ -131,10 +131,10 @@ Added 2026-11-01 (Lukas): in a campaign every unit keeps the same voice and call
   drops `Undefined`, `All`, `Civilian`, `Pirates`, `Terrorists` (no countries) and shows the rest, 73 ids in the 0.8.7 game
   (full list in `how-it-works.md`, section Nations). **Not confirmed in the game:** that a player unit's `getNation()` equals these
   ids (the decompiled `ObjectBase.setNation` and the `[VoiceProfiles]` keys use the same strings, so it should).
-- **Discovery reads the disk, not `FileManager`.** `FileManager.Directories` differs between 0.8.7 and the globe build (the globe
-  one has layers and mount points), so the mod lists `Application.streamingAssetsPath` sub folders (not `original`, `user`,
+- **Discovery reads the disk.** The mod lists `Application.streamingAssetsPath` sub folders (not `original`, `user`,
   `EntityScenes`), the Steam Workshop folder of the game (`<steamapps>/workshop/content/1286220/*`, found from `Application.dataPath`)
-  and the base mod's own folder. It does not check whether a folder is ticked in the game's mod list.
+  and the base mod's own folder. A folder that `FileManager.Directories` has as unticked is left out; one it does not list counts as on.
+  The ticks are compared again at each mission start.
 - **Stock map.** A pack needs `catalog.txt`, `personas.txt`; `names.txt` and `stockmap.txt` are optional (without its own
   `stockmap.txt` a pack takes the base's, since the stock keys are the game's and language-independent).
 - **Fallback to the game.** `StockVoiceRouter.Handle` returns false (the stock line plays) when the unit's country has no pack or

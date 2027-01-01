@@ -1,5 +1,20 @@
 # Changelog
 
+## Unreleased
+
+### For players
+
+- **Contact reports are spoken in your units' voices again**: new, classified and lost contacts, with bearing or track number
+  - by the unit that holds the contact; a lost contact by the command ship
+  - why: since 2.0.0 the game said them in its own voice, or nobody did, depending on the call before
+  - the game still decides what is reported and how often; R.A.T.S. Contact Reports will do more once it is out
+- **A voice pack switched off in the Mods menu stays silent**, from the next mission on
+  - why: until now an installed pack always spoke, and only unsubscribing helped
+  - all packs off: a message on the main menu switches them on with one click
+- **Female voices are rarer**: about one unit in ten, where a male voice can speak for it
+  - why: the packs have more American women than men, so about half of a US fleet sounded female
+  - a ship whose name only women recorded keeps a female voice; `squadrons.txt` still decides for its squadrons
+
 ## 2.0.1 - 2026-12-28 - calls finish, warnings come through
 
 ### For players

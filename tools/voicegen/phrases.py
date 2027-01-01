@@ -363,6 +363,7 @@ NAMED_VARIANTS: dict[str, dict[str, str]] = {
     "AshmAway": {"Harpoon": "harpoon away!", "AntiShip": "anti-ship away!"},
     "SetAltitude": {"Climbing": "climbing, {alt}.", "LevelingOff": "leveling off, {alt}.",
                     "Descending": "descending, {alt}."},
+    "NewContactSubsurface": {"Contact": "subsurface contact, bearing {brg}."},
 }
 
 AIR_WORDS = [w for kind in rules.AIR_KINDS for w in rules.CALLSIGN_WORDS[kind]]
@@ -517,7 +518,7 @@ STOCK_MAP: dict[str, str | None] = {
     "AirRadarOn": "RadarOn", "AirRadarOff": "RadarOff", "SurfaceRadarOn": "RadarOn", "SurfaceRadarOff": "RadarOff",
     "EMCON": "Emcon", "DippingSonarDeploy": "DippingSonarDeploy", "DippingSonarRetract": "DippingSonarRetract",
     "BeingJammed": "BeingJammed",
-    # Contact reports are rebuilt by the mod's contact logic (bearing, type, anti-spam), so the stock building
+    # Contact reports are built as a whole by the plugin (ContactCalls: type, bearing, track), so the stock building
     # blocks are swallowed.
     "New": None, "NewF": None, "Multiple": None, "NewContact": None, "NewContactMultiple": None,
     "Contact": None, "Contacts": None, "ContactAir": None, "ContactAirF": None, "ContactAirM": None,
@@ -577,11 +578,6 @@ STOCK_MAP: dict[str, str | None] = {
 _phrase_keys = {p.key for p in PHRASES}
 _bad = {k: v for k, v in STOCK_MAP.items() if v is not None and v not in _phrase_keys}
 assert not _bad, f"STOCK_MAP points at unknown phrases: {_bad}"
-
-# The game's contact report lines (new, classified, faded): swallowed while R.A.T.S. Command Tools reports contacts
-# in our voices, played by the game otherwise (the plugin's ClipRules.ContactStockKeys).
-CONTACT_STOCK_KEYS = sorted(k for k, v in STOCK_MAP.items()
-                            if v is None and (k.startswith(("Contact", "Classified")) or k == "ActiveContact"))
 
 # What the number a stock voice call passes means, so the plugin can speak it in the right form.
 STOCK_NUMBER: dict[str, str] = {

@@ -34,8 +34,9 @@ internal static class CallOrder
 /// queues the line (<see cref="KeelNet"/>, take-over of voice.line): true takes the line from the game, and Keel Audio then
 /// hands it over at once (<see cref="Speak"/>).
 /// - Known key with a phrase -> the speaking unit's own voice and callsign say it.
-/// - Known key without a phrase (contact report building blocks...) -> muted while R.A.T.S. Contact Reports reports
-///   contacts; without it the game's own contact lines play.
+/// - A contact report -> the unit that holds the contact says it (<see cref="ContactCalls"/>); muted while R.A.T.S. Contact
+///   Reports reports contacts itself.
+/// - Known key without a phrase -> muted.
 /// - Pieces the game appends to a call it already made ("...track 7034", "salvo") -> muted with the call.
 /// - Unknown key (another mod's lines) -> the stock system plays it as before.
 /// </summary>
@@ -43,8 +44,6 @@ internal static class StockVoiceRouter
 {
     // The CIWS appends its kill report to the sequence it is in (WeaponSystemCIWS): a line of its own, not a piece.
     private const string AppendedOwnLine = "SplashedTrack";
-
-    private static readonly HashSet<string> ContactStockKeys = new HashSet<string>(ClipRules.ContactStockKeys);
 
     // The call built for the line just accepted; Keel Audio hands that line over right after, in the same call.
     private static Transmission accepted;
@@ -76,6 +75,11 @@ internal static class StockVoiceRouter
         Roster.Roster roster = RosterService.Current;
         if (roster == null)
             return false; // menus, editor: no mission roster to speak with
+        if (ContactCalls.Opens(request))
+            return HandleContact(request, roster);
+        // A piece of a task force report goes where its first piece went, whoever's voice said that.
+        if (request.Appended && request.Speaker == null && request.Key != AppendedOwnLine)
+            return !CallOrder.PassAppended;
 
         // Whose line is it, and which pack speaks for that unit's country? No pack: the game's own voice plays.
         RosterElement speaker = request.Speaker != null ? roster.Resolve(request.Speaker) : roster.CommandVoice();
@@ -85,18 +89,33 @@ internal static class StockVoiceRouter
         return catalog != null && Route(request, speaker, catalog);
     }
 
+    private static bool HandleContact(StockVoiceRequest request, Roster.Roster roster)
+    {
+        bool reported = RatsBus.ToolsHas(RatsBus.Contacts);
+        Transmission t = reported ? null : ContactCalls.Build(request, roster);
+        CallOrder.PassAppended = !reported && t == null;
+        if (t == null)
+            return reported;
+        Take(t, request.Speaker);
+        if (t.Speaker.Unit != null)
+            t.Alerts.AddRange(AlertLink.TakeFor(t.Speaker.Unit));
+        return true;
+    }
+
+    private static void Take(Transmission t, ObjectBase raisedFor)
+    {
+        t.Alerts.AddRange(AlertLink.TakeFor(raisedFor));
+        accepted = t;
+    }
+
     private static bool Route(StockVoiceRequest request, RosterElement speaker, Catalog catalog)
     {
         if (!catalog.TryStock(request.Key, out string phrase, out string numberKind))
-            // Unknown key. A piece appended to a task force report is one of the game's contact building blocks
-            // built at runtime - swallow it with the rest of that report. Anything else (other mods' lines) plays.
-            return request.Appended && request.Speaker == null && !CallOrder.PassAppended;
+            return false; // another mod's line: it plays
         if (request.Appended && request.Key != AppendedOwnLine)
             return !CallOrder.PassAppended;
         if (phrase == null)
         {
-            if (ContactStockKeys.Contains(request.Key) && !RatsBus.ToolsHas(RatsBus.Contacts))
-                return StockPlays(request);         // nobody reports contacts in our voices: the game's own line plays
             CallOrder.PassAppended = false;
             return true;
         }
@@ -110,8 +129,7 @@ internal static class StockVoiceRouter
         if (t == null)
             return StockPlays(request); // the pack has no clip for this line: the game's own line plays
         CallOrder.PassAppended = false;
-        t.Alerts.AddRange(AlertLink.TakeFor(request.Speaker));
-        accepted = t;
+        Take(t, request.Speaker);
         return true;
     }
 

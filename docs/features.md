@@ -18,6 +18,7 @@ Everything the mod does, in full. The short list is in the [README](../README.md
 - Accents follow the nation (1.4.0): the US and Canada speak with American and Canadian voices, the UK with English,
   Scottish and Northern Irish ones, Australia with Australian, New Zealand with New Zealand then Australian.
   - Units get unused voices of their nation's accents first and share inside them when those run out.
+  - About one unit in ten takes a female voice first, the others a male one; a unit only one of them can speak for gets that.
   - A ship's name is rendered in voices of its own nation's accents. Until those clips are rendered, the ship says its
     generated callsign.
   - The list is data in the pack (`accents.txt`). Countries not listed use the whole pack. Pins in `aliases.txt` and
@@ -61,8 +62,9 @@ Unit Roles and Order Queue.
 
 - With one of them installed, that mod raises its messages and Radio Net speaks them in the reporting unit's voice,
   callsign (`rats.radio.say`, [docs/rats-bus.md](rats-bus.md)).
-- Radio Net alone: the game's voice lines are spoken in your units' voices; the game's own contact lines play in the
-  game's voice, and there are no why-not, fuel or SAR calls.
+- Radio Net alone: the game's voice lines are spoken in your units' voices, its contact reports too: "new surface contact,
+  bearing 273" by the unit that holds the contact, "track 7034, hostile", "lost contact, track 7034" by the command ship. There
+  are no why-not, fuel or SAR calls.
 - Radio Net's own replies that need R.A.T.S. Why Not: "queued, number three in line" for a stacked attack order,
   "holding formation on lead" for a VID order to a wingman in formation.
 
@@ -72,7 +74,8 @@ Unit Roles and Order Queue.
   radio static (0 to 150 %, 100 % = the default amount) and a volume for each kind of call (contact and track
   calls, combat calls, warning calls, replies to orders, other calls). Changes apply at once and are saved.
 - Every setting has its own entry in the config file (below).
-- An installed pack speaks, also without a tick in the Mod Manager (the game lists new subscriptions as off). To silence one, unsubscribe.
+- A pack speaks when it is switched on in the Mods menu; a change there applies from the next mission. The game lists a new
+  subscription as off: when every pack is off, a message on the main menu offers to switch them on.
 - The 43 voices are the **NATO (English)** pack, in two Workshop items (30 male, 13 female). With one of them a ship whose name
   it cannot say gets a callsign. Other languages come later as separate Workshop items (no DLL needed).
 - Options > Audio > R.A.T.S. Radio Net > **Voice packs** lists every country (NATO, Warsaw Pact, Other) with a drop-down:

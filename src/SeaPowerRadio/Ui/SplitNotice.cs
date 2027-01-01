@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Reflection;
 using Rats.Rigging.Notice;
@@ -17,6 +18,7 @@ namespace SeaPowerRadio.Ui;
 /// - Keel too old for Keel Audio: says that no call is spoken and how to update.
 /// - No voice pack: a player who comes from Radio 1.x reads what happened and gets the voices, and the extras if wanted, with
 ///   one click; a new player is only offered the voices. The box comes again at each start until there is a pack.
+/// - Packs there, but all switched off (the game lists a new subscription as off): offers to switch them on.
 /// - Voices there, but the player had Radio 1.x: the extras are offered once.
 /// The Workshop items come from the build (RadioVoicesItem, RadioReportItems in the .csproj). As long as the extras have none, the
 /// box says that they come soon, and the offer waits for the build that names them.
@@ -115,6 +117,8 @@ internal sealed class SplitNotice : MonoBehaviour
         bool hadRadio = Settings.OfferReports.Value;
         if (RadioPlayer.OfflineReason != null)
             ShowKeelTooOld();
+        else if (VoicePacks.Installed.Count == 0 && voices.Any(SwitchedOff))
+            ShowSwitchedOff();
         else if (VoicePacks.Installed.Count == 0 && voices.Count > 0)
             ShowVoices(hadRadio);
         else if (hadRadio && extras.Any(NotOn))
@@ -128,6 +132,9 @@ internal sealed class SplitNotice : MonoBehaviour
 
     private static bool NotOn(WorkshopItem item) => item.State() != WorkshopItem.StateOn;
 
+    // On disk, so Steam has it, and a folder of its number is among the packs found switched off.
+    private static bool SwitchedOff(WorkshopItem item) => VoicePacks.SwitchedOff.Any(f => Path.GetFileName(f) == item.Id.ToString());
+
     private void ShowKeelTooOld()
     {
         box.Show("R.A.T.S. Radio Net cannot speak: it needs a newer Keel.\n\n" +
@@ -136,6 +143,17 @@ internal sealed class SplitNotice : MonoBehaviour
                  "• Until then you hear the game's own voices",
             new MenuBox.Button("Open Keel's Workshop page", new WorkshopItem(3835527459, "Keel").OpenPage), new MenuBox.Button("Close"));
         Rig.Log.Info("Notice shown: Keel is too old.");
+    }
+
+    private void ShowSwitchedOff()
+    {
+        List<WorkshopItem> packs = voices.Where(SwitchedOff).ToList();
+        box.Show("Your voice packs are switched off in the Mods menu, so you hear the game's own voices.\n\n" +
+                 string.Join("\n", packs.Select(p => "• " + p.Name)),
+            new MenuBox.Button(packs.Count > 1 ? "Switch both on" : "Switch it on", () => Get(packs)),
+            new MenuBox.Button("Not now"),
+            packs.Count > 1 ? new MenuBox.Button("Male voices only", () => Get(packs.Take(1))) : null);
+        Rig.Log.Info("Notice shown: the voice packs are switched off.");
     }
 
     private void ShowVoices(bool hadRadio)

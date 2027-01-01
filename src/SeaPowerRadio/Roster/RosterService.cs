@@ -35,6 +35,7 @@ internal static class RosterService
         {
             Rig.Log.Warn($"[squadrons] not loaded, squadrons use the general voice settings: {ex.Message}");
         }
+        Voices.VoicePacks.Refresh(Version.Parse(Plugin.Version));
         CampaignMemory campaign = CampaignMemory.ForMission(seed);
         string salt = RandomVoiceSalt(seed, campaign);
         var roster = new Roster(seed, campaign, salt);
